@@ -1,0 +1,868 @@
+<!DOCTYPE html><html lang="nb" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Årsregnskap til Regnskapsregisteret | regnmed docs</title><link rel="canonical" href="https://docs.regnmed.no/teknisk/aarsregnskap/"/><link rel="alternate" hreflang="nb" href="https://docs.regnmed.no/teknisk/aarsregnskap/"/><link rel="alternate" hreflang="en" href="https://docs.regnmed.no/en/teknisk/aarsregnskap/"/><link rel="alternate" hreflang="x-default" href="https://docs.regnmed.no/teknisk/aarsregnskap/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="Årsregnskap til Regnskapsregisteret"/><meta property="og:type" content="article"/><meta property="og:url" content="https://docs.regnmed.no/teknisk/aarsregnskap/"/><meta property="og:locale" content="nb"/><meta property="og:description" content="Brukerveiledning, utviklerdokumentasjon og teknisk dokumentasjon for regnmed, regnskapssystemet du kan etterprøve."/><meta property="og:site_name" content="regnmed docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Brukerveiledning, utviklerdokumentasjon og teknisk dokumentasjon for regnmed, regnskapssystemet du kan etterprøve."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.B9rfs4oJ.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Gå til innholdet</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="regnmed" src="/_astro/logo.BykUI3mu.svg" width="160" height="160" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>regnmed docs</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Søk&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Søk" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Søk</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Søk" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Avbryt</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CibB10mu.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/BogenTech/regnmed" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Velg tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Mørk</option><option value="light" data-astro-cid-2z5xp7gb>Lys</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Velg språk</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/teknisk/aarsregnskap/" data-astro-cid-2z5xp7gb>Norsk</option><option value="/en/teknisk/aarsregnskap/" data-astro-cid-2z5xp7gb>English</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Hovednavigasjon" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Meny</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1t186mo" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Brukerveiledning</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Velkommen</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/kom-i-gang/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kom i gang</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/forste-faktura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Første faktura</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/fakturering/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Fakturering</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/purring/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Purring og betalingsoppfølging</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/bilag-og-innboks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bilag og innboks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/hovedbok/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Hovedbok og kontoplan</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/mva/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MVA</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/bank/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bank</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/lonn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lønn og a-melding</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/timer-og-prosjekter/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Timer og prosjekter</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/utlegg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Utlegg og kjøregodtgjørelse</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/anlegg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Anleggsregister og avskrivninger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/valuta/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Valuta</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/produkter-og-varelager/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Produkter og varelager</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/periodisering-og-budsjett/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Periodisering og budsjett</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/rapporter-og-arsavslutning/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Rapporter og årsavslutning</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/aksjeeierbok/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Aksjeeierbok og aksjonærregisteroppgaven</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/tilgang-og-roller/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tilgang og roller</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/for-regnskapsforere/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>For regnskapsførere og byråer</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/for-revisorer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>For revisorer</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/migrering/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Migrering fra et annet system</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/abonnement-og-priser/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Abonnement og priser</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/ai-agent/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ta med din egen AI-agent</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/verifiser-regnskapet/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Verifiser regnskapet ditt</span></a></li><li data-astro-cid-rmhv4bp6><a href="/brukerveiledning/vanlige-sporsmal/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Vanlige spørsmål</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>For utviklere</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>api</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/developers/api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>API-referanse</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/identity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Identitet og tilgang</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/ledger/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Selskap og hovedbok</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/sales/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Salg og reskontro</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/reports/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Regnskap og rapporter</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/bank/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bank og betaling</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/payroll/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lønn, timer og utlegg</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/inbox/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Innboks, import og jobber</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/shares/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Aksjeeierbok og anlegg</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Integrasjoner, agenter og meldinger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/verification/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Forankring og verifisering</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/api/platform/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Plattform (leverandørens konsoll)</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/developers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Introduksjon</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/getting-started/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kom i gang for integrasjoner</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/authentication/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Autentisering</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/access-and-roles/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tilgang og roller for integrasjoner</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/conventions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Konvensjoner</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/examples/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Eksempler</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/mcp-and-agents/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP og agenter</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/verify-it-yourself/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Verifiser selv</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/self-hosting/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Selvhosting</span></a></li><li data-astro-cid-rmhv4bp6><a href="/developers/contributing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bidra</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Teknisk dokumentasjon</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/teknisk/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Teknisk dokumentasjon</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/abonnement/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Abonnement: regnmeds egen kasse</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/agent/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ta med din egen agent</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/aksjonaer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Aksjeeierbok og aksjonærregisteroppgave (RF-1086)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/anchoring/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>External anchoring of chain heads</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/anlegg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Anleggsregister og avskrivninger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>API-referanse</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/arsavslutning/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Årsavslutning</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/attestering/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Attestering: godkjenningsflyt før bokføring og betaling</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/auth/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Tilgang: hvem kan gjøre hva</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/balansedokumentasjon/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Balansedokumentasjon</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/bank/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bank reconciliation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/betaling/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Betalingsliste og remittering (pain.001)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/bilagsinnboks/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bilagsinnboks</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/bilagstolkning/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bilagstolkning: forslag fra dokumentets egen tekst</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/blob-store/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Dokumenter i objektlagring</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/budsjett/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Budsjett og avviksrapport</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/deploy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Deployment</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/dimensjoner/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Dimensjoner: avdeling og prosjekt</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/efaktura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>E-faktura ut fra 1. januar 2027 — forslag</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/ehf/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>EHF: elektronisk faktura ut og inn</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/epost-inn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>E-post-inn til bilagsinnboksen</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/faktura/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Utgående faktura</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/frugality/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The frugality budget</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/gov/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The government rail: Maskinporten and Skatteetaten&#39;s APIs</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/hovedbok/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Hovedbok: kontoplan og manuell bilagsføring</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/inntektsmelding/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Inntektsmelding til Nav</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/integrations/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Maskin-tilgang til API-et</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/jobs/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bakgrunnsjobber</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/kontantsalg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kontantsalg</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/ledger/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The ledger: append-only, hash-chained, independently verifiable</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/lonn/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lønn — første del</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/marketplace/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Marketplace: onboarding from the official registries</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/meldinger/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Meldinger — samtaler mellom folk som jobber sammen</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/migration/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Migration: SAF-T import</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/mva/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Merverdiavgift: codes, rates, spesifikasjon, melding</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/perioder/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Periodelåsing og bilagsvedlegg</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/periodisering/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Periodisering</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/portal/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The portal</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/produkter/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Produktregister og enkelt varelager</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/purring/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Betalingsoppfølging (purring)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/rapporter/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Lovpålagte spesifikasjoner og rapporter</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/regelverk/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Regelverk som data</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/reskontro/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Reskontro: kunde- og leverandørspesifikasjon</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/revisjon/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Revisorrollen og verifikasjonsrapporten</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/selvstendig/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Betalinger til selvstendig næringsdrivende (tidligere RF-1321)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/skattemelding/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Skattemelding og næringsspesifikasjon (#11) — kartlagt, ikke bygget</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/timer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Timeføring</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/trekkpalegg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Trekkpålegg</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/utlegg/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Utlegg og kjøregodtgjørelse</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/valuta/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Flervaluta</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/vilkar-teknisk/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kundevilkårene i koden</span></a></li><li data-astro-cid-rmhv4bp6><a href="/teknisk/aarsregnskap/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Årsregnskap til Regnskapsregisteret</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/BogenTech/regnmed" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Velg tema</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Mørk</option><option value="light" data-astro-cid-2z5xp7gb>Lys</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Velg språk</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="/teknisk/aarsregnskap/" data-astro-cid-2z5xp7gb>Norsk</option><option value="/en/teknisk/aarsregnskap/" data-astro-cid-2z5xp7gb>English</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>På denne siden<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Oversikt</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#regelverket" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Regelverket</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#innsendingsveien" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Innsendingsveien</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#signeringen-krever-en-person-i-id-porten" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Signeringen krever en person i ID-porten</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#formatet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Formatet</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#vendorede-filer" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Vendorede filer</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#hva-regnmed-bygger" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Hva regnmed bygger</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tallene" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tallene</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#hovedskjemaet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Hovedskjemaet</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#api-og-portal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>API og portal</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#testet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Testet</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#hva-som-gjenstår" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Hva som gjenstår</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#det-brukeren-må-gjøre" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Det brukeren må gjøre</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#det-som-må-avgjøres-før-det-bygges-videre" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Det som må avgjøres før det bygges videre</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#ikke-bygget" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Ikke bygget</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">På denne siden</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Oversikt</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#regelverket" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Regelverket</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#innsendingsveien" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Innsendingsveien</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#signeringen-krever-en-person-i-id-porten" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Signeringen krever en person i ID-porten</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#formatet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Formatet</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#vendorede-filer" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Vendorede filer</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#hva-regnmed-bygger" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Hva regnmed bygger</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#tallene" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Tallene</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#hovedskjemaet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Hovedskjemaet</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#api-og-portal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>API og portal</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#testet" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Testet</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#hva-som-gjenstår" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Hva som gjenstår</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#det-brukeren-må-gjøre" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Det brukeren må gjøre</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#det-som-må-avgjøres-før-det-bygges-videre" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Det som må avgjøres før det bygges videre</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#ikke-bygget" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Ikke bygget</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="nb" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Årsregnskap til Regnskapsregisteret</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>Regnskapspliktige skal sende årsregnskapet til Regnskapsregisteret i
+Brønnøysund. Issue #12. For regnskapsåret 2026 er siste frist uten
+forsinkelsesgebyr <strong>31. juli 2027</strong>.</p>
+<p>regnmed lager tallene til skjemaet RR-0002 fra hovedboken. De vises i
+portalen og kan lastes ned som underskjemaet i Brønnøysundregistrenes eget
+XML-format. <strong>Innsending fra regnmed er ikke bygget.</strong> Den venter på
+leverandørtilgangen og på at signeringen er avklart, se
+<a href="#hva-som-gjenst%C3%A5r">Hva som gjenstår</a>. I mellomtiden fører kunden tallene
+inn i Altinn-skjemaet selv.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="regelverket">Regelverket</h2><a class="sl-anchor-link" href="#regelverket"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Regelverket”</span></a></div>
+<p>Kilder: regnskapsloven (LOV-1998-07-17-56, sist endret ved
+LOV-2025-06-20-106), regnskapsforskriften kap. 8 (FOR-2006-09-07-1062) og
+brreg.no. Lest 2026-11-29.</p>
+<ul>
+<li><strong>Fastsettelse, § 3-1 annet ledd.</strong> Årsregnskapet skal fastsettes senest
+seks måneder etter regnskapsårets slutt. For et kalenderår er det
+30. juni.</li>
+<li><strong>Underskrift, § 3-5.</strong> Årsregnskapet skal underskrives av alle
+styremedlemmene og daglig leder. Dette gjelder selve årsregnskapet.
+Altinn krever ikke at det innsendte dokumentet er underskrevet («Det er
+ikke krav om at årsregnskapet er underskrevet», info.altinn.no). Én
+person med rett til det signerer innsendingen.</li>
+<li><strong>Innsendingsplikt, § 8-1.</strong> Den regnskapspliktige sender årsregnskapet,
+og der det kreves også årsberetning og revisjonsberetning, til
+Regnskapsregisteret.</li>
+<li><strong>Frist, § 8-2.</strong> Innen én måned etter fastsettelsen.</li>
+<li><strong>Forsinkelsesgebyr, § 8-3 og forskriften § 8-3-1.</strong> Gebyret løper hvis
+ingenting er mottatt <strong>før 1. august</strong> året etter regnskapsåret. Det er
+ett rettsgebyr per uke i 8 uker, to per uke i 10 uker og tre per uke i
+8 uker. Det blir 52 rettsgebyr. Med rettsgebyret på 1 345 kr er det
+69 940 kr (brreg.no).</li>
+<li><strong>Elektronisk innsending, forskriften § 8-2-1.</strong> Gjennom Altinn.</li>
+<li><strong>Størrelsesgrenser, § 1-5</strong> (endret ved LOV-2024-06-21-42, i kraft
+<ol>
+<li>november 2024). De gamle grensene på 70/35/50 gjelder ikke lenger.</li>
+</ol>
+<ul>
+<li><em>Små foretak</em>: overskrider på balansedagen høyst én av tre grenser:
+balansesum 84 mill. kr, salgsinntekt 168 mill. kr og 50 årsverk i
+gjennomsnitt.</li>
+<li><em>Mikroforetak</em>: grensene er 5 mill. kr, 10 mill. kr og 10 årsverk.
+Mikroforetak følger reglene for små foretak.</li>
+<li>Et foretak skifter kategori først når grensene er passert to år på
+rad (§ 1-5 åttende ledd).</li>
+<li>Altinn-skjemaets hjelpetekst har byttet om de to beløpene. Loven sier
+balansesum 84 mill. kr og salgsinntekt 168 mill. kr.</li>
+<li>Foretak av allmenn interesse følger reglene for store foretak (§ 1-6).</li>
+</ul>
+</li>
+<li><strong>Sammenligningstall, § 6-6.</strong> Fjorårets tall skal vises ved siden av.</li>
+</ul>
+<p>Overgangsregelen for hvilket regnskapsår de nye grensene første gang
+gjelder, er ikke kontrollert. regnmed regner ikke ut størrelseskategorien.
+Kunden svarer selv i skjemaet om reglene for små foretak er fulgt.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="innsendingsveien">Innsendingsveien</h2><a class="sl-anchor-link" href="#innsendingsveien"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Innsendingsveien”</span></a></div>
+<p>Alt under er lest fra primærkilder 2026-11-29. Ingenting er sendt inn,
+bestilt eller godtatt.</p>
+<p><strong>Skjemaet er en Altinn 3-app.</strong> Brønnøysundregistrene har ikke noe eget
+API. Appen for vanlige selskaper er <code dir="auto">brg/aarsregnskap-vanlig-202406</code>,
+«Årsregnskap RR-0002»:</p>
+<ul>
+<li>Produksjon: <code dir="auto">https://brg.apps.altinn.no/brg/aarsregnskap-vanlig-202406</code>
+(lenket fra
+<a href="https://info.altinn.no/skjemaoversikt/bronnoysundregistrene/arsregnskap/">info.altinn.no</a>)</li>
+<li>Test: <code dir="auto">https://brg.apps.tt02.altinn.no/brg/aarsregnskap-vanlig-202406</code>,
+med samme metadata som produksjon</li>
+</ul>
+<p>Søsterappene <code dir="auto">-begr-202405</code> (begrenset regnskapsplikt), <code dir="auto">-funk-202405</code>
+(oppstilling etter funksjon) og <code dir="auto">-ideelle-202402</code> (ideelle organisasjoner)
+dekker andre tilfeller. regnmed lager bare <code dir="auto">vanlig</code>.</p>
+<p>Altinn 2-tjenesten gikk parallelt til 31. mars 2026 ifølge Brønnøysunds
+webinar 9. september 2025. Digdir oppgir 31. mai 2026 for når hele
+Altinn II stenger for innsending. Ingen side på brreg.no bekrefter den
+faktiske stengedatoen, men begge datoene er passert.</p>
+<p><strong>Datatypene</strong> står i appens <code dir="auto">applicationmetadata</code>, vendored i
+<code dir="auto">aarsregnskap/applicationmetadata.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Datatype</th>
+<th>Innhold</th>
+<th>Antall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Hovedskjema</code></td>
+<td>XML, modell <code dir="auto">RR0002H_M</code>, dataFormatId 1266, versjon 51820</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code dir="auto">Underskjema</code></td>
+<td>XML, modell <code dir="auto">RR0002U_M</code>, dataFormatId 758, versjon 51980</td>
+<td>1–2 (selskap, eventuelt konsern)</td>
+</tr>
+<tr>
+<td><code dir="auto">Vedlegg</code></td>
+<td>pdf, doc(x), xls(x), rtf, odt, ods, jpg, png, tif. Høyst 30 MB</td>
+<td>0–20</td>
+</tr>
+<tr>
+<td><code dir="auto">VedleggBaerekraft</code></td>
+<td>zip</td>
+<td>0–1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prosessen</strong> står i <code dir="auto">aarsregnskap/process.bpmn</code>. Først kommer oppgaven
+<code dir="auto">Utfylling</code>, med handlingen <code dir="auto">confirm</code>. Så kommer <code dir="auto">Signering</code>, en
+signeringsoppgave med handlingene <code dir="auto">sign</code> og <code dir="auto">reject</code>, og til slutt
+avslutning.</p>
+<p><strong>API-flyten</strong> er Altinns vanlige app-API. Altinns egen dokumentasjon
+bruker nettopp årsregnskapet som eksempel
+(<a href="https://docs.altinn.studio/nb/altinn-studio/v8/guides/integration/sbs/apis/">sbs/apis</a>):</p>
+<ol>
+<li>opprett instans</li>
+<li>last opp <code dir="auto">Hovedskjema</code> og <code dir="auto">Underskjema</code>, og eventuelle vedlegg</li>
+<li><code dir="auto">process/next</code> til signering</li>
+<li>signer</li>
+<li>hent kvitteringen</li>
+</ol>
+<p>Det er samme maskineri som mva-meldingen allerede bruker
+(<a href="/teknisk/mva/">mva.md</a>).</p>
+<p><strong>Hvem kan handle</strong> står i Altinns ressursregister. Rollene er REPR,
+KONT, MEDL, FFØR, NEST og KNUF. Tilgangspakkene er
+<code dir="auto">regnskap-okonomi-rapport</code>, <code dir="auto">regnskapsforer-med-signeringsrettighet</code>,
+<code dir="auto">regnskapsforer-uten-signeringsrettighet</code>, <code dir="auto">regnskapsforer-lonn</code>,
+<code dir="auto">ansvarlig-revisor</code>, <code dir="auto">revisormedarbeider</code>, <code dir="auto">forretningsforer-eiendom</code> og
+<code dir="auto">tjenester-nuf</code>. Utdraget er vendored i
+<code dir="auto">aarsregnskap/resourceregistry.policy-subjects.json</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="signeringen-krever-en-person-i-id-porten">Signeringen krever en person i ID-porten</h3><a class="sl-anchor-link" href="#signeringen-krever-en-person-i-id-porten"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Signeringen krever en person i ID-porten”</span></a></div>
+<p>Brønnøysund skriver i webinaret 9. september 2025: «Signering krever at
+man er autentisert som person via ID-Porten». De omtaler det som et
+formkrav. En <strong>systembruker</strong> kan opprette instansen, fylle den ut, laste
+opp vedlegg og låse skjemaet («komplett innsending»), men ikke signere.
+Altinns oppsettsside sier det samme: sluttbrukeren hos kunden må
+fortsatt signere årsregnskapet etter at det er ferdig utfylt.</p>
+<p>Det gir to veier:</p>
+<ol>
+<li><strong>Systembruker fyller ut, personen signerer i Altinn.</strong> regnmed sender
+et komplett, låst skjema. Daglig leder eller en annen med rett åpner
+det i Altinn og signerer. Systembrukeren er allerede bygget for
+a-meldingen (<a href="/teknisk/gov/">gov.md</a>, #180).</li>
+<li><strong>Hele innsendingen på personens ID-porten-token.</strong> Webinaret kaller
+dette «Systeminnsending med signering ID-porten». Det er samme mønster
+som mva-meldingens «Godkjenn og send» (<a href="/teknisk/mva/">mva.md</a>). Personen
+logger inn med ID-porten for akkurat denne innsendingen, og regnmed
+oppretter instansen, laster opp, bekrefter og signerer på personens
+vegne. Scopene er de samme som mva-meldingen bruker:
+<code dir="auto">altinn:instances.read</code> og <code dir="auto">altinn:instances.write</code>. ID-porten-klienten
+har dem allerede.</li>
+</ol>
+<p><strong>Anbefaling: vei 2</strong>, med mva-meldingens godkjenningsflyt gjenbrukt.
+Personen ser tallene, logger inn med ID-porten og har signert når flyten
+er ferdig. Det er det samme løftet regnmed allerede gir for
+mva-meldingen. Policyen gir også tilgangspakkene <code dir="auto">sign</code>, men det er ikke
+avklart om appen håndhever personkravet i egen logikk. Det må prøves i
+TT02.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="formatet">Formatet</h2><a class="sl-anchor-link" href="#formatet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Formatet”</span></a></div>
+<p>Begge dokumentene er XML i Altinns orid-dialekt: <code dir="auto">&lt;felt orid="1340"&gt;verdi&amp;lt;/felt&amp;gt;</code>.</p>
+<ul>
+<li>Hovedskjemaet har navnerommet
+<code dir="auto">http://schema.brreg.no/regnsys/aarsregnskap_vanlig</code>.</li>
+<li>Underskjemaet har
+<code dir="auto">http://schema.brreg.no/regnsys/aarsregnskap_vanlig/underskjema</code>.</li>
+<li>Rotelementet er <code dir="auto">melding</code> i begge.</li>
+</ul>
+<p><strong>XSD-ene er ikke offentlige.</strong> De ligger ikke på GitHub (brreg har bare
+regnskapsregister-API-et der), ikke på brreg.no og ikke i
+Altinn Studio-repoet uten innlogging. Brønnøysund deler leverandørpakken
+med XSD-er, Postman-samling og PDF-veiledning i en Slack-kanal. Man får
+tilgang ved å skrive til <a href="mailto:lab@brreg.no">lab@brreg.no</a>.</p>
+<p>Det som er vendored i stedet er <strong>JSON-skjemaene appen selv serverer</strong>, i
+<code dir="auto">aarsregnskap/Hovedskjema.schema.json</code> og
+<code dir="auto">aarsregnskap/Underskjema.schema.json</code>, hentet fra
+<code dir="auto">…/api/jsonschema/{datatype}</code>. Altinn Studio genererer dem fra XSD-ene, og
+de beholder XSD-ens metadata:</p>
+<ul>
+<li>navnerom og rotelement</li>
+<li>attributter</li>
+<li>orid-konstanter</li>
+<li><code dir="auto">minOccurs</code>/<code dir="auto">maxOccurs</code></li>
+<li>elementrekkefølgen</li>
+</ul>
+<p>Testene validerer mot dem. Når XSD-pakken er hentet, skal den vendores
+her og testene få en xmllint-validering ved siden av, slik
+aksjonærregisteroppgaven har.</p>
+<p><strong>Rekkefølgen betyr noe.</strong> Appen leser XML-en inn i en .NET-modell.
+Elementer i feil rekkefølge kan bli forkastet uten feilmelding. Skjemaet
+setter dessuten noen summer <strong>først</strong> i gruppen: driftsresultatet før
+inntektene, sum eiendeler før anleggsmidlene. Testene sjekker
+rekkefølgen mot skjemaet, og de er sett feile på et element i feil
+rekkefølge.</p>
+<p>Appens egne regler som ikke står i skjemaet:</p>
+<ul>
+<li><code dir="auto">noteMaskinellBehandling</code> er påkrevd og «må enten være 10 eller 20».
+Hva verdiene betyr, er ikke publisert.</li>
+<li><code dir="auto">systemNavn</code> er påkrevd. Det skal være en konstant fra den som drifter
+programvaren og kan ikke være «altinn».</li>
+<li>Valør <code dir="auto">H</code> betyr hele kroner. Med <code dir="auto">T</code> eller <code dir="auto">M</code> ganger
+Regnskapsregisteret tallene med 1 000 eller 1 000 000.</li>
+<li><code dir="auto">regnskapsreglerSelskap</code>: <code dir="auto">nei</code> betyr regnskapslovens alminnelige
+regler og <code dir="auto">ja</code> betyr IFRS. Det står i appens kodeliste
+<code dir="auto">…/api/options/regnskapsregler</code>.</li>
+<li>Små foretak skal gi én note <strong>i skjemaet</strong>: gjennomsnittlig antall
+årsverk. Andre noter kan fylles ut i skjemaet eller legges ved som fil.
+Små foretak legger hverken ved årsberetning eller
+kontantstrømoppstilling. Revisjonsberetningen legges ved når foretaket
+har revisor.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="vendorede-filer">Vendorede filer</h3><a class="sl-anchor-link" href="#vendorede-filer"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Vendorede filer”</span></a></div>
+<p>Filene ble hentet uten innlogging 2026-11-29 og ligger uendret i
+<code dir="auto">aarsregnskap/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Fil</th>
+<th>Kilde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Hovedskjema.schema.json</code></td>
+<td><code dir="auto">https://brg.apps.altinn.no/brg/aarsregnskap-vanlig-202406/api/jsonschema/Hovedskjema</code></td>
+</tr>
+<tr>
+<td><code dir="auto">Underskjema.schema.json</code></td>
+<td><code dir="auto">…/api/jsonschema/Underskjema</code></td>
+</tr>
+<tr>
+<td><code dir="auto">applicationmetadata.json</code></td>
+<td><code dir="auto">…/api/v1/applicationmetadata</code></td>
+</tr>
+<tr>
+<td><code dir="auto">process.bpmn</code></td>
+<td><code dir="auto">…/api/v1/meta/process</code></td>
+</tr>
+<tr>
+<td><code dir="auto">resourceregistry.policy-subjects.json</code></td>
+<td><code dir="auto">https://platform.altinn.no/resourceregistry/api/v1/resource/app_brg_aarsregnskap-vanlig-202406/policy/subjects</code></td>
+</tr>
+</tbody>
+</table>
+<p>Hent dem på nytt når Brønnøysund publiserer en ny app (appnavnet bærer
+årstallet), og sjekk dem ved den årlige regelverksrevisjonen.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hva-regnmed-bygger">Hva regnmed bygger</h2><a class="sl-anchor-link" href="#hva-regnmed-bygger"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hva regnmed bygger”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="tallene">Tallene</h3><a class="sl-anchor-link" href="#tallene"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tallene”</span></a></div>
+<p><code dir="auto">regnmed-core::annual_accounts</code> lager underskjemaet fra saldoene i
+hovedboken. Saldoene er de samme <code dir="auto">SUM</code>-spørringene som resultatregnskapet
+og balansen bruker (<a href="/teknisk/rapporter/">rapporter.md</a>).</p>
+<p><strong>Hver NS 4102-kontoserie hører til nøyaktig én linje.</strong> Tabellen står ett
+sted (<code dir="auto">RANGES</code>). En test går gjennom alle kontoer fra 1000 til 8999 og
+krever at hver av dem treffer én linje, eller at den står på listen over
+kontoer som nektes.</p>
+<table>
+<thead>
+<tr>
+<th>Kontoer</th>
+<th>Linje i RR-0002</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000–1019</td>
+<td>Forskning og utvikling</td>
+</tr>
+<tr>
+<td>1020–1069</td>
+<td>Konsesjoner, patenter, lisenser, varemerker o.l.</td>
+</tr>
+<tr>
+<td>1070–1079</td>
+<td>Utsatt skattefordel</td>
+</tr>
+<tr>
+<td>1080–1099</td>
+<td>Goodwill</td>
+</tr>
+<tr>
+<td>1100–1199</td>
+<td>Tomter, bygninger og annen fast eiendom</td>
+</tr>
+<tr>
+<td>1200–1219</td>
+<td>Maskiner og anlegg</td>
+</tr>
+<tr>
+<td>1220–1229</td>
+<td>Skip, rigger, fly o.l.</td>
+</tr>
+<tr>
+<td>1230–1299</td>
+<td>Driftsløsøre, inventar, verktøy, kontormaskiner o.l.</td>
+</tr>
+<tr>
+<td>1300–1309</td>
+<td>Investeringer i datterselskap</td>
+</tr>
+<tr>
+<td>1310–1319</td>
+<td>Investeringer i annet foretak i samme konsern</td>
+</tr>
+<tr>
+<td>1320–1329</td>
+<td>Lån til foretak i samme konsern</td>
+</tr>
+<tr>
+<td>1330–1339</td>
+<td>Investeringer i tilknyttet selskap</td>
+</tr>
+<tr>
+<td>1340–1349</td>
+<td>Lån til tilknyttet selskap og felles kontrollert virksomhet</td>
+</tr>
+<tr>
+<td>1350–1359</td>
+<td>Investeringer i aksjer og andeler</td>
+</tr>
+<tr>
+<td>1360–1369</td>
+<td>Obligasjoner</td>
+</tr>
+<tr>
+<td>1370–1399</td>
+<td>Andre fordringer (anleggsmidler)</td>
+</tr>
+<tr>
+<td>1400–1499</td>
+<td>Lager av varer og annen beholdning</td>
+</tr>
+<tr>
+<td>1500, 1502–1529</td>
+<td>Kundefordringer</td>
+</tr>
+<tr>
+<td>1501, 1560–1564</td>
+<td>Fordringer på foretak i samme konsern</td>
+</tr>
+<tr>
+<td>1780–1789</td>
+<td>Krav på innbetaling av selskapskapital</td>
+</tr>
+<tr>
+<td>1530–1559, 1565–1779, 1790–1799</td>
+<td>Andre fordringer (1565 er fordring på eier eller styremedlem, ikke konsern)</td>
+</tr>
+<tr>
+<td>1810–1819</td>
+<td>Markedsbaserte aksjer</td>
+</tr>
+<tr>
+<td>1820–1839</td>
+<td>Markedsbaserte obligasjoner</td>
+</tr>
+<tr>
+<td>1800–1809, 1840–1899</td>
+<td>Andre finansielle instrumenter (Skatteetatens 1800 er ikke-markedsbaserte aksjer)</td>
+</tr>
+<tr>
+<td>1900–1999</td>
+<td>Bankinnskudd, kontanter o.l.</td>
+</tr>
+<tr>
+<td>2000–2009</td>
+<td>Selskapskapital</td>
+</tr>
+<tr>
+<td>2010–2019</td>
+<td>Egne aksjer</td>
+</tr>
+<tr>
+<td>2020–2029</td>
+<td>Overkurs</td>
+</tr>
+<tr>
+<td>2030–2039</td>
+<td>Annen innskutt egenkapital</td>
+</tr>
+<tr>
+<td>2040–2049</td>
+<td>Fond</td>
+</tr>
+<tr>
+<td>2050–2079</td>
+<td>Annen egenkapital (udekket tap når saldoen er negativ)</td>
+</tr>
+<tr>
+<td>2080–2099</td>
+<td>Udekket tap</td>
+</tr>
+<tr>
+<td>2100–2119</td>
+<td>Pensjonsforpliktelser</td>
+</tr>
+<tr>
+<td>2120–2129</td>
+<td>Utsatt skatt</td>
+</tr>
+<tr>
+<td>2180–2199</td>
+<td>Andre avsetninger for forpliktelser</td>
+</tr>
+<tr>
+<td>2200–2209</td>
+<td>Konvertible lån (langsiktig)</td>
+</tr>
+<tr>
+<td>2210–2219</td>
+<td>Obligasjonslån</td>
+</tr>
+<tr>
+<td>2220–2249</td>
+<td>Gjeld til kredittinstitusjoner (langsiktig)</td>
+</tr>
+<tr>
+<td>2260–2269</td>
+<td>Langsiktig gjeld til foretak i samme konsern</td>
+</tr>
+<tr>
+<td>2280–2289</td>
+<td>Ansvarlig lånekapital</td>
+</tr>
+<tr>
+<td>2130–2179, 2250–2259, 2270–2279, 2290–2299</td>
+<td>Øvrig langsiktig gjeld (2130 derivater og 2160 uopptjent inntekt er gjeld, ikke avsetninger)</td>
+</tr>
+<tr>
+<td>2300–2319</td>
+<td>Konvertible lån (kortsiktig)</td>
+</tr>
+<tr>
+<td>2350–2359</td>
+<td>Sertifikatlån</td>
+</tr>
+<tr>
+<td>2360–2399</td>
+<td>Gjeld til kredittinstitusjoner (kortsiktig)</td>
+</tr>
+<tr>
+<td>2400–2459</td>
+<td>Leverandørgjeld</td>
+</tr>
+<tr>
+<td>2500–2599</td>
+<td>Betalbar skatt</td>
+</tr>
+<tr>
+<td>2600–2799</td>
+<td>Skyldige offentlige avgifter</td>
+</tr>
+<tr>
+<td>2800–2899</td>
+<td>Utbytte</td>
+</tr>
+<tr>
+<td>2460–2469, 2920–2929</td>
+<td>Kortsiktig gjeld til foretak i samme konsern</td>
+</tr>
+<tr>
+<td>2320–2349, 2470–2499, 2900–2919, 2930–2999</td>
+<td>Annen kortsiktig gjeld</td>
+</tr>
+<tr>
+<td>3000–3399</td>
+<td>Salgsinntekt</td>
+</tr>
+<tr>
+<td>3400–3999</td>
+<td>Annen driftsinntekt</td>
+</tr>
+<tr>
+<td>4000–4999</td>
+<td>Varekostnad</td>
+</tr>
+<tr>
+<td>5000–5999</td>
+<td>Lønnskostnad</td>
+</tr>
+<tr>
+<td>6000–6049</td>
+<td>Avskrivning</td>
+</tr>
+<tr>
+<td>6050–6099</td>
+<td>Nedskrivning</td>
+</tr>
+<tr>
+<td>6100–7999</td>
+<td>Annen driftskostnad</td>
+</tr>
+<tr>
+<td>8000–8029</td>
+<td>Inntekt på investering i datterselskap og tilknyttet selskap</td>
+</tr>
+<tr>
+<td>8030–8039</td>
+<td>Renteinntekt fra foretak i samme konsern</td>
+</tr>
+<tr>
+<td>8040–8053</td>
+<td>Annen renteinntekt</td>
+</tr>
+<tr>
+<td>8080–8089</td>
+<td>Verdiøkning av finansielle instrumenter</td>
+</tr>
+<tr>
+<td>8090–8099</td>
+<td>Inntekt på andre investeringer</td>
+</tr>
+<tr>
+<td>8054–8079</td>
+<td>Annen finansinntekt (8054/8059 er garantiinntekter)</td>
+</tr>
+<tr>
+<td>8100–8104</td>
+<td>Verdireduksjon av finansielle instrumenter</td>
+</tr>
+<tr>
+<td>8110–8119</td>
+<td>Nedskrivning av finansielle eiendeler</td>
+</tr>
+<tr>
+<td>8130–8139</td>
+<td>Rentekostnad til foretak i samme konsern</td>
+</tr>
+<tr>
+<td>8140–8153</td>
+<td>Annen rentekostnad</td>
+</tr>
+<tr>
+<td>8105–8109, 8120–8129, 8154–8199</td>
+<td>Annen finanskostnad</td>
+</tr>
+<tr>
+<td>8300–8399</td>
+<td>Skattekostnad</td>
+</tr>
+<tr>
+<td>8800</td>
+<td>Disponering. Inngår ikke i resultatet (<a href="/teknisk/arsavslutning/">arsavslutning.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Grensene følger NS 4102 og Skatteetatens grupperingskodeliste, som
+SAF-T-eksporten alt bruker (<code dir="auto">saft/naeringsspesifikasjon_2025-2026.csv</code>).
+Kontoplanen regnmed sår, er den samme listen. En test går gjennom hver kode
+i listen og krever to ting:</p>
+<ul>
+<li>koden havner i delen kodelistens egen kategori sier, for eksempel
+kortsiktig gjeld eller finanskostnad</li>
+<li>konsernlinjene har nøyaktig de kodene som sier «samme konsern». Unntaket
+er garanti- og finansposter mot konsern (8054, 8075, 8154, 8175), som
+oppstillingsplanen ikke har egen konsernlinje for</li>
+</ul>
+<p>Testen er sett feile på 1565 lagt på konsernfordringer.
+Kontoplanen er standard, men hvilken linje en kontoserie hører til, er en
+vurdering. Tabellen bør derfor gås over av en regnskapsfører før første
+innsending.</p>
+<p><strong>Det som ikke kan plasseres, stopper innsendingen.</strong> Det gjelder 8200–8299,
+8400–8799, 8801–8999, klasse 0 og 9, og kontonumre som ikke begynner med
+fire sifre. Har en slik konto saldo, vises den som en hindring, og filen
+lages ikke (bokføringsloven § 4 nr. 2). Den forsvinner aldri i stillhet.</p>
+<p><strong>Fortegn:</strong> Inntekter, finansinntekter, egenkapital og gjeld vises
+positive. Kostnader og eiendeler vises som bokført.</p>
+<p><strong>Hele kroner:</strong> Hver linje rundes av én gang, med halve kroner bort fra
+null. Hver sum er summen av de avrundede linjene, så skjemaet går opp.
+Avrundingen kan gi noen kroner forskjell mellom eiendelene og egenkapital
+og gjeld. Forskjellen legges på annen egenkapital, og beløpet vises i
+portalen. Hver balanselinje kan flytte summen med høyst en halv krone, så
+en forskjell større enn halvparten av antall balanselinjer er ikke
+avrunding. Da er balansen feil, og det vises som en hindring.</p>
+<p>Årsresultatet er summen av de avrundede resultatlinjene. Det kan derfor
+avvike fra det bokførte resultatet med høyst en halv krone per linje. Den
+samme forskjellen havner i annen egenkapital gjennom avrundingen over.</p>
+<p><strong>Disponeringen</strong> følger det årsavslutningen bokfører
+(<a href="/teknisk/arsavslutning/">arsavslutning.md</a>): årsresultatet føres på 2050.</p>
+<ul>
+<li>En negativ annen egenkapital vises i balansen som udekket tap
+(rskl. § 6-2). Flyttingen gjøres etter avrundingen, så en
+avrundingsrest ikke kan stå igjen som −1 kr annen egenkapital.</li>
+<li>Disponeringen sier det samme som balansen. Den delen av resultatet som
+endret det udekkede tapet, står på «Udekket tap». Resten står på
+«Overføringer til/fra annen egenkapital».</li>
+<li>Inngangen regnes som annen egenkapital ved årets slutt minus
+årsresultatet. Andre bevegelser på 2050 i året, for eksempel utbytte,
+gjør dette anslaget unøyaktig.</li>
+<li>Et AS med 30 000 kr i aksjekapital som taper 20 000 kr første år, får
+udekket tap −20 000 både i balansen og i disponeringen.</li>
+<li>Fortegnet på disponeringens «Udekket tap» er ikke bekreftet av
+Brønnøysund. Det er lagt til spørsmålene nedenfor.</li>
+</ul>
+<p><strong>Hindringer.</strong> Filen lages ikke før alle disse er borte:</p>
+<ul>
+<li>regnskapsåret er ikke over</li>
+<li>resultatet er ikke disponert, det vil si at året ikke er avsluttet.
+Det gjelder også fjoråret når fjorårstallene er med</li>
+<li>en konto som ikke kan plasseres har saldo</li>
+<li>balansen går ikke opp</li>
+</ul>
+<p><strong>Fjorårets tall</strong> kommer med når hovedboken har noe for fjoråret
+(rskl. § 6-6). For et nytt selskap er det ingen fjorårskolonne.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="hovedskjemaet">Hovedskjemaet</h3><a class="sl-anchor-link" href="#hovedskjemaet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hovedskjemaet”</span></a></div>
+<p><code dir="auto">render_main_form</code> lager hovedskjemaet for et selskapsregnskap etter
+regnskapslovens alminnelige regler, og bare for selskaper som ikke er
+morselskap.</p>
+<ul>
+<li><strong>Fra kunden:</strong> fastsettelsesdato, hvem som bekrefter fastsettelsen, om
+reglene for små foretak er fulgt, om revisjonen er valgt bort og om
+regnskapet er utarbeidet av autorisert regnskapsfører. Alt dette er
+kundens egne opplysninger og utledes aldri.</li>
+<li><strong>Kontroller:</strong> fastsettelsesdatoen må være etter regnskapsårets slutt,
+organisasjonsnummeret må ha ni sifre, og systemnavnet kan ikke være
+«altinn».</li>
+<li><strong>Ikke i API-et ennå:</strong> det gjelder til innsendingen bygges, fordi
+<code dir="auto">noteMaskinellBehandling</code> ikke kan fylles ut før det er avklart hva
+verdiene betyr.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="api-og-portal">API og portal</h3><a class="sl-anchor-link" href="#api-og-portal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “API og portal”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Endepunkt</th>
+<th>Rett</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">GET /companies/{id}/reports/arsregnskap?year=</code></td>
+<td><code dir="auto">RAPPORT_LES</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET …/reports/arsregnskap?year=&amp;format=xml[&amp;aarsverk=]</code></td>
+<td><code dir="auto">RAPPORT_LES</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forhåndsvisningen</strong> (<code dir="auto">?year=</code>) svarer med:</p>
+<ul>
+<li><code dir="auto">linjer</code>: linje, ledetekst, del, om den er en sum, <code dir="auto">ar_kr</code> og <code dir="auto">fjor_kr</code></li>
+<li><code dir="auto">hindringer</code></li>
+<li><code dir="auto">avrunding_kr</code></li>
+<li><code dir="auto">frist</code></li>
+<li><code dir="auto">innsending_mulig</code>, som er <code dir="auto">false</code> til innsendingen er bygget</li>
+</ul>
+<p>Uten <code dir="auto">year</code> gjelder svaret fjoråret.</p>
+<p><strong>Filen</strong> (<code dir="auto">&amp;format=xml</code>) er underskjemaet. Den svarer <code dir="auto">400</code> med
+hindringene så lenge det finnes noen. <code dir="auto">aarsverk</code> er notelinjen om antall
+årsverk.</p>
+<p><strong>Portalen:</strong> fanen <strong>Årsregnskap</strong> under Rapporter. Den åpner på
+fjoråret, siden inneværende år aldri kan sendes inn. Den viser linjene i
+skjemaets rekkefølge med årets og fjorårets tall, delt i
+resultatregnskap, disponering, eiendeler og egenkapital og gjeld.
+Hindringene står øverst. Nedlastingen er sperret så lenge det finnes
+hindringer.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="testet">Testet</h3><a class="sl-anchor-link" href="#testet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testet”</span></a></div>
+<ul>
+<li><code dir="auto">regnmed-core::annual_accounts</code>:
+<ul>
+<li>alle kontoer fra 1000 til 8999 treffer nøyaktig én linje eller nektes</li>
+<li>hver kode i Skatteetatens standardliste havner i sin egen kategori, og
+konsernlinjene har nøyaktig konsernkodene</li>
+<li>et underskudd utover annen egenkapital disponeres som udekket tap, og
+et senere overskudd dekker det</li>
+<li>en negativ avrundingsrest blir udekket tap, ikke −1 kr annen
+egenkapital</li>
+<li>saldo på klasse 9 stopper filen</li>
+<li>årsresultatet avviker fra det bokførte med høyst en halv krone per
+linje</li>
+<li>et avsluttet år går opp og validerer mot skjemaet</li>
+<li>årsresultatet stemmer med resultatregnskapet</li>
+<li>fjorårstallene er med og validerer</li>
+<li>alle linjene samtidig validerer, så hver sti og orid er prøvd</li>
+<li>valideringen er sett feile på feil orid, ukjent element, feil
+rekkefølge og et desimaltall</li>
+<li>en konto utenfor planen nektes</li>
+<li>et udisponert resultat stopper filen</li>
+<li>avrunding per linje, og forskjellen havner i annen egenkapital</li>
+<li>en balanse som ikke går opp, kalles ikke avrunding</li>
+<li>negativ annen egenkapital vises som udekket tap</li>
+<li>hovedskjemaet validerer, og det nekter det appen nekter</li>
+</ul>
+</li>
+<li><code dir="auto">regnmed-api</code> (<code dir="auto">grupper/statements.rs</code>):
+<ul>
+<li>forhåndsvisningen og filen fra en ekte hovedbok, med fjoråret</li>
+<li>filen nektes før disponeringen</li>
+<li>et år som ikke er over</li>
+<li><code dir="auto">404</code> for en som ikke har tilgang</li>
+</ul>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="hva-som-gjenstår">Hva som gjenstår</h2><a class="sl-anchor-link" href="#hva-som-gjenstår"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hva som gjenstår”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="det-brukeren-må-gjøre">Det brukeren må gjøre</h3><a class="sl-anchor-link" href="#det-brukeren-må-gjøre"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det brukeren må gjøre”</span></a></div>
+<p>Ingenting av dette er gjort. regnmed har ikke kontaktet Brønnøysund eller
+Altinn.</p>
+<ol>
+<li>
+<p><strong>Skrive til <a href="mailto:lab@brreg.no">lab@brreg.no</a></strong> og be om tilgang til Slack-kanalen
+<code dir="auto">brg-sbs-årsregnskap-med-systembruker</code> for sluttbrukersystemer. Der
+ligger XSD-pakken, Postman-samlingen og veiledningen. Spør samtidig om
+dette:</p>
+<ul>
+<li>Hva betyr <code dir="auto">noteMaskinellBehandling</code> 10 og 20?</li>
+<li>Skal <code dir="auto">antallAarsverk</code> skrives med komma eller punktum?</li>
+<li>Krever appen at summene går opp, og hvordan behandles avrunding?</li>
+<li>Krever testmiljøet virksomhetssertifikat på syntetiske
+organisasjonsnumre? Webinaret 13. mars 2025 sier det.</li>
+<li>Kan signeringen gjøres med et personlig ID-porten-token gjennom
+API-et (vei 2 over)?</li>
+<li>Hvilket fortegn skal disponeringens «Udekket tap» (orid 185) ha
+ved underskudd?</li>
+</ul>
+</li>
+<li>
+<p><strong>Velge signeringsvei</strong> (vei 1 eller 2 over). Anbefalingen er vei 2,
+som gjenbruker mva-meldingens ID-porten-godkjenning.</p>
+</li>
+<li>
+<p><strong>Til test i TT02:</strong> et syntetisk aksjeselskap i
+<a href="https://www.skatteetaten.no/testnorge/">Tenor</a> med en TestID-person
+som daglig leder eller styreleder. regnmed har alt slike
+(<a href="/teknisk/mva/">mva.md</a>).</p>
+<ul>
+<li>Vei 2 trenger ingen ny bestilling. ID-porten-klienten har
+<code dir="auto">altinn:instances.read</code> og <code dir="auto">altinn:instances.write</code> fra
+mva-meldingen.</li>
+<li>Vei 1 krever at systemet i Altinns systemregister får
+tilgangspakken <code dir="auto">regnskap-okonomi-rapport</code>, og
+<code dir="auto">regnskapsforer-med-signeringsrettighet</code> for byråer. Kunden må så
+godkjenne de nye rettighetene på systembrukeren
+(<a href="/teknisk/gov/">gov.md</a>,
+<a href="https://docs.altinn.studio/nb/authorization/getting-started/systemuser/">systembruker</a>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Produksjon</strong> følger samme port som de andre skjemaene (#186):</p>
+<ul>
+<li>Altinns
+<a href="https://samarbeid.digdir.no/altinn/bruksvilkar-sluttbrukersystemleverandorer-i-altinn/3002">bruksvilkår for sluttbrukersystemleverandører</a></li>
+<li><a href="https://samarbeid.digdir.no/maskinporten/bruksvilkar-private-virksomheter/73">Maskinportens bruksvilkår</a></li>
+<li>produksjonsklienter</li>
+<li><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=D1aOAK8I7EygVrNUR1A5kcdP2Xp78HZOttvolvmHfSJUOFFBMThaOTI1UlVEVU9VM0FaTVZLMzg0Vi4u">registreringsskjemaet for sluttbrukersystemleverandører</a></li>
+</ul>
+<p>Brønnøysund har ikke noe eget <code dir="auto">brreg:</code>-scope og ingen egen avtale.</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="det-som-må-avgjøres-før-det-bygges-videre">Det som må avgjøres før det bygges videre</h3><a class="sl-anchor-link" href="#det-som-må-avgjøres-før-det-bygges-videre"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det som må avgjøres før det bygges videre”</span></a></div>
+<ul>
+<li>
+<p><strong>Notene.</strong> Små foretak skal ha noter om blant annet
+regnskapsprinsipper, antall årsverk, lønn og ytelser,
+aksjekapital og aksjonærer, egne aksjer, lån til ledende personer og
+gjeld med pant (rskl. kap. 7). regnmed lager bare tallet for antall
+årsverk, og kunden skriver det selv. Mye av resten kan utledes:</p>
+<ul>
+<li>aksjonærene fra aksjeeierboken (<a href="/teknisk/aksjonaer/">aksjonaer.md</a>)</li>
+<li>lønn og ytelser fra lønn (<a href="/teknisk/lonn/">lonn.md</a>)</li>
+<li>anleggsmidlene fra anleggsregisteret (<a href="/teknisk/anlegg/">anlegg.md</a>)</li>
+</ul>
+<p>Om regnmed skal lage notene, og om de skal fylles ut i skjemaet eller
+lages som PDF-vedlegg, er ikke avgjort. Til da skriver kunden notene og
+legger dem ved i Altinn.</p>
+</li>
+<li>
+<p><strong>Utbytte i disponeringen.</strong> Årsavslutningen fører hele resultatet til
+annen egenkapital. Et foreslått utbytte, ført som avsatt utbytte per
+31.12. (2050 mot 2800), vises riktig i balansen som kortsiktig gjeld.
+Disponeringslinjen viser det likevel som overført til annen egenkapital,
+ikke som utbytte. Det må avgjøres om årsavslutningen skal ta utbyttet
+som egen linje.</p>
+</li>
+<li>
+<p><strong>Disposisjonskontoene 8900–8999.</strong> regnmed disponerer på 8800
+(<a href="/teknisk/arsavslutning/">arsavslutning.md</a>). En historikk som bruker NS 4102s
+egne disposisjonskontoer, for eksempel 8960 overføringer annen
+egenkapital eller 8920 avsatt utbytte, får i dag hindringen «hører ikke
+til noen linje», også når den bare står i fjorårstallene. Om de skal
+leses som disponering og fordeles på overføringslinjene, er ikke
+avgjort.</p>
+</li>
+<li>
+<p><strong>Konsern og andre varianter.</strong> Morselskap, konsernregnskap, IFRS,
+oppstilling etter funksjon, begrenset regnskapsplikt, ideelle
+organisasjoner og utenlandske foretak (NUF) er ikke støttet.</p>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="ikke-bygget">Ikke bygget</h3><a class="sl-anchor-link" href="#ikke-bygget"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ikke bygget”</span></a></div>
+<ul>
+<li>
+<p><strong>Innsendingen.</strong> <code dir="auto">regnmed-gov::annual_accounts</code> har bare målet:</p>
+<ul>
+<li>appen og datatypene</li>
+<li>adressen fra <code dir="auto">AARSREGNSKAP_APP_URL</code>, som er TT02 hvis den ikke er satt</li>
+</ul>
+<p>Kallene bygges når punkt 1–3 over er på plass. Det blir mva-meldingens
+flyt med en annen app og en signeringsoppgave i stedet for
+bekreftelsen.</p>
+</li>
+<li>
+<p><strong>Hovedskjemaet i API-et og portalen.</strong> Det venter på avklaringen av
+<code dir="auto">noteMaskinellBehandling</code>.</p>
+</li>
+<li>
+<p><strong>Validering mot den offisielle XSD-en.</strong> Den venter på XSD-pakken.</p>
+</li>
+<li>
+<p><strong>Vedlegg:</strong> noter, revisjonsberetning og årsberetning.</p>
+</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/BogenTech/regnmed/edit/main/docs/aarsregnskap.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Rediger side</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/teknisk/vilkar-teknisk/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Forrige<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Kundevilkårene i koden</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
