@@ -195,7 +195,9 @@ ble ikke behandlet. DM-30 ga også
 sjekket i Samarbeidsportalen og med <code dir="auto">scripts/maskinporten-scope-test.py</code>:
 <code dir="auto">innleveringkontroll</code> lagt på Maskinporten-klienten og <strong>tildelt</strong>;
 <code dir="auto">formueinntekt/skattemelding</code> og <code dir="auto">…/eiendom</code> lagt på ID-porten-klienten
-(kan bare bevises med en ekte innlogging); betalinger-scopet oppgitt som
+(kan bare bevises med en ekte innlogging), og <code dir="auto">formueinntekt/skattemelding</code>
+senere samme dag også på Maskinporten-klienten (<code dir="auto">regnmed-test</code>), der et
+token ble utstedt; betalinger-scopet oppgitt som
 tildelt og lagt på Maskinporten-klienten, men <strong>avvist som ikke tildelt</strong> («Tilgang
 mangler» i portalen) — meldt som kommentar på SSV-6691 2026-11-30.
 <strong>Regelen: sjekk Samarbeidsportalen før ny bestilling</strong> — klient →
@@ -347,12 +349,12 @@ dyreste måten å gjøre dette på: hver tildeling har ukers ledetid.</p>
 <tr>
 <td><code dir="auto">skatteetaten:formueinntekt/skattemelding</code></td>
 <td>skattemelding m/ næringsspesifikasjon (#11)</td>
-<td>næringsspesifikasjon og valideringsklient bygget, innsending ikke (docs/skattemelding.md); krever ID-porten, samme godkjenningsflyt som mva-meldingen. Tildelt i test 2026-11-30 (DM-30, SSV-6691, sammen med <code dir="auto">…/skattemelding/eiendom</code>); begge lagt på ID-porten-test-klienten samme dag, ikke prøvd med innlogging ennå</td>
+<td>næringsspesifikasjon og valideringsklient bygget, innsending ikke (docs/skattemelding.md); krever ID-porten, samme godkjenningsflyt som mva-meldingen. Tildelt i test 2026-11-30 (DM-30, SSV-6691, sammen med <code dir="auto">…/skattemelding/eiendom</code>); begge lagt på ID-porten-test-klienten samme dag, ikke prøvd med innlogging ennå. <code dir="auto">…/skattemelding</code> også lagt på Maskinporten-test-klienten 2026-11-30, token utstedt (dekker <code dir="auto">skattdialogdokument</code> i overgangen, raden under)</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:skattdialogdokument</code></td>
 <td>dokumentene i Skatteetatens dialoger (skattekort, skatteoppgjør, forskuddsskatt)</td>
-<td>skattemelding-scopet dekker det bare i en overgangsperiode. Bedt om i beskrivelsen av SSV-6691 (ingen egen tjeneste i skjemaet), <strong>ikke tildelt</strong>. Ikke etterspurt på nytt: i overgangen dekker skattemelding-scopet det, men bare på Maskinporten-klienten, og der ligger det ikke ennå (bare på ID-porten-klienten). Scopet er alt tildelt organisasjonen, så det legges til i Samarbeidsportalen uten ny bestilling når dialogdokumentene trengs</td>
+<td>skattemelding-scopet dekker det bare i en overgangsperiode. Bedt om i beskrivelsen av SSV-6691 (ingen egen tjeneste i skjemaet), <strong>ikke tildelt</strong>. Ikke etterspurt på nytt: i overgangen dekker skattemelding-scopet det, men bare på Maskinporten-klienten. Det ble lagt dit 2026-11-30 og et token ble utstedt; at det faktisk gir dokumentene, er ikke prøvd (ingen kode henter dem ennå)</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:innrapporteringbetalingerselvstendignaeringsdrivende</code></td>
