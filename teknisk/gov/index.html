@@ -165,7 +165,8 @@ oss minst én gang. Tilgangspakkene er <code dir="auto">ansvarlig-revisor</code>
 ruten virker med pakkene systemet alt har, mens egen-virksomhet-ruten
 trenger en ressurs-id i systemets <code dir="auto">rights</code> som dokumentasjonen ikke
 oppgir — spør om den når scopet tildeles.</li>
-<li><strong>Innrapportering, bestilt 2026-11-27, sak SSV-6691</strong> (test): <code dir="auto">skatteetaten:innleveringkontroll</code> (#183),
+<li><strong>Innrapportering, sak SSV-6691</strong> (test) — bestilt 2026-11-27,
+<strong>besvart 2026-11-30, betalinger-scopet venter:</strong> <code dir="auto">skatteetaten:innleveringkontroll</code> (#183),
 <code dir="auto">skatteetaten:formueinntekt/skattemelding</code> (#11),
 <code dir="auto">skatteetaten:skattdialogdokument</code> og
 <code dir="auto">skatteetaten:innrapporteringbetalingerselvstendignaeringsdrivende</code>
@@ -184,7 +185,22 @@ tjenester fra selvstendig næringsdrivende uten fast forretningssted</strong>
 (Innrapportering, Hente data, Deling), ikke per tilgang</strong> — hvert
 skjema har sin egen tjenesteliste, og én sak kan ta mange
 tjenesteområder. Kartlegg alle 114 sidene (begge mappene) før neste
-bestilling.</li>
+bestilling.
+<strong>Svar 2026-11-30:</strong> saken behandlet nøyaktig de tre avkryssede
+tjenestene — DM-51 (kontrollopplysninger), DM-30 (skattemelding) og
+DM-14 (betalinger til næringsdrivende). Det som bare sto i
+fritekstfeltet (<code dir="auto">skattdialogdokument</code>, kontrollsaken, spørsmålene)
+ble ikke behandlet. DM-30 ga også
+<code dir="auto">skatteetaten:formueinntekt/skattemelding/eiendom</code>. Status samme dag,
+sjekket i Samarbeidsportalen og med <code dir="auto">scripts/maskinporten-scope-test.py</code>:
+<code dir="auto">innleveringkontroll</code> lagt på Maskinporten-klienten og <strong>tildelt</strong>;
+<code dir="auto">formueinntekt/skattemelding</code> og <code dir="auto">…/eiendom</code> lagt på ID-porten-klienten
+(kan bare bevises med en ekte innlogging); betalinger-scopet oppgitt som
+tildelt og lagt på Maskinporten-klienten, men <strong>avvist som ikke tildelt</strong> («Tilgang
+mangler» i portalen) — meldt som kommentar på SSV-6691 2026-11-30.
+<strong>Regelen: sjekk Samarbeidsportalen før ny bestilling</strong> — klient →
+Scopes → Legg til, filtrert på «Tildelt meg». En tilgangspakke kan dekke
+mer enn navnet sier (DM-30 → <code dir="auto">eiendom</code>), og «Delegerte» beviser ingenting.</li>
 <li><del>Altinn 3-tilgangen for mva-melding-INNSENDING</del> <strong>BESVART
 2026-08-11</strong>: <code dir="auto">altinn:instances.read</code>/<code dir="auto">write</code> bestilles i Digdirs
 registreringsskjema for sluttbrukersystem, ikke hos Skatteetaten.
@@ -326,27 +342,27 @@ dyreste måten å gjøre dette på: hver tildeling har ukers ledetid.</p>
 <tr>
 <td><code dir="auto">skatteetaten:innleveringkontroll</code></td>
 <td>SAF-T levert ved kontroll (#183)</td>
-<td>eksporten finnes; krav og flyt i docs/saft/README.md. Bestilt i test, SSV-6691</td>
+<td>eksporten finnes; krav og flyt i docs/saft/README.md. <strong>Tildelt i test 2026-11-30</strong> (DM-51, SSV-6691), på Maskinporten-klienten, token utstedt; levering ikke bygget</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:formueinntekt/skattemelding</code></td>
 <td>skattemelding m/ næringsspesifikasjon (#11)</td>
-<td>næringsspesifikasjon og valideringsklient bygget, innsending ikke (docs/skattemelding.md); krever ID-porten, samme godkjenningsflyt som mva-meldingen. Bestilt i test, SSV-6691 — <strong>ikke registrert på test-klienten i ID-porten per 2026-11-29</strong> (<code dir="auto">invalid_scope</code>)</td>
+<td>næringsspesifikasjon og valideringsklient bygget, innsending ikke (docs/skattemelding.md); krever ID-porten, samme godkjenningsflyt som mva-meldingen. Tildelt i test 2026-11-30 (DM-30, SSV-6691, sammen med <code dir="auto">…/skattemelding/eiendom</code>); begge lagt på ID-porten-test-klienten samme dag, ikke prøvd med innlogging ennå</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:skattdialogdokument</code></td>
 <td>dokumentene i Skatteetatens dialoger (skattekort, skatteoppgjør, forskuddsskatt)</td>
-<td>skattemelding-scopet dekker det bare i en overgangsperiode. Bedt om i beskrivelsen av SSV-6691 (ingen egen tjeneste i skjemaet)</td>
+<td>skattemelding-scopet dekker det bare i en overgangsperiode. Bedt om i beskrivelsen av SSV-6691 (ingen egen tjeneste i skjemaet), <strong>ikke tildelt</strong>. Ikke etterspurt på nytt: i overgangen dekker skattemelding-scopet det, men bare på Maskinporten-klienten, og der ligger det ikke ennå (bare på ID-porten-klienten). Scopet er alt tildelt organisasjonen, så det legges til i Samarbeidsportalen uten ny bestilling når dialogdokumentene trengs</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:innrapporteringbetalingerselvstendignaeringsdrivende</code></td>
 <td>betalinger til selvstendig næringsdrivende (tidligere RF-1321), frist 15. februar</td>
-<td>rendring, skjemavalidering, nedlasting og innsending bygget (docs/selvstendig.md, #363); ikke bevist mot Skatteetaten. Bestilt i test, SSV-6691; Altinn-ressursen ligger i systemets <code dir="auto">rights</code>, men ikke ennå i kundenes systembrukerforespørsel</td>
+<td>rendring, skjemavalidering, nedlasting og innsending bygget (docs/selvstendig.md, #363); ikke bevist mot Skatteetaten. Oppgitt som tildelt i test (DM-14, SSV-6691), men Maskinporten svarer «ikke tildelt» 2026-11-30 — meldt på saken; Altinn-ressursen ligger i systemets <code dir="auto">rights</code>, men ikke ennå i kundenes systembrukerforespørsel</td>
 </tr>
 </tbody>
 </table>
-<p>De fire nederste radene er bestilt før koden finnes, og det er et
-bevisst unntak fra overskriften: én sak per kategori og ukers ledetid
+<p>De fire nederste radene ble bestilt før koden fantes (svaret står i
+punkt 3 under «Gjenstår»), og det var et bevisst unntak fra overskriften: én sak per kategori og ukers ledetid
 gjør det dyrere å bestille hver for seg (punkt 3 under «Gjenstår»).
 Tre av dem er innrapportering — vi sender, vi henter ingenting.
 <code dir="auto">skattdialogdokument</code> henter bare dokumenter i dialogene til kunden
@@ -952,7 +968,7 @@ ressursene (id <code dir="auto">6a10e8d6-a8cd-4e02-aaf7-df2c927a7651</code>), <s
 samme dag av selskapets daglige leder med TestID (<code dir="auto">change-status</code> →
 <code dir="auto">Accepted</code>, alle fem ressursene). TestID ber om den syntetiske
 personens fødselsnummer, ikke selskapets organisasjonsnummer. Scopet
-<code dir="auto">skatteetaten:innleveringkontroll</code> er bestilt i SSV-6691.</p>
+<code dir="auto">skatteetaten:innleveringkontroll</code> er tildelt i test (DM-51, SSV-6691, 2026-11-30).</p>
 <p><strong><code dir="auto">app_skd_formueinntekt-skattemelding-v2</code> lagt til 2026-11-27</strong>
 (skattemelding, #11): Skatteetatens Altinn 3-app for skattemeldingen,
 som ifølge onboardingsguiden kreves både for Skatteetatens API og for
