@@ -361,9 +361,26 @@ egen <code dir="auto">Leveransebekreftelse</code>
 (<a href="https://github.com/BogenTech/regnmed/blob/main/docs/selvstendig/leveransebekreftelse-eksempel.json">leveransebekreftelse-eksempel.json</a>).</p>
 <p>Scopet ble bestilt 2026-11-27 (SSV-6691) og tildelt (DM-14): Maskinporten
 avviste det 2026-11-30, og Skatteetaten rettet det 2026-12-01.</p>
+<p><strong>Korrigering med 0 kr, samme dag, godkjent.</strong> Leverandøren ble vurdert
+om til «nei», og «Send korrigering» sendte den samme mottakeren med
+<code dir="auto">betaltBeloep: 0</code> (<code dir="auto">leveransetype: ordinaer</code>, innsending
+<code dir="auto">01a2326b-8939-7a53-be52-e9afa2bd4646</code>). Skatteetaten la svaret i
+<strong>samme dialog</strong> som den første leveransen og godkjente den
+(<code dir="auto">BENA27106</code>). Tilbakemeldingens XML viser at oppgaven ble <strong>erstattet,
+ikke lagt til</strong>: <code dir="auto">antallNyeOppgaver</code> er 0 (1 i den første). Summen
+«Betalt beløp» er 0 på begge sider, men den gjelder bare denne
+leveransen, ikke det Skatteetaten nå har registrert. At 0 kr betyr
+slettet, er Skatteetatens egen regel; tilbakemeldingen sier ikke ordet.</p>
+<p><strong>Tilbakemeldingsdokumentene</strong> ble lest for hånd 2026-12-01 fra API-ets
+eget endepunkt,
+<code dir="auto">GET /v1/{inntektsaar}/forsendelser/{forsendelseId}/dokumenter/{dokumentId}</code>,
+med systembrukertokenet. regnmed kaller ikke det endepunktet: portalen
+lenker rett til adressene Dialogporten oppgir, på
+<code dir="auto">skatt-test.sits.no/web/…</code>. Det er en nettleserflate, og et API-kall dit
+med samme token får en nettlesersjekk, ikke dokumentet. Om lenkene åpner
+dokumentet for en innlogget bruker i nettleseren, er ikke prøvd.</p>
 <p><strong>Ikke bevist ennå:</strong></p>
 <ul>
-<li>at en korrigering med 0 kr sletter oppgaven;</li>
 <li>at et D-nummer tas imot i feltet <code dir="auto">foedselsnummer</code> (skjemaet har ikke
 eget felt);</li>
 <li>et avvist svar: feilsvaret
