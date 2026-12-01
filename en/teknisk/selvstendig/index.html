@@ -385,6 +385,57 @@ og 8 000 kr, og 311765213 igjen med 0 kr (innsending
 <code dir="auto">01a2331f-09f1-77e2-a1e5-1fb8db6c2b3f</code>). Godkjent i samme dialog
 (<code dir="auto">BENA27111</code>): <code dir="auto">antallOppgaver</code> 2, <code dir="auto">antallNyeOppgaver</code> 1, ingen avviste
 og ingen varsler. Feltet <code dir="auto">foedselsnummer</code> tar altså imot et D-nummer.</p>
+<p><strong>Et avvist svar, samme kveld.</strong> En leverandør med et organisasjonsnummer
+som har gyldig kontrollsiffer, men ikke finnes i Enhetsregisteret
+(319999906, sjekket 404 i både test- og produksjonsregisteret), ble
+vurdert som selvstendig og fakturerte 1 000 kr (bilag 2026-3). regnmed
+sjekker bare kontrollsifferet, så oppgaven var leverbar, og kallet ble
+tatt imot (<code dir="auto">levert</code>, innsending <code dir="auto">01a233b3-6201-7450-8bc5-2d802addaab0</code>,
+sha-b1e8edf0). Under to minutter senere svarte Skatteetaten i samme
+dialog <strong>«Leveransen er avvist»</strong> (<code dir="auto">BENA27118</code>), og regnmed satte status
+<code dir="auto">avvist</code> fra Dialogporten-svarets <code dir="auto">Rejection</code>. Svaret hadde ett dokument
+mer enn et godkjent svar: en <code dir="auto">feilliste_…csv</code> ved siden av PDF og XML,
+alle tre hentet gjennom <code dir="auto">…/documents/{nr}</code>. Avvikene:</p>
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Tekst</th>
+<th>Gjelder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">MAGNET-000018</code></td>
+<td>Oppgaveeier kan ikke identifiseres</td>
+<td>oppgaven for 319999906</td>
+</tr>
+<tr>
+<td><code dir="auto">MAGNET-000043</code></td>
+<td>Leveransen inneholder så mange oppgaver med uidentifiserte oppgaveeiere at vi ikke kan akseptere den</td>
+<td>leveransen</td>
+</tr>
+<tr>
+<td><code dir="auto">MAGNET-000022</code></td>
+<td>Leveransen inneholder så mange feil at vi ikke kan akseptere den</td>
+<td>leveransen</td>
+</tr>
+</tbody>
+</table>
+<p>Én uidentifisert oppgave av tre var nok til å avvise <strong>hele</strong>
+leveransen, også de to riktige (<code dir="auto">antallAvvisteOppgaver</code> 1,
+<code dir="auto">leveransestatus</code> avvist). <code dir="auto">antallNyeOppgaver</code> 1 i samme svar teller hva
+leveransen ville lagt til; siden hele leveransen ble avvist, ble
+ingenting registrert. Veiledningen sier «send inn hele leveransen
+på nytt». Det stemmer med regnmeds regel om at en avvist levering regnes
+som ikke levert, og det ble sett: portalen viser «Avvist av
+Skatteetaten» uten kopier til mottakerne, <code dir="auto">BENA27111</code> står fortsatt som
+gjeldende, og da leverandøren ble rettet til «nei» (den og bilaget står
+igjen i testselskapet som historikk, leverandør 50002), var oppgaven lik
+<code dir="auto">BENA27111</code> igjen. Ingenting skulle trekkes tilbake, og «Send» ble
+nektet med «allerede levert» før noe kall ble gjort. En ukjent
+identifikator avvises altså etter kallet, ikke i det: regnmed kan ikke vite om et
+organisasjons- eller fødselsnummer finnes, bare om det er gyldig.</p>
 <p><strong>Tilbakemeldingsdokumentene</strong> hentes gjennom regnmed:
 <code dir="auto">GET …/reports/selvstendig/submissions/{sid}/documents/{nr}</code> (<code dir="auto">{nr}</code> er
 dokumentets plass i det lagrede svaret, fra 0; <code dir="auto">RESKONTRO_LES</code>, ingen
@@ -403,9 +454,10 @@ fire dokumentene for <code dir="auto">BENA27103</code> og <code dir="auto">BENA2
 XML-ene (<code dir="auto">&lt;tilbakemelding …&gt;</code>), med 200 fra <code dir="auto">…/documents/{nr}</code>.</p>
 <p><strong>Ikke bevist ennå:</strong></p>
 <ul>
-<li>et avvist svar: feilsvaret
+<li>et feilsvar på selve kallet (HTTP 4xx med <code dir="auto">Feil</code>): eksempelet
 (<a href="https://github.com/BogenTech/regnmed/blob/main/docs/selvstendig/feil-eksempel.json">feil-eksempel.json</a>) er laget etter
-skjemaets <code dir="auto">Feil</code> og feilkodetabellen, ikke tatt opp.</li>
+skjemaets <code dir="auto">Feil</code> og feilkodetabellen, ikke tatt opp. En oppgave med
+ukjent identifikator gir det ikke; den avvises i svaret (over).</li>
 </ul>
 <p><strong>Systembrukeren må bære ressursen.</strong> Ressursen står i systemets <code dir="auto">rights</code>
 (<code dir="auto">scripts/altinn-system.py</code>) og, siden 2026-11-30, i forespørselen kundene
