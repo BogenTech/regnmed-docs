@@ -166,7 +166,7 @@ ruten virker med pakkene systemet alt har, mens egen-virksomhet-ruten
 trenger en ressurs-id i systemets <code dir="auto">rights</code> som dokumentasjonen ikke
 oppgir — spør om den når scopet tildeles.</li>
 <li><strong>Innrapportering, sak SSV-6691</strong> (test) — bestilt 2026-11-27,
-<strong>besvart 2026-11-30, betalinger-scopet venter:</strong> <code dir="auto">skatteetaten:innleveringkontroll</code> (#183),
+<strong>besvart 2026-11-30, betalinger-scopet rettet 2026-12-01:</strong> <code dir="auto">skatteetaten:innleveringkontroll</code> (#183),
 <code dir="auto">skatteetaten:formueinntekt/skattemelding</code> (#11),
 <code dir="auto">skatteetaten:skattdialogdokument</code> og
 <code dir="auto">skatteetaten:innrapporteringbetalingerselvstendignaeringsdrivende</code>
@@ -200,6 +200,9 @@ senere samme dag også på Maskinporten-klienten (<code dir="auto">regnmed-test<
 token ble utstedt; betalinger-scopet oppgitt som
 tildelt og lagt på Maskinporten-klienten, men <strong>avvist som ikke tildelt</strong> («Tilgang
 mangler» i portalen) — meldt som kommentar på SSV-6691 2026-11-30.
+Fagsupport svarte 2026-12-01 at rettigheten ikke hadde gått gjennom
+og nå er på plass; samme dag ga skriptet <strong>tildelt</strong>, både uten og med
+systembruker for Tenor-selskapet 311777378.
 <strong>Regelen: sjekk Samarbeidsportalen før ny bestilling</strong> — klient →
 Scopes → Legg til, filtrert på «Tildelt meg». En tilgangspakke kan dekke
 mer enn navnet sier (DM-30 → <code dir="auto">eiendom</code>), og «Delegerte» beviser ingenting.</li>
@@ -359,7 +362,7 @@ dyreste måten å gjøre dette på: hver tildeling har ukers ledetid.</p>
 <tr>
 <td><code dir="auto">skatteetaten:innrapporteringbetalingerselvstendignaeringsdrivende</code></td>
 <td>betalinger til selvstendig næringsdrivende (tidligere RF-1321), frist 15. februar</td>
-<td>rendring, skjemavalidering, nedlasting og innsending bygget (docs/selvstendig.md, #363); ikke bevist mot Skatteetaten. Oppgitt som tildelt i test (DM-14, SSV-6691), men Maskinporten svarer «ikke tildelt» 2026-11-30 — meldt på saken; Altinn-ressursen ligger i systemets <code dir="auto">rights</code>, og i forespørselen portalen sender kundene (2026-11-30); kunder som godkjente før det, mangler den</td>
+<td>rendring, skjemavalidering, nedlasting og innsending bygget (docs/selvstendig.md, #363); <strong>første levering godkjent i test 2026-12-01</strong> (311777378, BENA27103). Tildelt i test (DM-14, SSV-6691): avvist som «ikke tildelt» 2026-11-30, rettet av Skatteetaten 2026-12-01, og token utstedt samme dag, også som systembruker for 311777378; Altinn-ressursen ligger i systemets <code dir="auto">rights</code>, og i forespørselen portalen sender kundene (2026-11-30); kunder som godkjente før det, mangler den</td>
 </tr>
 </tbody>
 </table>
