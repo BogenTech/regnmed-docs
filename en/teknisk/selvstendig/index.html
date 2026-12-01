@@ -311,6 +311,10 @@ over kopier viser hver sendt kopi (til, av hvem, når).</p>
 <td>Kopien som PDF</td>
 </tr>
 <tr>
+<td><code dir="auto">GET …/documents/{nr}</code></td>
+<td>Skatteetatens tilbakemelding (PDF/XML), hentet gjennom API-et</td>
+</tr>
+<tr>
 <td><code dir="auto">POST …/copies/{nr}/send</code></td>
 <td>Send kopien på e-post</td>
 </tr>
@@ -371,14 +375,20 @@ ikke lagt til</strong>: <code dir="auto">antallNyeOppgaver</code> er 0 (1 i den 
 «Betalt beløp» er 0 på begge sider, men den gjelder bare denne
 leveransen, ikke det Skatteetaten nå har registrert. At 0 kr betyr
 slettet, er Skatteetatens egen regel; tilbakemeldingen sier ikke ordet.</p>
-<p><strong>Tilbakemeldingsdokumentene</strong> ble lest for hånd 2026-12-01 fra API-ets
-eget endepunkt,
+<p><strong>Tilbakemeldingsdokumentene</strong> hentes gjennom regnmed:
+<code dir="auto">GET …/reports/selvstendig/submissions/{sid}/documents/{nr}</code> (<code dir="auto">{nr}</code> er
+dokumentets plass i det lagrede svaret, fra 0; <code dir="auto">RESKONTRO_LES</code>, ingen
+tilgang gir 404) kaller API-ets eget endepunkt,
 <code dir="auto">GET /v1/{inntektsaar}/forsendelser/{forsendelseId}/dokumenter/{dokumentId}</code>,
-med systembrukertokenet. regnmed kaller ikke det endepunktet: portalen
-lenker rett til adressene Dialogporten oppgir, på
-<code dir="auto">skatt-test.sits.no/web/…</code>. Det er en nettleserflate, og et API-kall dit
-med samme token får en nettlesersjekk, ikke dokumentet. Om lenkene åpner
-dokumentet for en innlogget bruker i nettleseren, er ikke prøvd.</p>
+med innsendingens egen systembruker (samme vei som «Hent svar»), og gir
+PDF-en eller XML-en som nedlasting. Adressene Dialogporten oppgir, på
+<code dir="auto">skatt-test.sits.no/web/…</code>, er en nettleserflate: et API-kall dit med
+samme token får en nettlesersjekk, ikke dokumentet. regnmed bruker dem
+bare for de to id-ene på slutten, som må være UUID-er; noe annet nektes
+før et kall gjøres. Dokumentet vises aldri på regnmeds egen adresse,
+det lastes ned — det er Skatteetatens bytes, ikke våre. Endepunktet ble
+lest for hånd 2026-12-01; at det virker gjennom regnmed, er bevist
+mot et mock i integrasjonstesten, ikke ennå i testmiljøet.</p>
 <p><strong>Ikke bevist ennå:</strong></p>
 <ul>
 <li>at et D-nummer tas imot i feltet <code dir="auto">foedselsnummer</code> (skjemaet har ikke

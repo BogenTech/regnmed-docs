@@ -407,8 +407,19 @@ Aksjonærregisteroppgave for organisasjonsnummer …») eller etter
 Dialogportens vokabular <code dir="auto">Rejection</code> — med tilbakemeldingen som PDF og
 XML. <code dir="auto">POST …/submissions/{id}/outcome</code> henter og lagrer det
 (hendelse <code dir="auto">outcome</code>, én per innsending); statusen blir <code dir="auto">godkjent</code>,
-<code dir="auto">avvist</code> eller <code dir="auto">behandlet</code>. Portalen har en knapp for det, og lenker til
-tilbakemeldingsdokumentene (de åpnes med innlogging hos Skatteetaten).</p>
+<code dir="auto">avvist</code> eller <code dir="auto">behandlet</code>. Portalen har en knapp for det.</p>
+<p><strong>Tilbakemeldingsdokumentene</strong> hentes gjennom regnmed, ikke fra lenkene
+Dialogporten oppgir: de peker på <code dir="auto">skatt-test.sits.no/web/…</code>, en
+nettleserflate som svarer et API-kall med en nettlesersjekk.
+<code dir="auto">GET …/submissions/{id}/documents/{nr}</code> (<code dir="auto">{nr}</code> fra 0 i det lagrede
+svaret; <code dir="auto">AKSJEBOK_LES</code>, ingen tilgang gir 404) tar de to id-ene på
+slutten av lenken (må være UUID-er) og kaller aksjonærregister-API-ets
+eget endepunkt <code dir="auto">GET /v1/{inntektsaar}/forsendelser/{forsendelseId}/dokumenter/{dokumentId}</code>
+med innsendingens systembruker. Samme form som i API-et for betalinger
+til selvstendig næringsdrivende (docs/selvstendig.md); for RF-1086 er
+ingen OpenAPI vendret, så formen ble prøvd mot TT02 2026-12-01 med
+systembrukertokenet for 311032240: <code dir="auto">AKRE26840</code> ga XML-en og PDF-en.
+Dokumentet lastes ned, det vises aldri på regnmeds adresse.</p>
 <p><strong>Svaret kommer av seg selv</strong> når <code dir="auto">ALTINN_EVENTS_ENDPOINT</code> er satt, på
 samme skinne som a-meldingen (docs/lonn.md, «Tilbakemelding som
 hendelse»). Første leverte oppgave abonnerer selskapet på nye overføringer
@@ -533,6 +544,11 @@ utkast som venter på advokat.</li>
 <td>POST</td>
 <td><code dir="auto">/companies/{id}/reports/aksjonaeroppgave/submissions/{sid}/outcome</code></td>
 <td>hent Skatteetatens svar fra Dialogporten</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code dir="auto">/companies/{id}/reports/aksjonaeroppgave/submissions/{sid}/documents/{nr}</code></td>
+<td>tilbakemeldingsdokument nr (PDF/XML), hentet gjennom API-et</td>
 </tr>
 </tbody>
 </table>
