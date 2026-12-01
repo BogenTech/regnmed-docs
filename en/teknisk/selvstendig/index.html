@@ -387,8 +387,10 @@ samme token får en nettlesersjekk, ikke dokumentet. regnmed bruker dem
 bare for de to id-ene på slutten, som må være UUID-er; noe annet nektes
 før et kall gjøres. Dokumentet vises aldri på regnmeds egen adresse,
 det lastes ned — det er Skatteetatens bytes, ikke våre. Endepunktet ble
-lest for hånd 2026-12-01; at det virker gjennom regnmed, er bevist
-mot et mock i integrasjonstesten, ikke ennå i testmiljøet.</p>
+lest for hånd 2026-12-01, og samme dag bevist gjennom regnmed i
+testmiljøet (sha-0495ae13): et klikk i portalen for 311777378 ga alle
+fire dokumentene for <code dir="auto">BENA27103</code> og <code dir="auto">BENA27106</code>, PDF-ene (~118 KB) og
+XML-ene (<code dir="auto">&lt;tilbakemelding …&gt;</code>), med 200 fra <code dir="auto">…/documents/{nr}</code>.</p>
 <p><strong>Ikke bevist ennå:</strong></p>
 <ul>
 <li>at et D-nummer tas imot i feltet <code dir="auto">foedselsnummer</code> (skjemaet har ikke
