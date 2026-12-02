@@ -466,13 +466,46 @@ lest for hånd 2026-12-01, og samme dag bevist gjennom regnmed i
 testmiljøet (sha-0495ae13): et klikk i portalen for 311777378 ga alle
 fire dokumentene for <code dir="auto">BENA27103</code> og <code dir="auto">BENA27106</code>, PDF-ene (~118 KB) og
 XML-ene (<code dir="auto">&lt;tilbakemelding …&gt;</code>), med 200 fra <code dir="auto">…/documents/{nr}</code>.</p>
-<p><strong>Ikke bevist ennå:</strong></p>
-<ul>
-<li>et feilsvar på selve kallet (HTTP 4xx med <code dir="auto">Feil</code>): eksempelet
-(<a href="https://github.com/BogenTech/regnmed/blob/main/docs/selvstendig/feil-eksempel.json">feil-eksempel.json</a>) er laget etter
-skjemaets <code dir="auto">Feil</code> og feilkodetabellen, ikke tatt opp. En oppgave med
-ukjent identifikator gir det ikke; den avvises i svaret (over).</li>
-</ul>
+<p><strong>Et feilsvar på selve kallet, 2026-12-02.</strong> En oppgave med ukjent
+identifikator gir ikke feil på kallet; den avvises i svaret (over). For å
+se Skatteetatens <code dir="auto">Feil</code> sendte vi ett kall utenom regnmed, med
+systembrukeren for 311777378 og innholdet i <code dir="auto">BENA27111</code> (leveransen som
+gjelder, så et uventet ja hadde ikke endret noe), til <code dir="auto">/v1/2025</code> med
+<code dir="auto">inntektsaar</code> 2026 i innholdet. regnmed kan ikke lage den feilen selv:
+året i adressen og i dokumentet kommer fra samme sted. Svaret kom med en
+gang, HTTP 400 <code dir="auto">application/json</code>, lagret som
+<a href="https://github.com/BogenTech/regnmed/blob/main/docs/selvstendig/feil-eksempel.json">feil-eksempel.json</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Felt</th>
+<th>Verdi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">kode</code></td>
+<td><code dir="auto">GLD_011</code> «Feil i metadata»</td>
+</tr>
+<tr>
+<td><code dir="auto">spesifisering[0]</code></td>
+<td><code dir="auto">GLD_1052</code> «Inntektsår i path og i innsending er ulike»</td>
+</tr>
+<tr>
+<td><code dir="auto">korrelasjonsid</code></td>
+<td>med, til Skatteetatens brukerstøtte</td>
+</tr>
+</tbody>
+</table>
+<p>Det skiller seg fra eksempelet vi hadde laget etter skjemaet: den
+overordnede koden er <code dir="auto">GLD_011</code>, ikke <code dir="auto">GLD_006</code> «Feil i request», og
+spesifiseringen har verken <code dir="auto">sti</code> eller <code dir="auto">angittVerdi</code>. Ingenting i regnmed
+leser feltene; feilen lagres som <code dir="auto">failed</code> på innsendingen med svaret
+ordrett, og brukeren ser «Skatteetaten tok ikke imot oppgaven: 400 Bad
+Request: {…}». Den teksten sier også at oppgaven sendes uendret neste
+gang. Det hjelper ved en nettverksfeil, og ved 401/403 når systembrukerens
+tilgang er rettet, men ikke ved en 400 som denne: feilen ligger i
+innholdet, og det må endres før det blir en ny innsending.</p>
 <p><strong>Systembrukeren må bære ressursen.</strong> Ressursen står i systemets <code dir="auto">rights</code>
 (<code dir="auto">scripts/altinn-system.py</code>) og, siden 2026-11-30, i forespørselen kundene
 godkjenner (<code dir="auto">regnmed-gov::altinn_system_user::RESOURCES</code>). Kunder som
