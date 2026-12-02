@@ -499,13 +499,41 @@ gang, HTTP 400 <code dir="auto">application/json</code>, lagret som
 </table>
 <p>Det skiller seg fra eksempelet vi hadde laget etter skjemaet: den
 overordnede koden er <code dir="auto">GLD_011</code>, ikke <code dir="auto">GLD_006</code> «Feil i request», og
-spesifiseringen har verken <code dir="auto">sti</code> eller <code dir="auto">angittVerdi</code>. Ingenting i regnmed
-leser feltene; feilen lagres som <code dir="auto">failed</code> på innsendingen med svaret
-ordrett, og brukeren ser «Skatteetaten tok ikke imot oppgaven: 400 Bad
-Request: {…}». Den teksten sier også at oppgaven sendes uendret neste
-gang. Det hjelper ved en nettverksfeil, og ved 401/403 når systembrukerens
-tilgang er rettet, men ikke ved en 400 som denne: feilen ligger i
-innholdet, og det må endres før det blir en ny innsending.</p>
+spesifiseringen har verken <code dir="auto">sti</code> eller <code dir="auto">angittVerdi</code>.</p>
+<p><strong>Slik vises feilen</strong> (<code dir="auto">regnmed-gov::contractor_payments::CallRefused</code>).
+<code dir="auto">Feil</code> leses til én setning: <code dir="auto">melding</code>, så hver spesifisering med kode
+(og <code dir="auto">sti</code> når den finnes), så korrelasjons-id-en til Skatteetatens
+brukerstøtte. <code dir="auto">angittVerdi</code> tas aldri med, fordi den kan gjenta et
+fødselsnummer. Er svaret ikke en <code dir="auto">Feil</code> (mangler <code dir="auto">melding</code>, er tomt,
+eller er en HTML-side fra en gateway), vises «svaret hadde ingen
+forklaring» og aldri selve svaret. Svaret slik det kom lagres ved siden
+av, som bevis, på innsendingens <code dir="auto">failed</code>-hendelse. Hva brukeren får beskjed om, avhenger av
+statusen:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Beskjed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400, 422</td>
+<td>«Skatteetaten avviste oppgaven, og den er ikke levert: …» — feilen ligger i innholdet, rett den og send på nytt</td>
+</tr>
+<tr>
+<td>andre 4xx (401, 403, 404, 415 …), 5xx</td>
+<td>«Skatteetaten tok ikke imot oppgaven (HTTP …): …» — den lagrede oppgaven sendes uendret neste gang</td>
+</tr>
+<tr>
+<td>ingen svar</td>
+<td>det samme, med nettverksfeilen</td>
+</tr>
+</tbody>
+</table>
+<p>En innsending som ikke er levert, viser siste feil som tekst i listen,
+ikke bare som verktøytips. Feil lagret før denne endringen står som
+rå JSON.</p>
 <p><strong>Systembrukeren må bære ressursen.</strong> Ressursen står i systemets <code dir="auto">rights</code>
 (<code dir="auto">scripts/altinn-system.py</code>) og, siden 2026-11-30, i forespørselen kundene
 godkjenner (<code dir="auto">regnmed-gov::altinn_system_user::RESOURCES</code>). Kunder som
