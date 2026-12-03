@@ -1025,8 +1025,7 @@ forespørselen med alle ressursene i systemets <code dir="auto">rights</code>
 <code dir="auto">scripts/altinn-system.py</code> av en test), og portalen lenker til Altinns
 <code dir="auto">confirmUrl</code>, der noen med fullmakt i selskapet godkjenner. Listen ble
 utvidet fra tre til sju ressurser 2026-11-30; en kunde som godkjente før
-det, beholder de tre til en endringsforespørsel er godkjent, og den
-sendes foreløpig bare med <code dir="auto">scripts/altinn-system.py change &lt;orgnr&gt;</code>.
+det, beholder de tre til en endringsforespørsel er godkjent (under).
 En ny forespørsel med alle sju ble prøvd i TT02 2026-11-30 for det
 syntetiske Tenor-selskapet AKADEMISK AKTUELL TIGER AS (311777378, id
 <code dir="auto">6b7b7be8-9718-4a21-a32d-94e52d7efadc</code>): Altinn tok imot den (<code dir="auto">201</code>),
@@ -1046,9 +1045,7 @@ blir status <code dir="auto">Outdated</code> (vår, ikke Altinns): portalen vise
 godkjenningslenke, men ber om en ny forespørsel, og «Koble til Altinn»
 sletter den gamle hos Altinn og sender en ny med alle ressursene.
 <code dir="auto">Outdated</code> sjekkes på nytt som <code dir="auto">New</code>, så en gammel forespørsel som likevel
-ble godkjent i mellomtiden, vises som godkjent. En systembruker som alt er
-godkjent, får nye rettigheter fortsatt bare gjennom en endringsforespørsel
-(over). En avvist forespørsel
+ble godkjent i mellomtiden, vises som godkjent. En avvist forespørsel
 slettes hos Altinn før en ny sendes, fordi Altinn ellers svarer med den gamle
 og <code dir="auto">externalRef</code> må forbli standardverdien for at Maskinporten skal finne
 systembrukeren. En forespørsel Altinn ikke lenger har, regnes som utløpt.
@@ -1063,6 +1060,55 @@ En godkjenning
 Altinn meldte uten forespørsel (<code dir="auto">AUTH-00004</code>/<code dir="auto">AUTH-00006</code>) har ingenting å
 slå opp, så for den spør «Sjekk status» Altinn ved å be om tilgang på nytt.
 Bare lenker til <code dir="auto">altinn.no</code> vises.</p>
+<p><strong>Nye rettigheter for en godkjent systembruker.</strong> Legger regnmed til en
+ressurs i <code dir="auto">RESOURCES</code>, mangler den hos alle som godkjente før. Den kommer
+gjennom en <strong>endringsforespørsel</strong>, som selskapet godkjenner i Altinn på
+samme måte som den første. Tre ting ble prøvd i TT02 2026-12-03, og de
+bestemmer formen:</p>
+<ul>
+<li>Altinn forteller ikke en leverandør hvilke rettigheter en systembruker
+har. <code dir="auto">GET …/systemuser/vendor/byquery?system-id=&amp;orgno=</code> gir
+systembrukerens id (lik id-en til forespørselen som ble godkjent) og
+ingen rettigheter; 404 når selskapet ikke har noen.</li>
+<li>Altinn tar imot en endringsforespørsel selv når systembrukeren alt har
+alt den ber om (<code dir="auto">201</code>, status <code dir="auto">New</code> og en <code dir="auto">confirmUrl</code> — prøvd for
+311032240 med alle åtte, og slettet igjen). Bare en forespørsel med
+tomme lister får svaret <code dir="auto">NoChangeNeeded</code>. regnmed må derfor selv vite
+hva som mangler, ellers ber den kunden godkjenne ingenting.</li>
+<li>Godkjenningssiden for en endring ligger på <code dir="auto">am.ui.tt02.altinn.no</code>, ikke
+<code dir="auto">authn.ui</code> som for den første forespørselen. Begge er <code dir="auto">altinn.no</code>.</li>
+</ul>
+<p>regnmed holder derfor regnskap med hva den har sett godkjent
+(<code dir="auto">altinn_system_user.granted_rights</code>, migrasjon 0119): rettighetene i den
+godkjente forespørselen (Altinns svar bærer <code dir="auto">rights</code>), pluss
+<code dir="auto">requiredRights</code> i hver endringsforespørsel regnmed sendte og som ble
+godkjent. Listen vokser bare; Altinn viser ingen leverandør at en
+rettighet tas bort igjen. Det som mangler, er <code dir="auto">RESOURCES</code> minus den, og
+vises med en gang regnmed legger til en ressurs. Er rettighetene ukjent —
+en godkjenning Altinn meldte uten forespørsel, eller et svar uten lesbare
+<code dir="auto">rights</code> — sier regnmed ingenting om manglende rettigheter, heller enn å be
+om en godkjenning som kanskje ikke trengs.</p>
+<p>Mangler noe, viser portalen det på Altinn-kortet med knappen «Oppdater
+tilgang i Altinn». <code dir="auto">POST /companies/{id}/altinn/system-user/change</code>
+(<code dir="auto">SELSKAP_ADMIN</code>, kundevilkårene godtatt) sjekker først mot Altinn, slår
+opp systembrukeren med <code dir="auto">byquery</code> og sender
+<code dir="auto">POST …/systemuser/changerequest/vendor?correlation-id=&lt;ny uuid&gt;&amp;system-user-id=&lt;id&gt;</code>
+med alle ressursene i <code dir="auto">RESOURCES</code> som <code dir="auto">requiredRights</code> — som
+<code dir="auto">scripts/altinn-system.py change</code>; det som alt er godkjent, lar Altinn stå.
+Portalen går rett til <code dir="auto">confirmUrl</code>. Id, status og lenke lagres på
+selskapets rad. En åpen endringsforespørsel sjekkes
+(<code dir="auto">GET …/changerequest/vendor/{id}</code>) ved hver kontroll og sendes aldri to
+ganger; en som er avvist, utløpt eller borte hos Altinn, kan sendes på
+nytt. Er den godkjent, telles rettighetene dens som gitt, og Altinn spørres
+ikke om den igjen. Ingenting sendes når ingenting mangler. En ny første
+forespørsel (etter <code dir="auto">Revoked</code> eller avvisning) nullstiller alt dette.</p>
+<p>Klient-systembrukere (byråene, under) berøres ikke: Altinn avviser
+endringsforespørsler for dem (<code dir="auto">CreateChangeRequest</code> svarer
+<code dir="auto">SystemUserNotFound</code> for en agent-systembruker), og en ny tilgangspakke
+krever at byrået sletter systembrukeren i Altinn og kobler til på nytt.</p>
+<p>To selskaper i TT02 fikk de nye rettighetene med skriptet før dette fantes
+(311032240 og 310857734). regnmed har ikke sett de endringene, så portalen
+vil be dem oppdatere; godkjenningen endrer da ingenting.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="klient-systembruker-byrået-rapporterer-for-klientene">Klient-systembruker: byrået rapporterer for klientene</h3><a class="sl-anchor-link" href="#klient-systembruker-byrået-rapporterer-for-klientene"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Klient-systembruker: byrået rapporterer for klientene”</span></a></div>
 <p>Bygget 2026-11-29 (resten av #180). Et regnskapsførerforetak som bruker
 regnmed, kobler regnmed til Altinn <strong>én gang for hele porteføljen</strong>, i
