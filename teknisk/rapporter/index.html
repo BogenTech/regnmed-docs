@@ -191,9 +191,17 @@ utestående kundefordringer − leverandørgjeld − beregnet mva-netto
 for inneværende periode = «disponibelt om alt gjøres opp».</li>
 <li><strong>Kommende frister</strong>: de neste mva-fristene etter selskapets
 terminordning (docs/mva.md) — fristbevissthet uten varsler, som
-første steg. Hver frist bærer <code dir="auto">skatteetaten</code>: <code dir="auto">true</code> når Skatteetatens
-egen liste har en mva-frist samme dag, <code dir="auto">false</code> når listen er hentet
-uten den, <code dir="auto">null</code> når ingenting er hentet (docs/frister.md §3).</li>
+første steg. Søket begynner i fjor, fordi fjorårets siste termin (og
+en årstermin) har frist tidlig i år. En termin som er levert gjennom
+regnmed (kvittert av Skatteetaten, eller funnet levert i Altinn ved
+kontroll — <code dir="auto">vat_filing::term_state</code>), er ikke lenger en frist og hoppes
+over; en avvist innsending teller ikke. En termin som er sendt og ennå
+ikke besvart, står med <code dir="auto">sendt: true</code>, og portalen viser den som «sendt,
+venter på svar» i stedet for «lever». En termin levert utenfor regnmed
+kan ikke regnmed se, og står til fristen er passert. Hver frist bærer
+<code dir="auto">ar</code>, <code dir="auto">termin</code>, <code dir="auto">sendt</code> og <code dir="auto">skatteetaten</code>: <code dir="auto">true</code> når Skatteetatens egen
+liste har en mva-frist samme dag, <code dir="auto">false</code> når listen er hentet uten den,
+<code dir="auto">null</code> når ingenting er hentet (docs/frister.md §3).</li>
 </ul>
 <p>Året styrer «hittil»-tallene og månedskolonnene; likviditet og
 frister er alltid nå. Budsjettavvik hører til
@@ -203,7 +211,9 @@ fastsatt plan.</p>
 <p>Testet i <code dir="auto">crates/regnmed-api/tests/grupper/nokkeltall.rs</code>: resultat mot
 håndregnede tall (fjorårets poster ETTER cutoff teller ikke),
 månedskolonner med kostnadsmåned, likviditetsbildet fra reskontro og
-bank, og at fristene aldri ligger i fortiden.</p>
+bank, at fristene aldri ligger i fortiden, at en kvittert termin
+forsvinner fra listen mens en avvist blir stående, og at en sendt termin
+uten svar står med <code dir="auto">sendt: true</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="prosjektlønnsomhet-71">Prosjektlønnsomhet (#71)</h2><a class="sl-anchor-link" href="#prosjektlønnsomhet-71"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Prosjektlønnsomhet (#71)”</span></a></div>
 <p><code dir="auto">GET /companies/{id}/reports/prosjekt?year=&amp;prosjekt=</code> — svaret på
 «tjener vi penger på dette prosjektet?», som ren sammenstilling av det
