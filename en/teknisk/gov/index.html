@@ -1037,7 +1037,18 @@ knapp, men Altinn svarte at personen ikke har rettighetene som trengs for
 å godkjenne, og forespørselen ble stående som <code dir="auto">New</code> til daglig leder
 godkjente. Om styremedlemmet kunne godkjent den gamle tre-ressurslisten,
 er ikke prøvd. Et nytt kall
-sjekker en åpen forespørsel i stedet for å lage en ny. En avvist forespørsel
+sjekker en åpen forespørsel i stedet for å lage en ny. Unntaket er en åpen
+forespørsel som ber om andre ressurser enn <code dir="auto">RESOURCES</code> — en sendt før
+regnmed la til en rettighet, slik <code dir="auto">ddf35724-…</code> for 310857734 ba om tre av
+åtte 2026-12-03. Godkjent ville den gitt en systembruker uten de nye
+rettighetene. Altinns svar på forespørselen bærer <code dir="auto">rights</code>, og avviker de,
+blir status <code dir="auto">Outdated</code> (vår, ikke Altinns): portalen viser ingen
+godkjenningslenke, men ber om en ny forespørsel, og «Koble til Altinn»
+sletter den gamle hos Altinn og sender en ny med alle ressursene.
+<code dir="auto">Outdated</code> sjekkes på nytt som <code dir="auto">New</code>, så en gammel forespørsel som likevel
+ble godkjent i mellomtiden, vises som godkjent. En systembruker som alt er
+godkjent, får nye rettigheter fortsatt bare gjennom en endringsforespørsel
+(over). En avvist forespørsel
 slettes hos Altinn før en ny sendes, fordi Altinn ellers svarer med den gamle
 og <code dir="auto">externalRef</code> må forbli standardverdien for at Maskinporten skal finne
 systembrukeren. En forespørsel Altinn ikke lenger har, regnes som utløpt.
