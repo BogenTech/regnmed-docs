@@ -858,7 +858,7 @@ per kundeform vi allerede har i produktet (#77s to ruter):</p>
 <code dir="auto">ske-informasjon-om-trekkpaalegg</code> (2026-11-26), <code dir="auto">ske-kontroll</code>,
 <code dir="auto">app_skd_formueinntekt-skattemelding-v2</code> og
 <code dir="auto">ske-innrapportering-betalinger-selvstendig-naeringsdrivende</code> (alle
-2026-11-27). Den ruten berøres ikke av regel 1 i det hele tatt.</p>
+2026-11-27), og <code dir="auto">ske-frister</code> (2026-12-03). Den ruten berøres ikke av regel 1 i det hele tatt.</p>
 <p>Til den andre gir ER-rollen «Regnskapsfører» disse tre pakkene, og
 API-ene godtar dem slik:</p>
 <table>
@@ -994,6 +994,15 @@ signeringspakkene systemet alt har; dokumentasjonens femte pakke,
 og trengs ikke. <code dir="auto">update</code> mot TT02 og ny endringsforespørsel for
 311032240 (id <code dir="auto">98812aa0-4510-469e-87fd-0697965ef942</code>, alle sju
 ressursene), <strong>godkjent</strong> samme dag med TestID (<code dir="auto">Accepted</code>).</p>
+<p><strong><code dir="auto">ske-frister</code> lagt til 2026-12-03</strong> (frister, docs/frister.md): ressursen
+for Skatteetatens Frister API, scope <code dir="auto">skatteetaten:frister</code> (SSV-6690).
+For regnskapsførerruten gir <code dir="auto">regnskapsforer-med-signeringsrettighet</code> og
+<code dir="auto">-uten-signeringsrettighet</code> tilgang, og begge har systemet alt. <code dir="auto">update</code>
+mot TT02 og ny endringsforespørsel for 311032240 (id
+<code dir="auto">781afa77-daef-4206-b189-9af45f11858c</code>, alle åtte ressursene),
+<strong>godkjent</strong> samme dag med TestID (<code dir="auto">Accepted</code>). Ressursen lå i
+<code dir="auto">RESOURCES</code> først i den endringen som kjørte <code dir="auto">update</code>: Altinn avviser en
+ny systembrukerforespørsel som ber om en rettighet systemet ikke har.</p>
 <p>Tre ting å vite til neste gang:</p>
 <ul>
 <li><strong>Tenor-listen blander hovedenheter og underenheter.</strong> En
