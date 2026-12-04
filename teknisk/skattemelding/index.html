@@ -267,7 +267,8 @@ Skatteetaten har laget (utkast eller fastsatt). Svaret gir
 dokumentreferansen og partsnummeret, som næringsspesifikasjonen bruker
 som <code dir="auto">partsreferanse</code> (det er ikke organisasjonsnummeret).</li>
 <li>Konvolutten <code dir="auto">skattemeldingognaeringsspesifikasjonrequest_v2</code> bærer
-skattemeldingen uendret og næringsspesifikasjonen vår, begge base64.</li>
+skattemeldingen med næringsinntekten fylt inn (se under) og
+næringsspesifikasjonen vår, begge base64.</li>
 <li><code dir="auto">POST /api/skattemelding/v2/valider/{år}/{orgnr}</code> svarer
 <code dir="auto">validertOK</code> eller <code dir="auto">validertMedFeil</code>, med årsaker, avvik og veiledning.</li>
 </ol>
@@ -278,11 +279,41 @@ og tolkningen av svaret testes mot Skatteetatens eget eksempelsvar
 kjørt mot Skatteetaten ennå, bare mot etterligningen i integrasjonstesten.</p>
 <p><strong>Valgt strategi:</strong> Skatteetaten beskriver fire. Den regnmed kan stå inne
 for nå er «ikke-komplett innsending med valideringstjeneste kun for
-næringsspesifikasjon»: skattemeldingen sendes uendret, personen fullfører
-den på skatteetaten.no, og næringsspesifikasjonen er låst der fordi den kom
-fra et regnskapssystem. Komplett innsending krever at regnmed fører
+næringsspesifikasjon»: personen fullfører skattemeldingen på
+skatteetaten.no, og næringsspesifikasjonen er låst der fordi den kom fra et
+regnskapssystem. Komplett innsending krever at regnmed fører
 skattemeldingens egne poster (fremførbart underskudd, permanente og
 midlertidige forskjeller, formue), og det er ikke bygget.</p>
+<p><strong>Skattemeldingen kan likevel ikke sendes tom.</strong> Første kjøring i TT02
+(2026-12-04) viste at kontrollen nekter en næringsspesifikasjon ved siden
+av utkastet Skatteetaten gir ut, som bare har <code dir="auto">partsnummer</code> og
+<code dir="auto">inntektsaar</code>: <code dir="auto">UP_HAR_NÆRINGSSPESIFIKASJON_MANGLER_SKATTEMELDING</code>
+(«Selskapet mangler skattemelding»). regnmed fyller derfor inn
+<code dir="auto">inntektOgUnderskudd</code> slik Skatteetatens eget AS-eksempel gjør:
+<code dir="auto">naeringsinntekt</code>, <code dir="auto">inntektFoerFradragForEventueltAvgittKonsernbidrag</code> og
+<code dir="auto">samletInntekt</code>, alle lik <strong>resultatet før skattekostnad</strong>, i hele kroner
+(<code dir="auto">regnmed-core::tax_return::fill_corporate_return</code>, validert mot
+<code dir="auto">docs/skattemelding/skattemeldingUpersonlig_v5_ekstern.xsd</code>).</p>
+<p>Det er riktig bare når regnskap og skatt er like. Derfor:</p>
+<ul>
+<li>En konto i Skatteetatens kodeliste som betyr en forskjell mellom regnskap
+og skatt, er en <strong>hindring</strong>, med grunnen: avskrivninger og nedskrivninger
+(6000–6054), representasjon, gaver og kontingenter uten fradragsrett
+(7370, 7440, 7490), tap og gevinst på fordringer, driftsmidler og aksjer,
+gevinst- og tapskonto, fritaksmetoden (8074, 8090, 8091, 8174),
+egenkapitalmetoden (8005, 8105) og utsatt skatt (8321, 8322). Listen er
+<code dir="auto">TAX_DIFFERENCES</code> og gjennomgås med kodelisten hvert år.</li>
+<li>Et år uten overskudd før skatt nektes; underskudd er ikke bygget.</li>
+<li>Har utkastet alt inntekt, overskriver regnmed den ikke.</li>
+<li>Fremførbart underskudd og konsernbidrag kan ikke ses i hovedboken.
+Godkjenningsteksten sier at personen retter det på skatteetaten.no.</li>
+</ul>
+<p>Næringsspesifikasjonen fører nå alltid <code dir="auto">regeltypeForAarsregnskap</code>: XSD-en
+tillater å utelate den, kontrollen gjør det ikke
+(<code dir="auto">N_REGELTYPE_AARSREGNSKAP_MANGLER</code>). Personen oppgir reglene når
+innsendingen opprettes (<code dir="auto">smaa_foretak</code>, samme felt som for årsregnskapet);
+valget lagres i <code dir="auto">opprettet</code>-hendelsen og er del av <code dir="auto">grunnlag</code>, så et
+annet valg er en ny innsending.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="innsendingen">Innsendingen</h2><a class="sl-anchor-link" href="#innsendingen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Innsendingen”</span></a></div>
 <p>Samme regel som for mva-meldingen og årsregnskapet: <strong>det som sendes,
 lagres før det sendes, og et usikkert steg gjentas aldri i blinde.</strong>
@@ -367,10 +398,9 @@ en person har bedt om det, så der står 403-en som den er.</li>
 </ul>
 <p><strong>Ikke prøvd, og må avklares i første kjøring i TT02:</strong></p>
 <ul>
-<li><strong>Om kontrollen godtar <code dir="auto">ikkeKomplett</code> med en uendret skattemelding.</strong>
-regnmed stopper på <code dir="auto">validertMedFeil</code>. Gir hver ikke-komplett innsending
-avvik i skattemeldingens egne felt, må regelen snevres inn til avvik i
-næringsspesifikasjonen, og det bestemmes ut fra svaret, ikke på forhånd.</li>
+<li><strong>Om kontrollen godtar <code dir="auto">ikkeKomplett</code> med næringsinntekten fylt inn.</strong>
+Med en uendret skattemelding gjorde den det ikke (2026-12-04, se
+over). regnmed stopper fortsatt på <code dir="auto">validertMedFeil</code>.</li>
 <li><strong>Hvordan <code dir="auto">tilbakemelding</code> ser ut.</strong> Skatteetaten publiserer ikke
 formatet. regnmed lagrer den hel og leser den som et valideringssvar når
 den er det; ellers viser portalen bare at svaret har kommet.
@@ -408,7 +438,7 @@ inn i <code dir="auto">deploy/</code>: settes den i testklyngen, kan hvem som he
 <td><code dir="auto">RAPPORT_LES</code></td>
 </tr>
 <tr>
-<td><code dir="auto">POST /companies/{id}/tax-return-filings</code></td>
+<td><code dir="auto">POST /companies/{id}/tax-return-filings</code> (<code dir="auto">{year, smaa_foretak}</code>)</td>
 <td><code dir="auto">SKATTEMELDING_SEND</code></td>
 </tr>
 <tr>
@@ -442,8 +472,9 @@ ikke gis til en maskin eller en egendefinert rolle: innsendingen må kunne
 tilskrives en person (<a href="/teknisk/auth/">auth.md</a>).</p>
 <p><strong>Testene</strong> (<code dir="auto">crates/regnmed-api/tests/grupper/tax_return_filing.rs</code>)
 kjører hele veien mot etterligninger: kontrollert konvolutt er lagret
-konvolutt er opplastet konvolutt, skattemeldingen går uendret tilbake,
-næringsspesifikasjonen skiller seg fra <code dir="auto">grunnlag</code> bare i partsnummeret,
+konvolutt er opplastet konvolutt, skattemeldingen får bare næringsinntekten
+lagt til, næringsspesifikasjonen skiller seg fra <code dir="auto">grunnlag</code> bare i
+partsnummeret,
 Skatteetatens API får personens token og Altinn bare det vekslede, en
 kontroll med avvik når aldri Altinn, en bekreftelse uten svar sendes ikke
 igjen (vakten er sett feile), et sent svar hentes ved ny innlogging, og
