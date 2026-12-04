@@ -308,6 +308,20 @@ egenkapitalmetoden (8005, 8105) og utsatt skatt (8321, 8322). Listen er
 <li>Fremførbart underskudd og konsernbidrag kan ikke ses i hovedboken.
 Godkjenningsteksten sier at personen retter det på skatteetaten.no.</li>
 </ul>
+<p><strong>Skattekostnaden tilbakeføres.</strong> Andre kjøring i TT02 (samme dag) viste
+at Skatteetaten regner næringsinntekten selv ut fra næringsspesifikasjonen
+og sammenligner: uten forskjeller ble den årsresultatet, 117 000 kr, mot
+skattemeldingens 150 000 kr (<code dir="auto">avvikSkattemelding</code>), og
+<code dir="auto">N_AVVIK_TILBAKEFØRT_SKATTEKOSTNAD</code> krevde skattekostnaden tilbakeført.
+Næringsspesifikasjonen fører derfor skattekostnaden som permanent forskjell
+(<code dir="auto">positivSkattekostnad</code>, eller <code dir="auto">negativSkattekostnad</code> når den er negativ,
+fra <code dir="auto">2025_permanentForskjellstype</code>) med <code dir="auto">sumTilleggINaeringsinntekt</code>, og
+<code dir="auto">beregnetNaeringsinntekt</code> med <code dir="auto">skattemessigResultat</code> og det fordelte
+resultatet, alle lik resultatet før skatt. Andre forskjeller kan ikke
+oppstå, fordi <code dir="auto">TAX_DIFFERENCES</code> nekter året.</p>
+<p>De tre merknadene samme svar ga (<code dir="auto">N_MANGLER_VERDI_BAK_AKSJENE</code>,
+<code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code>, <code dir="auto">N_MANGLER_OPPLYSNINGER_OM_SELSKAPET</code>) er
+<code dir="auto">merknadStandard</code>, ikke feil: personen fyller dem ut på skatteetaten.no.</p>
 <p>Næringsspesifikasjonen fører nå alltid <code dir="auto">regeltypeForAarsregnskap</code>: XSD-en
 tillater å utelate den, kontrollen gjør det ikke
 (<code dir="auto">N_REGELTYPE_AARSREGNSKAP_MANGLER</code>). Personen oppgir reglene når
