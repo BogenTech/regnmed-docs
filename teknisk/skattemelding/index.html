@@ -397,8 +397,11 @@ en <strong>hindring</strong>: typen står ikke på noen konto. Det samme gjelder
 aksjekapital eller overkurs ført i et bilag uten bankkonto (19xx): det er
 konvertert gjeld, tinginnskudd eller fondsemisjon, ikke kontantinnskudd
 (<code dir="auto">regnmed-db::tax_return_filing::business_specification</code>). regnmed skriver
-<code dir="auto">utgaaendeEgenkapital</code> som kontroll; <code dir="auto">sumTilleggIEgenkapital</code> og
-<code dir="auto">sumFradragIEgenkapital</code> avleder Skatteetaten selv.</p>
+<code dir="auto">utgaaendeEgenkapital</code> som kontroll, og <code dir="auto">sumTilleggIEgenkapital</code>
+(kontantinnskudd og overskudd) og <code dir="auto">sumFradragIEgenkapital</code> (underskudd)
+som de andre avledede summene. Skatteetaten regner dem ut selv, men sjette
+kjøring viste at en tom <code dir="auto">sumTilleggIEgenkapital</code> gir et avvik;
+<code dir="auto">sumFradragIEgenkapital</code> skrives likt, men er ikke prøvd i TT02.</p>
 <p><strong>Femte kjøring i TT02</strong> (2026-12-05, innsending <code dir="auto">01a2435e</code>, 314048679,
 inntektsår 2025) var den første som ble godtatt: komplett, kontrollert,
 sendt i Altinn og kvittert <code dir="auto">validertOK</code> etter 49 sekunder. Svaret hadde
@@ -406,8 +409,19 @@ ingen feil, bare <code dir="auto">avvikEtterBeregning</code> av typen <code dir=
 de tre avledede summene over (Skatteetatens tall var like regnmeds) og
 merknadene <code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code> og
 <code dir="auto">N_MANGLER_OPPLYSNINGER_OM_SELSKAPET</code> (<code dir="auto">merknadStandard</code>). Summene,
-egenkapitalavstemmingen og svarene om selskapet er fylt inn siden; det er
-ikke kjørt i TT02 ennå.</p>
+egenkapitalavstemmingen og svarene om selskapet er fylt inn siden.</p>
+<p><strong>Sjette kjøring i TT02</strong> (2026-12-05, innsending <code dir="auto">01a2457e</code>, 310857734,
+inntektsår 2025) var en ny innsending for et annet selskap. 2025 for
+314048679 var allerede levert, og regnmed sender ikke samme år to ganger.
+Selskapet fikk et lite, lukket år: aksjekapital 30 000 kr innbetalt til
+bank, 120 000 kr i inntekt, 20 000 kr i husleie og årsavslutning med
+22 000 kr i skatt. Innloggingen ble gjort med selskapets syntetiske
+daglige leder (TestID). Kvittert <code dir="auto">validertOK</code> etter 68 sekunder <strong>uten
+merknader</strong>: de fem fra femte kjøring var borte, og innskuddet var den
+første kjøringen med <code dir="auto">kontantinnskudd</code>. Eneste avvik var
+<code dir="auto">manglerNaeringsopplysninger</code> på <code dir="auto">sumTilleggIEgenkapital</code>, der
+Skatteetatens tall (108 000 kr, innskudd pluss resultat) var likt
+regnmeds. Summen fylles nå inn; dette er ikke kjørt i TT02 ennå.</p>
 <p>Næringsspesifikasjonen fører nå alltid <code dir="auto">regeltypeForAarsregnskap</code>: XSD-en
 tillater å utelate den, kontrollen gjør det ikke
 (<code dir="auto">N_REGELTYPE_AARSREGNSKAP_MANGLER</code>). Personen oppgir reglene når
@@ -582,10 +596,11 @@ rettighetene holder.</p>
 <ol>
 <li>Kjør innloggingssjekken over på nytt (scopet ligger på test-klienten
 siden 2026-11-30), og logg inn med scopet én gang.</li>
-<li><del>Første innsending i TT02</del> godtatt 2026-12-05. Neste: kjør på nytt
-med summene, egenkapitalavstemmingen og svarene om selskapet, og se at
-merknadene er borte. <strong>Ingen innsending, heller ikke i TT02, uten
-uttrykkelig godkjenning fra prosjekteieren først.</strong></li>
+<li>Første innsending i TT02 godtatt 2026-12-05, og godtatt uten merknader
+samme dag (sjette kjøring). Neste: kjør på nytt med
+<code dir="auto">sumTilleggIEgenkapital</code> og se at avviket er borte. <strong>Ingen innsending,
+heller ikke i TT02, uten uttrykkelig godkjenning fra prosjekteieren
+først.</strong></li>
 <li>Bekreftet versjon for 2026 (SSV-6691).</li>
 </ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="ikke-i-målgruppen">Ikke i målgruppen</h2><a class="sl-anchor-link" href="#ikke-i-målgruppen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ikke i målgruppen”</span></a></div>
