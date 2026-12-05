@@ -293,8 +293,10 @@ lagrer bare en visning i 24 timer, den kan ikke fullføres.</p>
 sender er den Skatteetaten fastsetter skatten fra. Det regnmed ikke kan stå
 inne for, nektes i stedet for å utelates: forskjellene og
 underskuddsårene under, formuesposter som ikke er bokført til
-formuesverdi, og fremførbart underskudd og konsernbidrag, som personen
-bekrefter at selskapet ikke har.</p>
+formuesverdi, endringer i egenkapitalen regnmed ikke kan navngi, og det
+personen må bekrefte: at selskapet ikke har fremførbart underskudd eller
+konsernbidrag, ikke er børsnotert og ikke har ytelser mellom selskapet og
+en personlig aksjonær.</p>
 <p><strong>Skattemeldingen kan likevel ikke sendes tom.</strong> Første kjøring i TT02
 (2026-12-04) viste at kontrollen nekter en næringsspesifikasjon ved siden
 av utkastet Skatteetaten gir ut, som bare har <code dir="auto">partsnummer</code> og
@@ -307,31 +309,58 @@ av utkastet Skatteetaten gir ut, som bare har <code dir="auto">partsnummer</code
 <code dir="auto">docs/skattemelding/skattemeldingUpersonlig_v5_ekstern.xsd</code>).</p>
 <p>Det er riktig bare når regnskap og skatt er like. Derfor:</p>
 <ul>
-<li>En konto i Skatteetatens kodeliste som betyr en forskjell mellom regnskap
+<li>
+<p>En konto i Skatteetatens kodeliste som betyr en forskjell mellom regnskap
 og skatt, er en <strong>hindring</strong>, med grunnen: avskrivninger og nedskrivninger
 (6000–6054), representasjon, gaver og kontingenter uten fradragsrett
 (7370, 7440, 7490), tap og gevinst på fordringer, driftsmidler og aksjer,
 gevinst- og tapskonto, fritaksmetoden (8074, 8090, 8091, 8174),
 egenkapitalmetoden (8005, 8105) og utsatt skatt (8321, 8322). Listen er
-<code dir="auto">TAX_DIFFERENCES</code> og gjennomgås med kodelisten hvert år.</li>
-<li>Et år uten overskudd før skatt nektes; underskudd er ikke bygget.</li>
-<li>Har utkastet alt <code dir="auto">inntektOgUnderskudd</code>, <code dir="auto">formueOgGjeld</code> eller
-<code dir="auto">spesifikasjonAvForholdRelevanteForBeskatning</code>, overskriver regnmed det
-ikke.</li>
-<li>Fremførbart underskudd og konsernbidrag kan ikke ses i hovedboken.
-Personen <strong>bekrefter</strong> at selskapet ikke har noen av delene når
-innsendingen opprettes (<code dir="auto">uten_underskudd_og_konsernbidrag</code>, påkrevd);
-bekreftelsen lagres i <code dir="auto">opprettet</code>-hendelsen, og arbeideren sender ikke
-en innsending som mangler den. Har selskapet det, leveres skattemeldingen
-på skatteetaten.no.</li>
+<code dir="auto">TAX_DIFFERENCES</code> og gjennomgås med kodelisten hvert år.</p>
+</li>
+<li>
+<p>Et år uten overskudd før skatt nektes; underskudd er ikke bygget.</p>
+</li>
+<li>
+<p>Har utkastet noe annet enn <code dir="auto">partsnummer</code>, <code dir="auto">inntektsaar</code> og Skatteetatens
+eget <code dir="auto">skattemeldingOpprettet</code>, overskriver regnmed det ikke.</p>
+</li>
+<li>
+<p>Tre ting kan ikke ses i hovedboken, og personen <strong>bekrefter</strong> dem når
+innsendingen opprettes, alle påkrevd
+(<code dir="auto">regnmed-db::tax_return_filing::STATEMENTS</code>):</p>
+<ul>
+<li><code dir="auto">uten_underskudd_og_konsernbidrag</code>: ikke fremførbart underskudd, og
+verken gitt eller mottatt konsernbidrag;</li>
+<li><code dir="auto">ikke_boersnotert</code>: ikke børsnotert eller heleid av et børsnotert
+selskap;</li>
+<li><code dir="auto">uten_ytelser_mellom_aksjonaer_og_selskap</code>: ingen ytelser mellom
+selskapet og en personlig aksjonær eller nærstående som skal
+rapporteres. Skatteetatens hjelpetekst er «Skal selskapet rapportere
+opplysninger om ytelser mellom selskap og personlig aksjonær …», og
+næringsspesifikasjonens <code dir="auto">andreForhold</code> lister hva det er: lån,
+sikkerhetsstillelse, realisasjon og utleie, og utdelt utbytte.</li>
+</ul>
+<p>Bekreftelsene lagres i <code dir="auto">opprettet</code>-hendelsen, og arbeideren sender ikke
+en innsending som mangler én av dem. De to siste blir svarene i
+<code dir="auto">opplysningOmSkattesubjekt</code> (<code dir="auto">erBoersnotert</code> og
+<code dir="auto">harYtelseMellomAksjonaerEllerNaerstaaendeOgSelskapEllerSelskapetsDatterselskap</code>,
+begge <code dir="auto">false</code>). Stemmer ikke alle tre, leveres skattemeldingen på
+skatteetaten.no.</p>
+</li>
 </ul>
 <p><strong>Formue og gjeld.</strong> Et AS betaler ikke formuesskatt, men Skatteetaten
 verdsetter aksjene i selskapet ut fra formuen i skattemeldingen (sktl.
 § 4-12). regnmed fyller inn <code dir="auto">formueOgGjeld</code> per 31.12 fra balansen: ett
 <code dir="auto">formuesobjekt</code> av typen <code dir="auto">formuesobjektIkkeOmfattetAvVerdsettingsrabatt</code>
 (fra <code dir="auto">2025_formuesobjekttypeUpersonligSkattepliktig</code>) lik omløpsmidlene, og
-<code dir="auto">gjeld/annenGjeld</code> lik langsiktig og kortsiktig gjeld, i hele kroner. De
-avledede summene regner Skatteetaten selv. Det stemmer bare der bokført
+<code dir="auto">gjeld/annenGjeld</code> lik langsiktig og kortsiktig gjeld, i hele kroner, og
+summene Skatteetaten avleder og sammenligner:
+<code dir="auto">samletVerdiFoerEventuellVerdsettingsrabatt</code>, <code dir="auto">samletGjeld</code> og
+<code dir="auto">verdsettingAvAksje/samletVerdiBakAksjeneISelskapet</code> (formue minus gjeld;
+utelatt når den ikke er positiv, fordi regelen for en negativ verdi ikke er
+sett). Uten dem svarte Skatteetaten <code dir="auto">manglerSkattemelding</code> på alle tre
+(femte kjøring, under). Det stemmer bare der bokført
 verdi er formuesverdien, altså penger, fordringer og gjeld. En saldo på
 anleggsmidler (10xx–13xx), varelager (14xx), finansielle investeringer
 (18xx) eller avsetninger for forpliktelser (21xx) er en <strong>hindring</strong>:
@@ -354,10 +383,31 @@ fra <code dir="auto">2025_permanentForskjellstype</code>) med <code dir="auto">s
 <code dir="auto">beregnetNaeringsinntekt</code> med <code dir="auto">skattemessigResultat</code> og det fordelte
 resultatet, alle lik resultatet før skatt. Andre forskjeller kan ikke
 oppstå, fordi <code dir="auto">TAX_DIFFERENCES</code> nekter året.</p>
-<p>De tre merknadene samme svar ga (<code dir="auto">N_MANGLER_VERDI_BAK_AKSJENE</code>,
-<code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code>, <code dir="auto">N_MANGLER_OPPLYSNINGER_OM_SELSKAPET</code>) er
-<code dir="auto">merknadStandard</code>, ikke feil. Formuen over er ment å svare på den første;
-det, og de to andre, er ikke prøvd med komplett innsending.</p>
+<p><strong>Egenkapitalavstemmingen</strong> (<code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code>): inngående
+egenkapital, endringene i året og utgående egenkapital. regnmed regner
+endringen fra bevegelsen på 20xx i året og kan navngi to typer fra
+<code dir="auto">2025_egenkapitalendringstype</code>: <code dir="auto">aaretsOverskudd</code> (eller
+<code dir="auto">aaretsUnderskudd</code>), som årsavslutningen disponerer til 2050, og
+<code dir="auto">kontantinnskudd</code>, økning på 2000 aksjekapital og 2020 overkurs (stiftelse
+og kapitalforhøyelse). Inngående egenkapital er utgående minus årets
+bevegelse; en åpningsbalanse datert i året (manuell, eller SAF-T-historikk
+som starter etter 1.1) regnes som utgangspunktet, ikke som en endring. Er
+egenkapitalen endret på noen annen måte, for eksempel ved utbytte, er det
+en <strong>hindring</strong>: typen står ikke på noen konto. Det samme gjelder
+aksjekapital eller overkurs ført i et bilag uten bankkonto (19xx): det er
+konvertert gjeld, tinginnskudd eller fondsemisjon, ikke kontantinnskudd
+(<code dir="auto">regnmed-db::tax_return_filing::business_specification</code>). regnmed skriver
+<code dir="auto">utgaaendeEgenkapital</code> som kontroll; <code dir="auto">sumTilleggIEgenkapital</code> og
+<code dir="auto">sumFradragIEgenkapital</code> avleder Skatteetaten selv.</p>
+<p><strong>Femte kjøring i TT02</strong> (2026-12-05, innsending <code dir="auto">01a2435e</code>, 314048679,
+inntektsår 2025) var den første som ble godtatt: komplett, kontrollert,
+sendt i Altinn og kvittert <code dir="auto">validertOK</code> etter 49 sekunder. Svaret hadde
+ingen feil, bare <code dir="auto">avvikEtterBeregning</code> av typen <code dir="auto">manglerSkattemelding</code> for
+de tre avledede summene over (Skatteetatens tall var like regnmeds) og
+merknadene <code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code> og
+<code dir="auto">N_MANGLER_OPPLYSNINGER_OM_SELSKAPET</code> (<code dir="auto">merknadStandard</code>). Summene,
+egenkapitalavstemmingen og svarene om selskapet er fylt inn siden; det er
+ikke kjørt i TT02 ennå.</p>
 <p>Næringsspesifikasjonen fører nå alltid <code dir="auto">regeltypeForAarsregnskap</code>: XSD-en
 tillater å utelate den, kontrollen gjør det ikke
 (<code dir="auto">N_REGELTYPE_AARSREGNSKAP_MANGLER</code>). Personen oppgir reglene når
@@ -381,8 +431,8 @@ hendelsene.</p>
 <tbody>
 <tr>
 <td>1. Godkjenn</td>
-<td>Personen ser næringsspesifikasjonen og inntekten, formuen og gjelden som fylles inn, oppgir reglene for årsregnskapet, bekrefter at selskapet ikke har underskudd fra tidligere år eller konsernbidrag, og trykker «Godkjenn og send».</td>
-<td><code dir="auto">grunnlag</code>: næringsspesifikasjonen med <code dir="auto">partsreferanse</code> 0; <code dir="auto">opprettet</code> med <code dir="auto">smaaforetak</code> og <code dir="auto">uten_underskudd_og_konsernbidrag</code>. Inntekt, formue og gjeld regnes fra samme hovedbok, som må være uendret ved kontrollen.</td>
+<td>Personen ser næringsspesifikasjonen og inntekten, formuen og gjelden som fylles inn, oppgir reglene for årsregnskapet, bekrefter at selskapet ikke har underskudd fra tidligere år eller konsernbidrag, ikke er børsnotert og ikke har ytelser mellom selskapet og en personlig aksjonær, og trykker «Godkjenn og send».</td>
+<td><code dir="auto">grunnlag</code>: næringsspesifikasjonen med <code dir="auto">partsreferanse</code> 0; <code dir="auto">opprettet</code> med <code dir="auto">smaaforetak</code> og de tre bekreftelsene. Inntekt, formue og gjeld regnes fra samme hovedbok, som må være uendret ved kontrollen.</td>
 </tr>
 <tr>
 <td>2. ID-porten</td>
@@ -446,14 +496,13 @@ utkastet, men <strong>bare</strong> når <code dir="auto">SKATTEMELDING_API_URL<
 testvert. I produksjon endrer regnmed aldri noe hos Skatteetaten uten at
 en person har bedt om det, så der står 403-en som den er.</li>
 </ul>
-<p><strong>Ikke prøvd, og må avklares i første kjøring i TT02:</strong></p>
+<p><strong>Avklart i TT02:</strong> kontrollen godtar en komplett skattemelding med bare
+inntekt, formue og gjeld, og <code dir="auto">tilbakemelding</code> ved godkjent innsending er et
+valideringssvar med <code dir="auto">validertOK</code>, eventuelle <code dir="auto">avvikEtterBeregning</code> og
+merknader (femte kjøring, 2026-12-05). Ved avvisning er det samme svar med
+<code dir="auto">validertMedFeil</code>, og innsendingen står da som <code dir="auto">avvist</code>.</p>
+<p><strong>Ikke prøvd:</strong></p>
 <ul>
-<li><strong>Om kontrollen godtar en komplett skattemelding med bare inntekt,
-formue og gjeld.</strong> Skatteetatens eget AS-eksempel for 2024 har bare
-inntekten.</li>
-<li><strong>Hvordan <code dir="auto">tilbakemelding</code> ser ut ved godkjent innsending.</strong> Ved avvisning
-er den et valideringssvar (<code dir="auto">validertMedFeil</code>, 2026-12-04), og
-innsendingen står da som <code dir="auto">avvist</code>.</li>
 <li><strong>Bekreftet utenfor regnmed.</strong> Finner arbeideren instansen ferdig
 bekreftet uten at regnmed sendte <code dir="auto">confirm</code>, er den bekreftet direkte i
 Altinn. <code dir="auto">sendt</code> får da ikke noe navn (<code dir="auto">utenfor_regnmed</code>), for regnmed vet
@@ -486,7 +535,7 @@ inn i <code dir="auto">deploy/</code>: settes den i testklyngen, kan hvem som he
 <td><code dir="auto">RAPPORT_LES</code></td>
 </tr>
 <tr>
-<td><code dir="auto">POST /companies/{id}/tax-return-filings</code> (<code dir="auto">{year, smaa_foretak, uten_underskudd_og_konsernbidrag}</code>)</td>
+<td><code dir="auto">POST /companies/{id}/tax-return-filings</code> (<code dir="auto">{year, smaa_foretak, uten_underskudd_og_konsernbidrag, ikke_boersnotert, uten_ytelser_mellom_aksjonaer_og_selskap}</code>)</td>
 <td><code dir="auto">SKATTEMELDING_SEND</code></td>
 </tr>
 <tr>
@@ -520,9 +569,10 @@ ikke gis til en maskin eller en egendefinert rolle: innsendingen må kunne
 tilskrives en person (<a href="/teknisk/auth/">auth.md</a>).</p>
 <p><strong>Testene</strong> (<code dir="auto">crates/regnmed-api/tests/grupper/tax_return_filing.rs</code>)
 kjører hele veien mot etterligninger: kontrollert konvolutt er lagret
-konvolutt er opplastet konvolutt, skattemeldingen får bare inntekten og
-formuen lagt til, konvolutten er <code dir="auto">komplett</code>, en innsending uten
-bekreftelsen om underskudd og konsernbidrag nektes, næringsspesifikasjonen skiller seg fra <code dir="auto">grunnlag</code> bare i
+konvolutt er opplastet konvolutt, skattemeldingen får bare inntekten,
+formuen og svarene om selskapet lagt til, konvolutten er <code dir="auto">komplett</code>, en
+innsending uten én av de tre bekreftelsene nektes, og en innsending fra før
+de fantes kan ikke godkjennes, næringsspesifikasjonen skiller seg fra <code dir="auto">grunnlag</code> bare i
 partsnummeret,
 Skatteetatens API får personens token og Altinn bare det vekslede, en
 kontroll med avvik når aldri Altinn, en bekreftelse uten svar sendes ikke
@@ -532,9 +582,10 @@ rettighetene holder.</p>
 <ol>
 <li>Kjør innloggingssjekken over på nytt (scopet ligger på test-klienten
 siden 2026-11-30), og logg inn med scopet én gang.</li>
-<li>Første innsending i TT02 med et Tenor-AS og en TestID-daglig leder.
-<strong>Ingen innsending, heller ikke i TT02, uten uttrykkelig godkjenning
-fra prosjekteieren først.</strong> Avklar de tre punktene under «Ikke prøvd».</li>
+<li><del>Første innsending i TT02</del> godtatt 2026-12-05. Neste: kjør på nytt
+med summene, egenkapitalavstemmingen og svarene om selskapet, og se at
+merknadene er borte. <strong>Ingen innsending, heller ikke i TT02, uten
+uttrykkelig godkjenning fra prosjekteieren først.</strong></li>
 <li>Bekreftet versjon for 2026 (SSV-6691).</li>
 </ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="ikke-i-målgruppen">Ikke i målgruppen</h2><a class="sl-anchor-link" href="#ikke-i-målgruppen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ikke i målgruppen”</span></a></div>
