@@ -63,8 +63,9 @@ portalen og kan lastes ned som underskjemaet i Brønnøysundregistrenes eget
 XML-format. <strong>Innsendingen er bygget</strong> etter mva-meldingens mønster: en
 person godkjenner med ID-porten, og regnmed fyller ut og signerer skjemaet i
 Altinn med personens innlogging (<a href="#innsending-fra-regnmed">Innsending fra regnmed</a>).
-Den er <strong>av</strong> til Brønnøysundregistrene har forklart feltet
-<code dir="auto">noteMaskinellBehandling</code>, som skjemaet krever og regnmed ikke gjetter på.
+Den er <strong>av</strong> til den som drifter regnmed, har satt <code dir="auto">AARSREGNSKAP_APP_URL</code>
+og <code dir="auto">noteMaskinellBehandling</code> (<code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code>,
+10 for maskinell saksbehandling, se under).
 Til da laster kunden ned tallene og sender i Altinn selv, og den veien
 virker uten noen godkjenning.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="regelverket">Regelverket</h2><a class="sl-anchor-link" href="#regelverket"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Regelverket”</span></a></div>
@@ -282,6 +283,15 @@ PDF-en stemmer med hovedboken: salgsinntekt 120 000, annen driftskostnad
 egenkapital, bankinnskudd 130 000. Fastsettelsesdato og navnet på den som
 bekrefter (selskapets syntetiske daglige leder) står som sendt. ID-porten
 ba om nytt samtykke for Altinn-scopene, som varer i to timer.</p>
+<p><strong>Tredje kjøring i TT02</strong> (2026-12-06, innsending <code dir="auto">01a24d11</code>, 310857734,
+regnskapsår 2025, image <code dir="auto">sha-a403c2b8</code>): første kjøring med
+<code dir="auto">noteMaskinellBehandling</code> <strong>10</strong>, og første med desimaler i antall årsverk
+(0,5 i portalen, sendt som <code dir="auto">0.5</code>). Innlogging med selskapets syntetiske
+daglige leder, instans <code dir="auto">51600592/b9dc4392…</code> opprettet 20:36:12, validert,
+bekreftet og signert 20:36:19, og Altinn avsluttet prosessen
+(<code dir="auto">EndEvent_1</code>) og arkiverte instansen. Notene ble skannet <code dir="auto">Clean</code>. Appen
+godtar altså 10. Om Brønnøysund faktisk behandler innsendingen maskinelt,
+vises ikke i TT02.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="brønnøysunds-egen-dokumentasjon">Brønnøysunds egen dokumentasjon</h3><a class="sl-anchor-link" href="#brønnøysunds-egen-dokumentasjon"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Brønnøysunds egen dokumentasjon”</span></a></div>
 <p>Lest 2026-12-06 fra
 <a href="https://brreg.github.io/docs/apidokumentasjon/regnskapsregisteret/maskinell-innrapportering/hvordan-sende-inn/">brreg.github.io/docs</a>
@@ -299,12 +309,19 @@ Bare syntetiske data fra Tenor i test.</li>
 <li><strong>Hjelpekanal:</strong> Slack-kanalen
 <a href="https://digdir-samarbeid.slack.com/archives/C08HF9DEALT">C08HF9DEALT</a> i
 Digdirs samarbeidsslack.</li>
-<li><strong><code dir="auto">noteMaskinellBehandling</code>:</strong> Brønnøysunds egen Postman-mal for et
-sluttbrukersystem (<code dir="auto">systemNavn</code> «SBS-brreg») sender <strong>20</strong>. Den malen
-fyller også notene i skjemaet. Designmalen sier bare «Her gjelder
-reglene som er definert nedenfor», og reglene står ikke der. Hva 10
-betyr, og om 20 også gjelder når notene er en PDF, er fortsatt ikke
-publisert.</li>
+<li><strong><code dir="auto">noteMaskinellBehandling</code>: 10 gir maskinell saksbehandling, 20 gir
+det ikke.</strong> Brønnøysund har ikke publisert det. Designmalen sier bare
+«Her gjelder reglene som er definert nedenfor», og reglene står ikke
+der. Svaret kom fra et annet sluttbrukersystem: Wenche skrev i commit
+<a href="https://github.com/olefredrik/Wenche/commit/96c7855e">96c7855e</a>
+(2026-05-04) at Brønnøysund hadde bekreftet at 10 gir automatisk
+saksbehandling og 20 ikke, og byttet fra 20 til 10 etter Brønnøysunds
+anbefaling. Det stemmer med kvitteringsteksten i designmalen: et AS uten
+revisjonsplikt som følger reglene for små foretak og har kalenderår som
+regnskapsår, «får årsregnskapet godkjent maskinelt». Brønnøysunds egen
+Postman-mal sender 20, og de to første kjøringene over gjorde det samme.
+regnmed sender 10 i test fra tredje kjøring. Kilden er annenhånds, så
+verdien er fortsatt en driftsinnstilling og ikke kode.</li>
 <li><strong>Antall årsverk</strong> er <code dir="auto">Integer</code> i designmalen, men XSD-en og appen tar
 desimaler (<code dir="auto">decimalScale: 2</code>). Januar 2027-modellen gjør feltet til
 <code dir="auto">xs:decimal</code> med høyst to desimaler.</li>
@@ -796,9 +813,9 @@ kundens egne opplysninger og utledes aldri.</li>
 organisasjonsnummeret må ha ni sifre, og systemnavnet kan ikke være
 «altinn».</li>
 <li><strong><code dir="auto">noteMaskinellBehandling</code></strong> settes av den som drifter regnmed, i
-<code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code> (10 eller 20), når
-Brønnøysundregistrene har svart. Uten verdien lages hovedskjemaet ikke,
-og innsendingen sier hvorfor.</li>
+<code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code> (10 eller 20). 10 gir maskinell
+saksbehandling (se «Brønnøysunds egen dokumentasjon»), og test bruker
+10. Uten verdien lages hovedskjemaet ikke, og innsendingen sier hvorfor.</li>
 <li><strong><code dir="auto">systemNavn</code></strong> er «regnmed, versjon vX.Y.Z», formatet designmalen
 ber om («Systemnavn, versjon x») så Brønnøysund kan spore et problem til
 en release.</li>
@@ -1047,12 +1064,13 @@ for hjelp, og til nyhetsarkivet og RSS for endringer. Ingen henvendelse
 er nødvendig for å komme i produksjon. Etter at dokumentasjonen ble lest
 på nytt (2026-12-06), gjenstår ett spørsmål:</p>
 <ul>
-<li><strong>Hva betyr <code dir="auto">noteMaskinellBehandling</code> 10 og 20,</strong> og hvilken skal et
-sluttbrukersystem sende når bare antall årsverk står i skjemaet og
-resten av notene er en PDF? Postman-malen sender 20 med notene i
-skjemaet. Designmalen sier «Her gjelder reglene som er definert
-nedenfor», men ingen regler følger, og appens tekster sier bare at
-verdien må være 10 eller 20. Spørsmålet stilles i Slack-kanalen.</li>
+<li><strong>Gjelder <code dir="auto">noteMaskinellBehandling</code> 10 også når notene er en PDF, og
+når årsregnskapet er revidert?</strong> At 10 betyr maskinell saksbehandling,
+vet vi annenhånds (over). Kvitteringsteksten tyder på at Brønnøysund selv
+avgjør hvem som godkjennes maskinelt, og appen godtok 10 med notene som
+PDF i tredje kjøring. Men om saksbehandlingen faktisk blir maskinell,
+vises ikke i TT02. Spørsmålet er valgfritt og kan stilles i
+Slack-kanalen.</li>
 </ul>
 <p>Strøket som spørsmål:</p>
 <ul>
@@ -1073,9 +1091,8 @@ utbyttelinjer i disponeringen.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="det-brukeren-må-gjøre">Det brukeren må gjøre</h3><a class="sl-anchor-link" href="#det-brukeren-må-gjøre"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det brukeren må gjøre”</span></a></div>
 <ol>
 <li>
-<p><strong>Stille spørsmålet over</strong> om <code dir="auto">noteMaskinellBehandling</code> i
-Slack-kanalen. Ingen e-post: <a href="mailto:lab@brreg.no">lab@brreg.no</a> står ingen steder i
-Brønnøysunds dokumentasjon.</p>
+<p><strong>Valgfritt: stille spørsmålet over</strong> i Slack-kanalen. Ingen e-post:
+<a href="mailto:lab@brreg.no">lab@brreg.no</a> står ingen steder i Brønnøysunds dokumentasjon.</p>
 </li>
 <li>
 <p><strong>Prøve i TT02</strong>, med et syntetisk aksjeselskap fra
@@ -1086,8 +1103,8 @@ daglig leder eller styreleder. ID-porten-klienten har allerede
 <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code> på API-et og arbeideren i
 test. Det antatte over blir verifisert eller rettet der. <strong>Gjort
 2026-12-06</strong> (andre kjøring over): innsendingen er signert og arkivert
-i TT02. Verdien av <code dir="auto">noteMaskinellBehandling</code> er fortsatt en prøveverdi
-til Brønnøysund har svart.</p>
+i TT02. Tredje kjøring samme kveld brukte <code dir="auto">noteMaskinellBehandling</code> 10
+og gikk også gjennom.</p>
 </li>
 <li>
 <p><strong>Produksjon</strong> følger samme port som de andre skjemaene (#186):</p>

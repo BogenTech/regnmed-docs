@@ -88,7 +88,7 @@ Brønnøysundregistrene ber om det. Dette dokumentet er den oppsummeringen.</p>
 </tr>
 <tr>
 <td>Testdata</td>
-<td>Syntetisk aksjeselskap fra Tenor (311032240) og dets syntetiske daglige leder, innlogget med TestID</td>
+<td>Syntetiske aksjeselskap fra Tenor (311032240 og 310857734) og deres syntetiske daglige ledere, innlogget med TestID</td>
 </tr>
 <tr>
 <td>Oppdatert</td>
@@ -120,6 +120,11 @@ signerer (<code dir="auto">sign</code>) med personens token.</p>
 <td>2</td>
 <td>2026-12-06</td>
 <td><strong>Hele flyten gikk gjennom.</strong> Instansen ble validert, låst og signert, og Altinn avsluttet prosessen og arkiverte den. Notene ble skannet <code dir="auto">Clean</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-12-06</td>
+<td><strong>Hele flyten gikk gjennom</strong> for et annet selskap (310857734), med <code dir="auto">noteMaskinellBehandling</code> 10 og 0,5 årsverk (sendt som <code dir="auto">0.5</code>). Signert og arkivert.</td>
 </tr>
 </tbody>
 </table>
@@ -166,16 +171,21 @@ Funksjonen står av til <code dir="auto">AARSREGNSKAP_APP_URL</code> er satt.</p
 <ul>
 <li>Et vedlegg som virusskannes, ble lest som en valideringsfeil (kjøring
 1). regnmed venter nå på skanningen.</li>
+<li>Kjøring 1 og 2 sendte <code dir="auto">noteMaskinellBehandling</code> 20, verdien fra
+Brønnøysunds Postman-mal. Den gir ikke maskinell saksbehandling, så
+kjøring 3 sendte 10.</li>
 <li>Antall årsverk ble skrevet med komma. Det avvises av januar
 2027-modellen, så det skrives nå med punktum.</li>
 </ul>
 <p><strong>Kjent og åpent</strong></p>
 <ul>
-<li><strong><code dir="auto">noteMaskinellBehandling</code></strong> må være 10 eller 20. Ingen publisert kilde
-sier hva verdiene betyr. Testen brukte 20, som Brønnøysunds egen
-Postman-mal for sluttbrukersystemer sender. Verdien er en
-driftsinnstilling (<code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code>), ikke
-hardkodet, og regnmed sender ingenting uten den.</li>
+<li><strong><code dir="auto">noteMaskinellBehandling</code></strong> må være 10 eller 20. Brønnøysund har ikke
+publisert hva verdiene betyr. Etter det Brønnøysund har bekreftet overfor
+et annet sluttbrukersystem, gir 10 maskinell saksbehandling og 20 ikke.
+Kjøring 3 brukte 10 og gikk gjennom. Om saksbehandlingen faktisk blir
+maskinell, vises ikke i TT02. Verdien er en driftsinnstilling
+(<code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code>), ikke hardkodet, og regnmed
+sender ingenting uten den.</li>
 <li><strong><code dir="auto">versjon="1.1"</code></strong> på underskjemaet: appens modell krever attributtet,
 men det står ikke i de publiserte XSD-ene. regnmed sender det, og appen
 godtok det i kjøring 2.</li>
