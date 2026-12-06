@@ -244,7 +244,8 @@ enten være 10 eller 20», og at <code dir="auto">systemNavn</code> ikke kan væ
 utfyllingssider. Appen setter det altså selv når en person fyller ut i
 Altinn.</li>
 </ul>
-<p><strong>Antatt</strong> (Altinns generelle app-API, ikke prøvd mot denne appen):</p>
+<p><strong>Antatt, bekreftet i TT02 2026-12-06</strong> (Altinns generelle app-API, se
+andre kjøring under):</p>
 <ul>
 <li>Prosessen flyttes med <code dir="auto">PUT …/process/next</code> og body
 <code dir="auto">{"action": "confirm"}</code> og så <code dir="auto">{"action": "sign"}</code>, slik appens egne
@@ -257,8 +258,9 @@ instansen står som avsluttet (<code dir="auto">process.ended</code> satt, ingen
 <li>Kvitteringen er Altinns egen oppføring av den avsluttede instansen.
 Appen har ingen tilbakemeldingsoppgave slik mva-meldingen har.</li>
 </ul>
-<p>Det antatte prøves først i TT02, og bare når brukeren har sagt ja til
-det.</p>
+<p>Det antatte ble prøvd i TT02 etter at brukeren sa ja, og alle fire
+punktene holdt. Ett funn kom i tillegg: <code dir="auto">/validate</code> melder et vedlegg som
+fortsatt virusskannes som en feil (første kjøring under).</p>
 <p><strong>Første kjøring i TT02</strong> (2026-12-05, innsending <code dir="auto">01a2462e</code>, 311032240,
 regnskapsår 2025, <code dir="auto">noteMaskinellBehandling</code> 20 som prøveverdi): innlogging
 med selskapets syntetiske daglige leder, instans opprettet
@@ -268,8 +270,18 @@ et opplastet vedlegg, og til skanningen er ferdig, står den som en feil.
 regnmed leste den som et avvik, slettet utkastet og stoppet. Siden venter
 valideringen på skanningen (inntil 30 sekunder, så stopper innsendingen
 som en feil som kan prøves igjen) i stedet for å melde avvik
-(<code dir="auto">regnmed-gov::altinn_app::AppClient::validate</code>). Resten av flyten,
-<code dir="auto">confirm</code> og <code dir="auto">sign</code>, er ikke prøvd ennå.</p>
+(<code dir="auto">regnmed-gov::altinn_app::AppClient::validate</code>).</p>
+<p><strong>Andre kjøring i TT02</strong> (2026-12-06, innsending <code dir="auto">01a24adb</code>, samme selskap,
+år og prøveverdi, image <code dir="auto">sha-cf555911</code>): <strong>hele flyten gikk gjennom.</strong>
+Instans <code dir="auto">51615996/f1390e3f…</code> opprettet 10:18:10, validert, bekreftet og
+signert 10:18:16, og Altinn avsluttet prosessen (<code dir="auto">EndEvent_1</code>) og arkiverte
+instansen. Notene ble skannet <code dir="auto">Clean</code>. regnmed lagret kvitteringen og
+appens PDF av skjemaet (fem sider, «Årsregnskap RR-0002»), og tallene i
+PDF-en stemmer med hovedboken: salgsinntekt 120 000, annen driftskostnad
+20 000, skattekostnad 22 000, årsresultat 78 000 overført til annen
+egenkapital, bankinnskudd 130 000. Fastsettelsesdato og navnet på den som
+bekrefter (selskapets syntetiske daglige leder) står som sendt. ID-porten
+ba om nytt samtykke for Altinn-scopene, som varer i to timer.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="formatet">Formatet</h2><a class="sl-anchor-link" href="#formatet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Formatet”</span></a></div>
 <p>Begge dokumentene er XML i Altinns orid-dialekt: <code dir="auto">&lt;felt orid="1340"&gt;verdi&amp;lt;/felt&amp;gt;</code>.</p>
 <ul>
@@ -993,7 +1005,10 @@ daglig leder eller styreleder. ID-porten-klienten har allerede
 <code dir="auto">altinn:instances.read</code> og <code dir="auto">altinn:instances.write</code>. Sett
 <code dir="auto">AARSREGNSKAP_APP_URL</code> og, for prøven, en verdi i
 <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code> på API-et og arbeideren i
-test. Det antatte over blir verifisert eller rettet der.</p>
+test. Det antatte over blir verifisert eller rettet der. <strong>Gjort
+2026-12-06</strong> (andre kjøring over): innsendingen er signert og arkivert
+i TT02. Verdien av <code dir="auto">noteMaskinellBehandling</code> er fortsatt en prøveverdi
+til Brønnøysund har svart.</p>
 </li>
 <li>
 <p><strong>Produksjon</strong> følger samme port som de andre skjemaene (#186):</p>
