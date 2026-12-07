@@ -198,7 +198,10 @@ kontroll — <code dir="auto">vat_filing::term_state</code>), er ikke lenger en 
 over; en avvist innsending teller ikke. En termin som er sendt og ennå
 ikke besvart, står med <code dir="auto">sendt: true</code>, og portalen viser den som «sendt,
 venter på svar» i stedet for «lever». En termin levert utenfor regnmed
-kan ikke regnmed se, og står til fristen er passert. Hver frist bærer
+kan ikke regnmed se, og står til fristen er passert. En termin der
+selskapet ikke var mva-registrert verken ved terminens start eller
+slutt (<code dir="auto">settings::registrering_on</code>), er ingen frist — et uregistrert
+selskap leverer ingen mva-melding. Hver frist bærer
 <code dir="auto">ar</code>, <code dir="auto">termin</code>, <code dir="auto">sendt</code> og <code dir="auto">skatteetaten</code>: <code dir="auto">true</code> når Skatteetatens egen
 liste har en mva-frist samme dag, <code dir="auto">false</code> når listen er hentet uten den,
 <code dir="auto">null</code> når ingenting er hentet (docs/frister.md §3).</li>
