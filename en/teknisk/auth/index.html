@@ -85,9 +85,13 @@ attribusjon og revisjonsspor skal være identiske for robot og menneske.</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">person ──── company_member ─────────────────────────► selskap   («direkte»)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">│</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">├─────── firm_member ──► byrå ── oppdrag ────────► selskap   (byrånavnet)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">│</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">└─────── integration_grant ──────────────────────► selskap   («integrasjon»)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="person ──── company_member ─────────────────────────► selskap   («direkte»)   │   ├─────── firm_member ──► byrå ── oppdrag ────────► selskap   (byrånavnet)   │   └─────── integration_grant ──────────────────────► selskap   («integrasjon»)"><div></div></button></div></figure></div>
 <ul>
 <li>Et <strong>oppdrag</strong> er den kontraktsfestede relasjonen mellom et
-regnskaps-/revisjonsbyrå og en klient, med omfang og gyldighet. Et
-<code dir="auto">regnskap</code>-oppdrag gir rollen <code dir="auto">bokforing</code>; et <code dir="auto">revisjon</code>-oppdrag gir
-<code dir="auto">revisor</code>.</li>
+regnskaps-/revisjonsbyrå og en klient, med omfang og gyldighet.
+Omfanget er en ROLLE lagret på oppdraget (<code dir="auto">engagement.role</code>, migrasjon
+0124, #419): et <code dir="auto">regnskap</code>-oppdrag gir <code dir="auto">bokforing</code> med mindre
+selskapet har valgt et smalere omfang (<code dir="auto">lonn</code>, <code dir="auto">les</code> eller en av
+selskapets egne roller); et <code dir="auto">revisjon</code>-oppdrag gir alltid <code dir="auto">revisor</code>.
+<code dir="auto">admin</code> og <code dir="auto">ansatt</code> kan aldri være omfanget av et oppdrag — tabellen
+nekter det. Se docs/marketplace.md, «Omfanget av et oppdrag».</li>
 <li><code dir="auto">/me</code> løser token → person → alle selskapene personen kan handle for,
 hver med rollen, veien den kom gjennom og de OPPLØSTE rettighetene
 (<code dir="auto">rettigheter</code>, sluggene fra vokabularet under, implikasjoner
@@ -213,6 +217,10 @@ måtte migreres.</p>
 <td><code dir="auto">les</code> + lønnsopplysningene revisjonen krever. Følger av et revisjonsoppdrag; kan ikke tildeles direkte</td>
 </tr>
 <tr>
+<td><code dir="auto">lonn</code></td>
+<td><code dir="auto">les</code> + å kjøre lønnen: ansatte, skattekort, lønnskjøring, a-melding, lønnsslipper. Ikke bilagsføring, faktura eller betaling. Omfanget av et «bare lønn»-oppdrag (#419), og tildelbar til medlemmer</td>
+</tr>
+<tr>
 <td><code dir="auto">bokforing</code></td>
 <td><code dir="auto">les</code> + alt som endrer hovedboken, + lønn</td>
 </tr>
@@ -227,8 +235,12 @@ måtte migreres.</p>
 ved buntene som gjør den sann, vist både i rollekortet og i
 invitasjonsveiledningen. En test krever at ingen innebygd rolle står
 uten forklaring.</p>
-<p><code dir="auto">les</code> ⊂ <code dir="auto">revisor</code> ⊂ <code dir="auto">bokforing</code> ⊂ <code dir="auto">admin</code> er en egenskap ved <strong>disse
-fire</strong>, ikke ved modellen. <code dir="auto">ansatt</code> er ikke nøstet i det hele tatt, og en
+<p><code dir="auto">les</code> ⊂ <code dir="auto">revisor</code> ⊂ <code dir="auto">bokforing</code> ⊂ <code dir="auto">admin</code> og <code dir="auto">les</code> ⊂ <code dir="auto">lonn</code> ⊂
+<code dir="auto">bokforing</code> er en egenskap ved <strong>disse rollene</strong>, ikke ved modellen
+(<code dir="auto">the_built_in_roles_are_nested</code> fester begge). <code dir="auto">lonn</code> utbetaler ikke
+nettolønnen: betalingslisten er <code dir="auto">bokforing</code> sin, ellers ville et
+«bare lønn»-oppdrag vært et bokføringsoppdrag under et annet navn
+(<code dir="auto">payroll_runs_the_payroll_and_touches_nothing_else</code>). <code dir="auto">ansatt</code> er ikke nøstet i det hele tatt, og en
 egendefinert rolle trenger ikke være det.</p>
 <p><strong>Ansattrollen er ikke «lesing minus noe».</strong> Den er den formen
 rangstigen ikke kunne uttrykke: en ansatt får <strong>skrive</strong> noen få ting —
@@ -268,6 +280,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <th>ansatt</th>
 <th>les</th>
 <th>revisor</th>
+<th>lonn</th>
 <th>bokforing</th>
 <th>admin</th>
 </tr>
@@ -275,6 +288,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <tbody>
 <tr>
 <td><strong>Bilag</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -290,10 +304,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">VEDLEGG_SKRIV</code></td>
 <td>Legge vedlegg på et bilag</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -306,6 +322,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
@@ -315,12 +332,14 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">PERIODE_LAAS</code></td>
 <td>Låse en periode</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -335,6 +354,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">EPOST_INN_ADMIN</code></td>
@@ -343,10 +363,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Rapporter</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -362,10 +384,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">MVA_ORDNING_ADMIN</code></td>
 <td>Endre mva-terminordning</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -378,6 +402,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
@@ -387,12 +412,14 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">SKATTEMELDING_SEND</code></td>
 <td>Godkjenne og sende inn skattemeldingen</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -407,10 +434,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">BUDSJETT_SKRIV</code></td>
 <td>Lage og fastsette budsjett</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -425,9 +454,11 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><strong>Faktura</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -443,10 +474,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">FAKTURA_SKRIV</code></td>
 <td>Utstede faktura og kreditnota</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -456,6 +489,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <tr>
 <td><code dir="auto">FAKTURA_SEND</code></td>
 <td>Sende faktura på e-post</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -470,10 +504,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">FAKTURAMAL_SKRIV</code></td>
 <td>Endre repeterende fakturaer</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -488,10 +524,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">TILBUD_SKRIV</code></td>
 <td>Lage tilbud og ordre</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -506,10 +544,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">PURRING_SKRIV</code></td>
 <td>Sende purring og inkassovarsel</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -518,6 +558,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Reskontro</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -533,10 +574,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">RESKONTRO_SKRIV</code></td>
 <td>Endre kontakter og matche åpne poster</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -549,11 +592,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Bank</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -569,10 +614,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">BANK_AVSTEM</code></td>
 <td>Importere kontoutdrag og matche</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -587,10 +634,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">OCR_IMPORT</code></td>
 <td>Importere OCR-fil</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -605,10 +654,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">VALUTA_SKRIV</code></td>
 <td>Legge inn og hente valutakurser</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -617,6 +668,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Betaling</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -632,10 +684,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">BETALING_OPPRETT</code></td>
 <td>Opprette betalingsliste</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -648,6 +702,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
@@ -657,11 +712,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Produkter</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -677,10 +734,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">PRODUKT_SKRIV</code></td>
 <td>Endre produktregisteret</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -695,10 +754,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">LAGER_SKRIV</code></td>
 <td>Registrere lagerbevegelser og varetelling</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -707,6 +768,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Anlegg</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -722,10 +784,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">ANLEGG_SKRIV</code></td>
 <td>Registrere, avskrive og avhende anleggsmidler</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -734,6 +798,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Timer</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -749,12 +814,14 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">TIMER_LES_ALLE</code></td>
 <td>Se alles timer</td>
 <td>—</td>
 <td>—</td>
+<td>✅</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
@@ -767,11 +834,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">TIMER_SKRIV_EGNE</code></td>
 <td>Føre sine egne timer</td>
 <td>✅</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>✅</td>
@@ -784,11 +853,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">TIMER_FAKTURER</code></td>
 <td>Fakturere førte timer</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -798,6 +869,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <tr>
 <td><code dir="auto">TIMER_SATS_SKRIV</code></td>
 <td>Sette timesatser på prosjekter og overstyre sats på timeføringer</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -811,10 +883,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Utlegg</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -830,11 +904,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">UTLEGG_LES_ALLE</code></td>
 <td>Se alles utlegg</td>
 <td>—</td>
+<td>✅</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
@@ -846,12 +922,14 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">UTLEGG_GODKJENN</code></td>
 <td>Godkjenne og avvise utlegg</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -864,11 +942,13 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Lønn</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -884,12 +964,14 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">LONNSSLIPP_LES_EGEN</code></td>
 <td>Se sin egen lønnsslipp</td>
 <td>✅</td>
 <td>—</td>
+<td>✅</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
@@ -902,6 +984,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">LONN_SKRIV</code></td>
@@ -909,6 +992,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>✅</td>
 <td>✅</td>
 <td>✅</td>
 </tr>
@@ -920,9 +1004,11 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><strong>Dimensjoner</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -938,10 +1024,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">DIMENSJON_SKRIV</code></td>
 <td>Endre avdelinger og prosjekter</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -950,6 +1038,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Aksjonærer</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -965,10 +1054,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">AKSJEBOK_SKRIV</code></td>
 <td>Registrere aksjonærer, hendelser og utbytte</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -977,6 +1068,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 </tr>
 <tr>
 <td><strong>Attestering</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -992,10 +1084,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">ATTESTERING_UTFOR</code></td>
 <td>Attestere bilag</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -1009,10 +1103,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>—</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
 <td>✅</td>
 </tr>
 <tr>
 <td><strong>Selskap</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1028,10 +1124,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">SELSKAP_ADMIN</code></td>
 <td>Endre firmaopplysningene</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -1041,6 +1139,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <tr>
 <td><code dir="auto">MEDLEM_ADMIN</code></td>
 <td>Gi og fjerne tilgang</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -1055,10 +1154,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">OPPDRAG_ADMIN</code></td>
 <td>Inngå og avslutte oppdrag</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -1073,10 +1174,12 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>✅</td>
 </tr>
 <tr>
 <td><code dir="auto">INTEGRASJON_ADMIN</code></td>
 <td>Slippe til en integrasjon</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
@@ -1086,6 +1189,7 @@ sitert i en revisjon, og ingen leser koden for å kontrollere den.</p>
 <tr>
 <td><code dir="auto">MIGRERING_ADMIN</code></td>
 <td>Importere regnskap fra et annet system</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
