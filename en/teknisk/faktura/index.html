@@ -67,6 +67,18 @@ bumped in the <em>same transaction</em> as the ledger posting
 (<code dir="auto">post_voucher_in</code>), so a failed issue rolls back both — no gaps in
 invoice numbers or voucher numbers, ever. Tested: a rejected invoice
 attempt does not burn a number.</li>
+<li><strong>Videreført nummerserie (#419 F12, migrasjon 0122)</strong>: et selskap som
+kommer fra et annet system fortsetter serien derfra — siste faktura
+der var 2044, så første i regnmed blir 2045. Startnummeret settes på
+telleren (<code dir="auto">last_number = start − 1</code>) og kan rettes fritt FØR den
+første fakturaen; når én faktura finnes, er serien i gang og nektes
+flyttet, også bakover — ellers ville den ene sammenhengende serien
+§5-1-1 krever fått et hopp eller et duplikat. Tellerraden opprettes og
+låses før sjekken, så en faktura som utstedes i samme øyeblikk alltid
+blir sett (<code dir="auto">set_invoice_series_start</code>). Hvem som satte startnummeret
+og når står på telleren (<code dir="auto">first_number_set_by</code>/<code dir="auto">_at</code>), så en serie
+som starter på 2045 kan forklares for revisor. KID-en følger nummeret
+som før; høyeste tillatte start er 999 999 999 (KID på ti sifre).</li>
 <li><strong>KID</strong>: derived from the invoice number (8 digits + MOD10 check,
 <code dir="auto">regnmed-core::invoice::invoice_kid</code>), unique per company. OCR
 innbetalinger resolve their invoice by KID at import and the payment
@@ -438,6 +450,10 @@ invoice.</li>
 <td>the stored salgsdokument (hash-checked)</td>
 </tr>
 <tr>
+<td><code dir="auto">GET/PUT /companies/{id}/invoices/series</code></td>
+<td>nummerserien: <code dir="auto">next_number</code>, <code dir="auto">first_number</code> (+ <code dir="auto">first_number_set_by</code>/<code dir="auto">_at</code>), <code dir="auto">started</code>. PUT <code dir="auto">{first_number}</code> setter neste fakturanummer før første faktura (<code dir="auto">FAKTURA_SKRIV</code>; nektes når serien er i gang)</td>
+</tr>
+<tr>
 <td><code dir="auto">GET/PUT /companies/{id}/settings</code></td>
 <td>firmaopplysninger for the PDF (PUT admin-only)</td>
 </tr>
@@ -453,7 +469,9 @@ per faktura, søk og filter i adressen, hver rad åpner fakturaen
 (#/c/{id}/faktura/{iid}) der alle handlingene bor og det naturlige neste
 steget er primærknappen — send en usendt faktura, purre en forfalt.
 <strong>Ny faktura</strong> (#/c/{id}/faktura/ny) tar så mange linjer som trengs og
-viser summen mens man skriver. Summen speiler <code dir="auto">regnmed-core</code>s
+viser summen mens man skriver. Før første faktura viser den hvilket
+nummer fakturaen får, med «Fortsett nummerserien fra et annet system»
+(<code dir="auto">SeriesStart.svelte</code>); etter første faktura er kortet borte. Summen speiler <code dir="auto">regnmed-core</code>s
 avrunding (<code dir="auto">invoiceMath.js</code>, testet mot de samme tilfellene), men med
 dagens satser — serveren regner på nytt med satsen på fakturadatoen når
 fakturaen utstedes, og det er dens tall som står på fakturaen. Forfall
@@ -488,6 +506,10 @@ validity, voucher balance with party, credit-note sign flip.</li>
 loop over HTTP: issue (12 500 kr, valid KID), failed attempt burns no
 number, chain verifies, OCR payment resolves the invoice by KID,
 kreditnota auto-settles, double-credit rejected.
+<code dir="auto">a_migrated_company_continues_its_invoice_series</code>: en leser kan se
+serien men ikke sette den, 0 nektes, start på 1 (telleren på null) og
+retting før første faktura, første faktura bærer 2045 med KID-en fra
+2045, og etterpå nektes enhver flytting — sett feile.
 <code dir="auto">a_payment_recorded_by_hand_settles_the_invoice</code>: a part payment in
 cash leaves the rest open and shows on the invoice with its voucher;
 overpaying, a non-19xx account, a future date and zero are refused
