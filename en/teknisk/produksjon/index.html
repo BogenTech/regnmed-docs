@@ -265,20 +265,20 @@ manifestene: mangler hemmeligheten, er skinnen av og sier fra.</p>
 </thead>
 <tbody>
 <tr>
-<td><code dir="auto">maskinporten-credentials</code></td>
+<td><code dir="auto">maskinporten-credentials</code> (lages av <code dir="auto">scripts/maskinporten-cluster-key.sh</code>, avsnitt 4)</td>
 <td><code dir="auto">key.pem</code>, <code dir="auto">client-id</code>, <code dir="auto">kid</code></td>
 <td>API, arbeideren</td>
 <td>a-melding, skattekort, RF-1086, selvstendige, frister, trekkpålegg, systembruker</td>
 </tr>
 <tr>
 <td><code dir="auto">idporten-filing</code></td>
-<td><code dir="auto">IDPORTEN_CLIENT_ID</code>, <code dir="auto">IDPORTEN_CLIENT_SECRET</code>, <code dir="auto">IDPORTEN_ISSUER</code>, <code dir="auto">IDPORTEN_REDIRECT_URI</code>, <code dir="auto">IDPORTEN_SEALING_KEY</code>, <code dir="auto">SKATTEMELDING_APP_URL</code>, <code dir="auto">AARSREGNSKAP_APP_URL</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code></td>
+<td><code dir="auto">IDPORTEN_CLIENT_ID</code>, <code dir="auto">IDPORTEN_CLIENT_SECRET</code>, <code dir="auto">IDPORTEN_REDIRECT_URI</code>, <code dir="auto">IDPORTEN_SEALING_KEY</code>, <code dir="auto">SKATTEMELDING_APP_URL</code>, <code dir="auto">AARSREGNSKAP_APP_URL</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code></td>
 <td>API</td>
 <td>godkjenning med ID-porten for mva-melding, skattemelding og årsregnskap</td>
 </tr>
 <tr>
 <td><code dir="auto">vat-filing-worker</code></td>
-<td><code dir="auto">IDPORTEN_SEALING_KEY</code> (samme som over), <code dir="auto">MVA_INSTANCES_URL</code>, <code dir="auto">MVA_VALIDATION_URL</code>, <code dir="auto">ALTINN_PLATFORM_URL</code>, <code dir="auto">SKATTEMELDING_APP_URL</code>, <code dir="auto">AARSREGNSKAP_APP_URL</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code></td>
+<td><code dir="auto">IDPORTEN_SEALING_KEY</code> (samme som over), <code dir="auto">MVA_INSTANCES_URL</code>, <code dir="auto">SKATTEMELDING_APP_URL</code>, <code dir="auto">AARSREGNSKAP_APP_URL</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code></td>
 <td>arbeideren</td>
 <td>innsendingen av de tre skjemaene</td>
 </tr>
@@ -296,14 +296,23 @@ manifestene: mangler hemmeligheten, er skinnen av og sier fra.</p>
 </tr>
 </tbody>
 </table>
+<p>De øvrige adressene (<code dir="auto">IDPORTEN_ISSUER</code>, <code dir="auto">MVA_VALIDATION_URL</code>,
+<code dir="auto">ALTINN_PLATFORM_URL</code> og resten) står i <code dir="auto">deploy/prod/gov-addresses.env</code>,
+ikke i hemmelighetene (avsnitt 4).</p>
 <p><code dir="auto">stripe-credentials</code> står bevisst ikke her: kortskinnen er av i produksjon
 (CLAUDE.md punkt 56).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="4-kode-som-må-på-plass-før-hemmelighetene">4. Kode som må på plass før hemmelighetene</h2><a class="sl-anchor-link" href="#4-kode-som-må-på-plass-før-hemmelighetene"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. Kode som må på plass før hemmelighetene”</span></a></div>
 <p><strong>Viktigst: produksjon må ikke falle tilbake til testadresser.</strong> Mangler en
 adresse, bruker koden testmiljøets adresse. En produksjonsnøkkel ville da
 blitt sendt til TT02 eller <code dir="auto">skatteetaten-test.no</code>, og skinnen hadde sett ut
-til å virke. Alle adressene settes derfor uttrykkelig i <code dir="auto">deploy/prod</code>
-<strong>før</strong> første hemmelighet opprettes.</p>
+til å virke.</p>
+<p><strong>På plass (#414):</strong> adressene står i <code dir="auto">deploy/prod/gov-addresses.env</code>, som
+blir ConfigMap-en <code dir="auto">gov-addresses</code> på <code dir="auto">regnmed-api</code> og <code dir="auto">regnmed-worker</code>. Den
+legges sist i <code dir="auto">envFrom</code>, så en testadresse limt inn i en
+produksjonshemmelighet taper. CI rendrer <code dir="auto">deploy/prod</code> og feiler på enhver
+testvert (<code dir="auto">scripts/check-prod-addresses.sh</code>). De tre app-adressene merket
+«ingen standard» står med vilje <strong>ikke</strong> i fila: hver av dem slår på sitt
+skjema, så de hører hjemme i hemmeligheten som slår det på (avsnitt 3).</p>
 <table>
 <thead>
 <tr>
@@ -324,7 +333,7 @@ til å virke. Alle adressene settes derfor uttrykkelig i <code dir="auto">deploy
 <td><code dir="auto">https://maskinporten.no/</code></td>
 </tr>
 <tr>
-<td><code dir="auto">IDPORTEN_ISSUER</code> (hemmelighet)</td>
+<td><code dir="auto">IDPORTEN_ISSUER</code></td>
 <td><code dir="auto">https://test.idporten.no</code></td>
 <td><code dir="auto">https://idporten.no</code></td>
 </tr>
@@ -369,7 +378,7 @@ til å virke. Alle adressene settes derfor uttrykkelig i <code dir="auto">deploy
 <td><code dir="auto">https://frister.api.skatteetaten.no/v1</code></td>
 </tr>
 <tr>
-<td><code dir="auto">MVA_VALIDATION_URL</code> (hemmelighet)</td>
+<td><code dir="auto">MVA_VALIDATION_URL</code></td>
 <td><code dir="auto">https://idporten-api-test.sits.no/api/mva/grensesnittstoette/mva-melding/valider</code></td>
 <td><code dir="auto">https://idporten.api.skatteetaten.no/api/mva/grensesnittstoette/mva-melding/valider</code></td>
 </tr>
@@ -419,29 +428,35 @@ docs.altinn.studio for Dialogporten.</li>
 <p>De tre Altinn-appene i produksjon svarte på <code dir="auto">applicationmetadata</code> samme
 dag. Skatteetatens produksjonsverter er ikke prøvd med kall, siden de
 krever tilganger vi ikke har ennå. Kontrollen er avsnitt 5 punkt 2.</p>
-<p>I tillegg:</p>
+<p>I tillegg, også på plass (#414):</p>
 <ul>
-<li><strong>Maskinporten i <code dir="auto">deploy/prod</code>.</strong> Test kobler nøkkelen inn i
-<code dir="auto">deploy/test/patches/regnmed-api.yaml</code> og <code dir="auto">regnmed-worker.yaml</code>
-(miljøvariabler og volum). Produksjon trenger det samme, med
-<code dir="auto">optional: true</code> på volumet og nøklene, så podden starter før
-hemmeligheten finnes.</li>
-<li><strong><code dir="auto">ALTINN_EVENTS_ENDPOINT</code></strong> = <code dir="auto">https://api.regnmed.no/webhooks/altinn</code>
-(tilbakemeldingen på a-meldingen).</li>
-<li><strong><code dir="auto">scripts/altinn-system.py</code></strong> må kunne peke på produksjon (i dag er TT02
-hardkodet).</li>
-<li><strong><code dir="auto">scripts/maskinporten-cluster-key.sh</code></strong> kjører <code dir="auto">sudo kubectl</code> på en
-node i hjemmelaben. Produksjon er Hetzner-klyngen (<code dir="auto">KUBECONFIG</code>), så
-skriptet må kunne kjøre derfra. Nøkkelen skal fortsatt aldri forlate
-klyngen.</li>
+<li><strong>Maskinporten i <code dir="auto">deploy/prod</code>:</strong> <code dir="auto">patches/regnmed-api.yaml</code> og
+<code dir="auto">patches/regnmed-worker.yaml</code> kobler inn <code dir="auto">maskinporten-credentials</code> med
+<code dir="auto">optional: true</code> på nøklene og volumet. Uten hemmeligheten er
+<code dir="auto">MASKINPORTEN_CLIENT_ID</code> tom, alle Maskinporten-skinnene står av og sier
+fra, og podden starter. Når hemmeligheten opprettes, slås <strong>alle</strong> på
+samtidig (a-melding, skattekort, RF-1086, systembruker, frister,
+trekkpålegg, betalinger til selvstendige).</li>
+<li><strong><code dir="auto">ALTINN_EVENTS_ENDPOINT</code></strong> = <code dir="auto">https://api.regnmed.no/webhooks/altinn</code>,
+i samme fil.</li>
+<li><strong><code dir="auto">scripts/altinn-system.py --env prod &lt;kommando&gt;</code></strong> går mot
+<code dir="auto">platform.altinn.no</code> og leser <code dir="auto">~/.config/regnmed/maskinporten-prod.env</code>
+(laget av <code dir="auto">scripts/maskinporten-key.sh --env prod</code>). Uten <code dir="auto">--env</code> er det
+TT02 som før.</li>
+<li><strong><code dir="auto">scripts/maskinporten-cluster-key.sh</code></strong> kjører fra Mac-en mot Hetzner:
+<code dir="auto">KUBECTL=kubectl KUBECONFIG=~/.kube/glugg.yaml scripts/maskinporten-cluster-key.sh regnmed &amp;lt;prod-klient-id&amp;gt;</code>. Den
+private nøkkelen skrives ikke lenger til disk, verken på noden eller på
+Mac-en: den finnes bare i skallets minne og i hemmeligheten.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-rekkefølgen-og-første-kontroll">5. Rekkefølgen og første kontroll</h2><a class="sl-anchor-link" href="#5-rekkefølgen-og-første-kontroll"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Rekkefølgen og første kontroll”</span></a></div>
 <ol>
 <li>En release med avsnitt 4 (kode) og rettelsene etter v0.31.0 rulles ut.
 Ingenting endrer seg, siden alle skinnene fortsatt er av.</li>
-<li>Maskinporten-hemmeligheten opprettes. Kontroller med
-<code dir="auto">scripts/maskinporten-scope-test.py &lt;scope&gt;</code> at hvert scope svarer
-GRANTED, uten å sende noe.</li>
+<li>Maskinporten-hemmeligheten opprettes med
+<code dir="auto">scripts/maskinporten-cluster-key.sh</code> (avsnitt 4). Kontroller med
+<code dir="auto">scripts/maskinporten-scope-test.py --env prod &lt;scope&gt;</code> at hvert scope
+svarer GRANTED, uten å sende noe. Skriptet bruker en egen nøkkel på Mac-en
+(<code dir="auto">scripts/maskinporten-key.sh --env prod</code>) på samme klient.</li>
 <li>Systemet registreres (2.3). BogenTech AS godkjenner sin egen
 systembruker fra portalen.</li>
 <li><strong>Første kontroll er en henting, ikke en innsending:</strong> frister for
