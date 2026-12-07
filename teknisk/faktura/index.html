@@ -79,7 +79,7 @@ blir sett (<code dir="auto">set_invoice_series_start</code>). Hvem som satte sta
 og når står på telleren (<code dir="auto">first_number_set_by</code>/<code dir="auto">_at</code>), så en serie
 som starter på 2045 kan forklares for revisor. KID-en følger nummeret
 som før; høyeste tillatte start er 999 999 999 (KID på ti sifre).</li>
-<li><strong>KID</strong>: derived from the invoice number (8 digits + MOD10 check,
+<li><strong>KID</strong>: derived from the invoice number (by default 8 digits + MOD10 check; the bank agreement can set length and MOD11, see «KID krever bankavtale»,
 <code dir="auto">regnmed-core::invoice::invoice_kid</code>), unique per company. OCR
 innbetalinger resolve their invoice by KID at import and the payment
 list shows which invoice each payment settles (auto-<em>posting</em> of
@@ -171,6 +171,40 @@ utelater KID-en, ikke regnskapet som glemmer den.</p>
 <p>Dokumentet er låst ved utstedelse, så en faktura utstedt før avtalen
 kom får aldri KID påtrykt i ettertid. Avtalen krysses av i
 Firmaopplysninger, og bør settes FØR første faktura.</p>
+<p><strong>Bankavtalen bestemmer også formatet.</strong> En OCR-/KID-avtale fastsetter
+KID-ens lengde (4–25 tegn, kontrollsifferet medregnet) og
+kontrollsiffermetoden (MOD10 eller MOD11). Betalerens bank kjenner ikke
+igjen en KID som ikke følger avtalen. regnmed laget før alltid 9 tegn
+med MOD10. Nå står formatet på selskapet (<code dir="auto">company.kid_length</code>,
+<code dir="auto">company.kid_check</code>, migrasjon 0125) og settes i Firmaopplysninger
+sammen med avtalen:</p>
+<ul>
+<li>uten lengde brukes standarden: fakturanummeret fylt ut til 8 siffer,
+pluss kontrollsiffer (9 tegn, som alle fakturaer fra før har),</li>
+<li>med lengde fylles nummeret ut til lengde − 1 siffer; et
+fakturanummer som ikke får plass, NEKTES ved utstedelse med beskjed om
+å avtale en lengre KID, i stedet for å trykke en KID banken avviser.
+Lengden nektes allerede når den settes hvis NESTE fakturanummer ikke
+får plass (<code dir="auto">check_kid_format</code>), og det samme gjelder et startnummer
+for serien (<code dir="auto">set_invoice_series_start</code>). En kreditnota nektes aldri av
+dette: ingen betaler mot dens KID, så den får standardformatet i
+stedet for å sperre en rettelse,</li>
+<li>MOD11 med rest 1 gir kontrollsifferet <code dir="auto">-</code>. Det er OCR giro-regelen
+(Mastercard Payment Services’ KID-side), og alternativet, å hoppe
+over nummeret, er umulig når fakturanummerserien er uten hull.
+Mottakersiden (<code dir="auto">kid::is_valid</code>) godtar derfor <code dir="auto">-</code> for MOD11, og
+KID-oppslaget fra banklinjen beholder en avsluttende <code dir="auto">-</code>.</li>
+</ul>
+<p>Formatet gjelder bare mens avtalen er krysset av, og bare fakturaer
+utstedt etterpå: en utstedt KID flytter seg aldri. Kjernen ligger i
+<code dir="auto">regnmed-core::invoice::invoice_kid</code> og <code dir="auto">regnmed-core::kid::with_check</code>.</p>
+<p><strong>Avtalen gjelder én konto.</strong> Endres kontonummeret, krysses
+<code dir="auto">kid_avtale</code> av med mindre samme forespørsel sier at avtalen gjelder
+(<code dir="auto">update_company_settings</code>; samme konto skrevet med punktum er ingen
+endring). Portalen krysser av boksen idet kontonummeret endres, så
+brukeren må bekrefte at den nye kontoen også har avtale. Testen står i
+<code dir="auto">tests/grupper/faktura_pdf.rs</code>
+(<code dir="auto">kid_is_printed_only_when_the_bank_agreement_exists</code>).</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="leveringstidspunkt-5-1-1-nr-4-81">Leveringstidspunkt (§5-1-1 nr. 4, #81)</h3><a class="sl-anchor-link" href="#leveringstidspunkt-5-1-1-nr-4-81"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Leveringstidspunkt (§5-1-1 nr. 4, #81)”</span></a></div>
 <p>The forskrift requires <em>when</em> the ytelse was delivered on every
 salgsdokument, and it is <strong>not</strong> the same fact as the invoice date —
