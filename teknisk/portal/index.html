@@ -354,6 +354,20 @@ etter tittelen (<code dir="auto">aria-labelledby</code>), og hvert felt har en e
 ingen felt i noen dialog navngitt for skjermlesere.</li>
 <li><strong>Oppstart.</strong> Svarer ikke serveren (<code dir="auto">/portal-config</code>), sier portalen
 det med «Prøv igjen» i stedet for å snurre for alltid.</li>
+<li><strong>Feilgrense</strong> (<code dir="auto">components/Feilgrense.svelte</code>, #109). Et unntak mens
+en side rendres (en dobbel nøkkel i <code dir="auto">{#each}</code>, <code dir="auto">Object.entries</code> av noe
+som mangler) frøs tidligere komponenten: siden ble blank, klikk døde, og
+ingenting sto noe sted — to ganger lette vi etter feilen i API-et, som
+var friskt. Nå står hver side (seksjonene, Byrå, Meldinger, Plattform,
+Mine selskaper) i en <code dir="auto">&lt;svelte:boundary&gt;</code> som viser «Noe gikk galt i
+denne delen av siden» med feilteksten, «Prøv igjen» og «Last inn siden
+på nytt», og logger detaljen til konsollen. Menyen står utenfor grensen
+og virker fortsatt, og enhver endring av adressen (også <code dir="auto">?spørringen</code>)
+nullstiller feilen. Grensen
+fanger feil under rendring og i effekter, ikke i klikkhandlere — de
+sier fra med toast som før. Lister med serverens egne tekster
+(advarsler, hindringer) er ikke lenger nøklet på teksten, siden to like
+advarsler ville kastet.</li>
 <li><strong>Ulagret arbeid</strong> (<code dir="auto">lib/ulagret.js</code>). Et skjema som holder noe ulagret,
 registrerer en vakt (<code dir="auto">vaktUlagret({ ulagret: () =&gt; …, tittel, melding })</code>
 i <code dir="auto">onMount</code>). Da spør portalen før man forlater siden — via en lenke
