@@ -99,7 +99,15 @@ hash existed no later than time T”) is stored in <code dir="auto">anchor_witne
 The DER structures are hand-rolled in <code dir="auto">regnmed-gov::tsa</code> (a SHA-256
 <code dir="auto">TimeStampReq</code> is 59 fixed bytes — no ASN.1 stack needed; a golden
 test pins the request bytes). No nonce is sent: every root is unique,
-so token replay is meaningless.</li>
+so token replay is meaningless.
+<code dir="auto">ANCHOR_TSA_URL</code> may be a comma-separated LIST, tried in order; the
+first TSA that grants is stored and the job fails only when none
+does. One TSA’s outage must not leave a night’s root unwitnessed:
+prod’s freetsa.org rejected every request on 2026-12-08 (#426), and
+prod now falls back to DigiCert and Sectigo. A failed night still
+leaves its snapshot on <code dir="auto">/anchors</code> without a witness; the next night’s
+root covers the same chain heads and is witnessed. The CronJob retries
+once (<code dir="auto">backoffLimit: 1</code>), because every attempt records a snapshot.</li>
 </ol>
 <p>Future witness methods slot into the same <code dir="auto">anchor_witness</code> table
 (method, reference, proof): OpenTimestamps/Bitcoin, a public git repo,

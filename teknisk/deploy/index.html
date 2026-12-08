@@ -879,7 +879,10 @@ seg: dette er diagnose, ikke arkiv.</li>
 <code dir="auto">failedJobsHistoryLimit</code>) × (<code dir="auto">backoffLimit</code> + 1) per CronJob, til sammen
 høyst 260 for de ti jobbene. Avsluttede podder bruker verken CPU eller
 minne. <code dir="auto">backoffLimit</code> er uendret, så jobbene prøver like mange ganger
-som før.</li>
+som før, med ett unntak: <code dir="auto">regnmed-anchor</code> prøver bare én gang til
+(<code dir="auto">backoffLimit: 1</code>), fordi hvert forsøk lagrer et nytt øyeblikksbilde
+før det spør en TSA. 2026-12-08 ga sju forsøk sju ubevitnede røtter på
+<code dir="auto">/anchors</code> (#426, docs/anchoring.md).</li>
 <li><strong>Hvert nytt forsøk møter oppstartsvinduet</strong> der NetworkPolicy ennå ikke
 slipper podden inn (Hetzner). En ny jobb må derfor tåle at de første
 sekundene nekter tilkobling. Rust-jobbene gjør det gjennom sqlx, som
