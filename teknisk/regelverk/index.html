@@ -122,7 +122,7 @@ hash formats and anchor formats are versioned, never edited
 </tr>
 <tr>
 <td>Næringsspesifikasjon grouping</td>
-<td>vendored CSV <strong>per inntektsår</strong>, selected by the exported year, loud failure outside coverage</td>
+<td>vendored CSV <strong>per inntektsår</strong>, selected by the exported year, loud failure outside coverage — except a SAF-T export of a year past the newest list, which uses that list and says so in <code dir="auto">HeaderComment</code> (#418, docs/saft/README.md)</td>
 <td><code dir="auto">regnmed-core::saft</code> ARGANGER + docs/saft/</td>
 </tr>
 <tr>
@@ -165,7 +165,9 @@ issues say so): feriepenge- og aga-satser (#46).</p>
 <ol>
 <li>Statsbudsjettet: mva-satser endret? → INSERT into <code dir="auto">vat_rate</code>.</li>
 <li>Skatteetaten: ny næringsspesifikasjon for kommende inntektsår? →
-vendor the new CSV (per-year selection: issue #50).</li>
+vendor the new CSV (per-year selection: issue #50). Until it is in,
+SAF-T exports of the new year use the newest list and say so (#418);
+the tax return refuses the year.</li>
 <li>SAF-T / mva-melding schema versions unchanged? → if new, vendor and
 wire per-period selection.</li>
 <li>Alle dated tables: newest <code dir="auto">valid_from</code> still correct for the new
