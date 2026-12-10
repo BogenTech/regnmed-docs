@@ -64,7 +64,9 @@ dokumenterte format og <strong>hentet fra testmiljøet 2026-12-10</strong>: regn
 egen klient leste alle ni testpåleggene Skatteetaten la inn for
 Tenor-selskapet 311032240 (SSV-6690). Et hentet pålegg er trukket,
 bokført, betalt fra betalingslisten og rapportert i en a-melding
-Skatteetaten tok imot uten avvik (2026-12-10, §5); bare avløsningen av
+Skatteetaten tok imot uten avvik (2026-12-10, §5), og alle åtte
+testscenarioene er kjørt gjennom lønnen februar–august 2027 (tre av dem
+bare som avsluttede pålegg som ikke trekkes, §5); bare avløsningen av
 et registrert pålegg står åpen. Hva som ble avgjort da koden ble skrevet, står i «Bygget slik
 (#334)» på slutten av §2.</p>
 <p>Et trekkpålegg (utleggstrekk i lønn) pålegger arbeidsgiveren å holde
@@ -554,6 +556,81 @@ førte 1920 mot 2610 med parten, så leverandørposten er lukket.
 tilbakemeldingens <code dir="auto">mottattAvgiftOgTrekkTotalt</code> gjentok
 <code dir="auto">sumUtleggstrekk</code> 5000.</li>
 </ol>
+<p><strong>De åtte scenarioene Skatteetaten la inn</strong> (SSV-6690, bekreftet på
+saken 2026-12-10) er kjørt samme dag. Én ny ansatt per <code dir="auto">skyldner</code>, ansatt
+fra 01.02.2027, 40 000 kr fastlønn, og lønnskjøringer for februar til
+og med august 2027, utbetalt den 25. Hver kjøring er bokført, og hver
+a-melding svarte Skatteetaten «mottatt» uten avvik, med
+<code dir="auto">sumUtleggstrekk</code> lik summen kjøringen trakk. <code dir="auto">verify-ledger</code> godtok
+kjeden. Februar–august ble ikke betalt fra betalingslisten; betalingen
+er bevist for januar (punkt 3).</p>
+<table>
+<thead>
+<tr>
+<th>Scenario (Skatteetatens navn)</th>
+<th>Pålegg</th>
+<th>Trukket i regnmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nyopprettet, ny skyldner — prosenttrekk</td>
+<td>21228: 17 % fra 01.01.</td>
+<td>6 800 kr hver måned</td>
+</tr>
+<tr>
+<td>Nyopprettet, ny skyldner — beløpstrekk</td>
+<td>21229: 5 000 kr fra 01.01.</td>
+<td>5 000 kr hver måned</td>
+</tr>
+<tr>
+<td>Oppdatert trekk</td>
+<td>21230 v2: 23 % t.o.m. 10.03., så 17 %</td>
+<td>feb 9 200, mar–aug 6 800</td>
+</tr>
+<tr>
+<td>Avsluttet etter tre måneder</td>
+<td>21231 v2, avsluttet</td>
+<td>ingenting</td>
+</tr>
+<tr>
+<td>Avsluttet, siste trekk annerledes pga. restbeløp</td>
+<td>21232 v3, avsluttet</td>
+<td>ingenting</td>
+</tr>
+<tr>
+<td>Beløpstrekk med mange endringer</td>
+<td>21233 v3: 8 000 fra 01.02., 6 000 fra 17.02., 7 000 fra 17.03.</td>
+<td>feb 6 000, mar–aug 7 000</td>
+</tr>
+<tr>
+<td>Avsluttet, samme skyldner får nytt trekk</td>
+<td>21234 v2 avsluttet; 21235: 33 % fra 04.08.</td>
+<td>feb–jul ingenting, aug 13 200</td>
+</tr>
+<tr>
+<td>Endret flere ganger innen ti dager</td>
+<td>21236 v2: 3 000 t.o.m. 06.02., så 2 000</td>
+<td>2 000 kr hver måned</td>
+</tr>
+</tbody>
+</table>
+<p>Perioden som dekker utbetalingsdatoen bestemmer trekket (§1), så en
+endring midt i måneden slår inn i den måneden bare når den gjelder fra
+den 25. eller før. <code dir="auto">sumUtleggstrekk</code>: februar 29 000, mars–juli
+27 600, august 40 800.</p>
+<p><strong>Hva testdataene ikke kan vise.</strong> Listen gir bare <strong>siste</strong> versjon av
+hvert pålegg, og testpåleggene er laget med endringer langt fram i tid.
+21231, 21232 og 21234 står derfor som <code dir="auto">avsluttet</code> allerede nå, og
+regnmed trekker ikke et avsluttet pålegg — heller ikke for måneder før
+sluttdatoen. Det er riktig for en kjøring i dag, men det betyr at
+trekket de <strong>skulle</strong> hatt mens de gjaldt — 21231 til 09.03., 21232
+til 03.03. (med det siste trekket på 4 400 kr) og 21234 fra 01.02. til
+30.04. — aldri ble prøvd. I drift henter regnmed listen daglig og
+ville sett den aktive versjonen mens den gjaldt. Alle testpåleggene
+har dessuten samme KID (6487719756), selv om veiledningen sier én KID
+per ansatt, og kjøringene over bokførte og rapporterte dem likevel uten
+feil.</p>
 <p><strong>Ikke bevist ennå:</strong> avløsningen av et registrert pålegg med samme KID
 (§6). Ingen av de hentede påleggene gjelder den ansatte som har de
 registrerte påleggene i 311032240.</p>
