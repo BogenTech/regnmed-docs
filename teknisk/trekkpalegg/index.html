@@ -60,9 +60,11 @@ for hånd</strong> (§6, #339) trekkes, bokføres, betales fra betalingslisten o
 rapporteres i a-meldingen, bevist i testmiljøet. Pålegg <strong>hentet fra
 Skatteetaten</strong> (§2, #334) går gjennom samme kjerne
 (<code dir="auto">regnmed-db::garnishment::Effective</code>) og er testet mot Skatteetatens
-dokumenterte format, men <strong>ikke prøvd mot testmiljøet</strong>: scopet
-<code dir="auto">skatteetaten:trekkpaalegg</code> ble gitt i test 2026-12-07 (SSV-6690), og
-testdata ble bedt om 2026-12-10, så §5 står åpen. Hva som ble avgjort da koden ble skrevet, står i «Bygget slik
+dokumenterte format og <strong>hentet fra testmiljøet 2026-12-10</strong>: regnmeds
+egen klient leste alle ni testpåleggene Skatteetaten la inn for
+Tenor-selskapet 311032240 (SSV-6690). Hele kjeden — trukket, bokført,
+betalt og rapportert — er ennå ikke kjørt på et hentet pålegg, så §5
+står åpen. Hva som ble avgjort da koden ble skrevet, står i «Bygget slik
 (#334)» på slutten av §2.</p>
 <p>Et trekkpålegg (utleggstrekk i lønn) pålegger arbeidsgiveren å holde
 tilbake en del av den ansattes lønn og betale den til innkrevings-
@@ -495,21 +497,38 @@ tilgang (docs/gov.md), ikke med e-posten dokumentasjonen nevner.
 testselskapets systembruker er godkjent på nytt med den (<strong>gjort
 2026-11-26</strong>, endringsforespørsel godkjent med TestID — docs/gov.md).</li>
 <li>Skatteetaten har lagt inn trekkpålegg i testmiljøet for det
-syntetiske selskapet. <strong>Bedt om 2026-12-10</strong> på SSV-6690, for
-Tenor-selskapet 311032240 som trekkpliktig.</li>
+syntetiske selskapet. <strong>Bedt om og lagt inn 2026-12-10</strong> på
+SSV-6690, for Tenor-selskapet 311032240 som trekkpliktig: ni pålegg,
+lagret byte for byte i docs/trekkpalegg/liste-fra-testmiljoet.json.
+Alle periodene starter i 2027, så en lønnskjøring må ha
+utbetalingsdato i 2027 for å treffe et av dem.</li>
 <li>Testmiljøet har vist det spesifikasjonen ikke sier: om <code dir="auto">opprettet</code>
 gjelder pålegget eller versjonen, at et stoppet pålegg står i
-listen som <code dir="auto">avsluttet</code>, og hvilke feilkoder som faktisk kommer.</li>
+listen som <code dir="auto">avsluttet</code>, og hvilke feilkoder som faktisk kommer.
+<strong>Delvis besvart 2026-12-10:</strong> avsluttede pålegg står i listen
+(21231, 21232, 21234). Et token UTEN systembruker for selskapet gir
+<code dir="auto">200</code> med en TOM liste, ikke en feil — et oppsett uten systembruker
+ser altså ut som «ingen pålegg», og regnmeds klient ber derfor
+alltid om systembrukertokenet. Et erstattet pålegg kommer som
+<code dir="auto">avsluttet</code>, slik §2 steg 3 antar: skyldner 09834496809 har 21234
+(versjon 2, avsluttet) og 21235 (versjon 1, aktiv, opprettet senere).
+<code dir="auto">opprettet</code> ser ut til å gjelde <strong>versjonen</strong>: alle versjon 1 bærer
+tidspunktet de ble lagt inn, mens versjon 2 og 3 bærer senere,
+syntetiske tidspunkter. Listen har bare siste versjon, så det er en
+slutning og ikke bevist.</li>
 </ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-ferdig-når">5. Ferdig når</h2><a class="sl-anchor-link" href="#5-ferdig-når"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Ferdig når”</span></a></div>
 <p>Et trekkpålegg hentet fra Skatteetatens testmiljø blir trukket i en
 lønnskjøring, bokført, betalt fra betalingslisten og rapportert i en
 a-melding som Skatteetaten tar imot uten avvik. Samme beviskrav som for
 a-meldingen og skattekortet i docs/lonn.md.</p>
-<p><strong>Ikke bevist ennå</strong> (2026-11-27): koden er testet mot lister i
-dokumentasjonens form (docs/trekkpalegg/liste-fra-dokumentasjonen.json,
-de siste versjonene av Skatteetatens egne eksempler), ikke mot et
-ekte svar. Det venter på punkt 1 og 3 i §4.</p>
+<p><strong>Hentingen er bevist</strong> (2026-12-10): <code dir="auto">regnmed-gov::garnishment</code>
+hentet og leste listen fra testmiljøet
+(<code dir="auto">crates/regnmed-gov/tests/garnishment_live.rs</code>, kjøres for hånd med
+<code dir="auto">TREKKPALEGG_LIVE=1</code>), og svaret er festet i
+docs/trekkpalegg/liste-fra-testmiljoet.json, som enhetstestene leser.
+<strong>Ikke bevist ennå:</strong> at et hentet pålegg blir trukket, bokført, betalt
+og rapportert i en lønnskjøring.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-pålegg-registrert-for-hånd-339--bygget">6. Pålegg registrert for hånd (#339) — bygget</h2><a class="sl-anchor-link" href="#6-pålegg-registrert-for-hånd-339--bygget"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Pålegg registrert for hånd (#339) — bygget”</span></a></div>
 <p>API-et dekker ikke to tilfeller (§2, steg 1): <strong>første måned</strong>, før
 selskapet har levert en a-melding gjennom regnmed, og <strong>trekk etter den
