@@ -129,6 +129,11 @@ både <code dir="auto">EndpointID</code>, <code dir="auto">PartyIdentification</
 <li>Mva-satsen på hver linje er den som gjaldt <strong>på fakturadatoen</strong>
 (samme daterte oppslag som posteringen brukte), så dokumentet kan
 ikke drive fra hovedboken.</li>
+<li><strong>Linjerabatt</strong> (#94) er en <code dir="auto">cac:AllowanceCharge</code> på linjen, mellom
+<code dir="auto">LineExtensionAmount</code> og <code dir="auto">Item</code>: <code dir="auto">ChargeIndicator</code> false, årsakskode
+95, prosenten, rabattbeløpet og grunnlaget (listepris × antall).
+<code dir="auto">LineExtensionAmount</code> er nettoen og <code dir="auto">PriceAmount</code> listeprisen
+(PEPPOL-EN16931-R120). Ingen rabatt, intet element.</li>
 <li>Ett <code dir="auto">TaxSubtotal</code> per sats; en linje uten mva-kode blir nullsats (Z),
 ikke utelatt. <strong>En selger utenfor Merverdiavgiftsregisteret bruker
 kategori O</strong> («ikke mva-pliktig») med begrunnelse og uten sats, og
