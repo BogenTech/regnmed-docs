@@ -227,6 +227,13 @@ den samme som det krever å gjøre det planen gjør for hånd.</li>
 <td><code dir="auto">MVA_SEND</code></td>
 <td>første gang noen henter frister fra portalen og Skatteetaten svarer, til samme nattlige standardtid</td>
 </tr>
+<tr>
+<td><code dir="auto">reminder_run</code></td>
+<td>sender de automatiske purringene (docs/purring.md); kjøres bare når selskapets nyeste regel er på</td>
+<td>1</td>
+<td><code dir="auto">SELSKAP_ADMIN</code></td>
+<td>når en administrator slår på automatisk purring, fem timer etter det nattlige standardtidspunktet (07:00–09:59), så nattens innbetalinger er med</td>
+</tr>
 </tbody>
 </table>
 <p><code dir="auto">GET /companies/{id}/schedules</code> viser selskapets planer med neste kjøring og
