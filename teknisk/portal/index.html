@@ -599,8 +599,10 @@ spørsmål (<code dir="auto">regnmed-db::upload_inbox_document</code>), og</li>
 <li>avviser en hash som ikke stemmer med bytene den mottok, som betyr at
 bildet ble skadet underveis.</li>
 </ul>
-<p>Køen fjerner et bilde når serveren avviser det (det blir ikke bedre av
-å prøve igjen) og lar det ligge når det er nettet som svikter.</p>
+<p>Køen fjerner et bilde bare når serveren avviser det (<code dir="auto">4xx</code> — det blir
+ikke bedre av å prøve igjen). Det blir liggende når nettet svikter, når
+økten er utløpt, og når feilen er vår (<code dir="auto">5xx</code>): en database som er nede
+skal ikke koste noen en kvittering.</p>
 <p><strong>Responsivt</strong>: menyen legger seg vannrett over innholdet under <code dir="auto">sm</code>
 og er sidestilt fra <code dir="auto">sm</code> og opp; kortkroppene ruller sine egne brede
 tabeller i stedet for å dytte siden sidelengs. Temakontrakten er

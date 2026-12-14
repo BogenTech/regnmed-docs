@@ -74,7 +74,12 @@ nok» — typisk en revisor (<code dir="auto">les</code>) som prøver å endre n
 er debet, negativt er kredit — også i svarene.</li>
 <li><strong>Datoer er <code dir="auto">YYYY-MM-DD</code></strong>, tidspunkter er RFC 3339.</li>
 <li><strong>Feil</strong> har formen <code dir="auto">{"error": "..."}</code> med en melding ment for et
-menneske. Meldingene er på norsk der de er ment for sluttbrukeren.</li>
+menneske. Meldingene er på norsk der de er ment for sluttbrukeren.
+<code dir="auto">4xx</code> betyr at kallet må endres; <code dir="auto">500</code> betyr at feilen er vår
+(databasen eller dokumentlageret svikter), og svaret er da alltid
+<code dir="auto">internal error</code> uten detaljer. Skillet settes ett sted,
+<code dir="auto">regnmed-api::auth::ApiError::domain</code>, og testes i
+<code dir="auto">tests/grupper/api_errors.rs</code>.</li>
 <li><strong>Ratebegrensning</strong> gjelder integrasjoner (<code dir="auto">429</code> over grensen);
 innlogget bruk begrenses ikke.</li>
 </ul>
