@@ -426,6 +426,9 @@ svar vises bare når ingen annen er åpen), med <code dir="auto">sent</code>.</l
 <li><code dir="auto">inbox_waiting</code> — dokumenter i innboksen som verken er bokført eller
 avvist.</li>
 <li><code dir="auto">bank_unmatched</code> — bankposter uten kobling.</li>
+<li><code dir="auto">bank_consent_until</code> — når det første av klientens banksamtykker går ut
+(eller gikk ut), <code dir="auto">null</code> uten bankkobling eller uten tillegget. Køen
+viser det fra 14 dager før (docs/bank.md «Varsel om samtykket»).</li>
 <li><code dir="auto">overdue_count</code>/<code dir="auto">overdue_ore</code> — fakturaer med restbeløp etter forfall
 (samme utledning som fakturalistens <code dir="auto">overdue</code>; kreditnotaer og
 krediterte fakturaer skylder ingenting).</li>
