@@ -563,8 +563,10 @@ og skal håndheves der, før Nav ser meldingen.</p>
 forespørsler for en underenhet, hent Navs inntektstall, send og hent
 status. Et svar som ikke lar seg lese, siteres aldri i feilmeldingen:
 en forespørsel bærer fødselsnummer og sykmeldingsperioder. Den leser <code dir="auto">SYKEPENGER_API_URL</code> og faller tilbake til TESTmiljøet.
-<strong>Den er ikke koblet til noe</strong>, ingen rute og ingen jobb kaller den, og
-den er bare prøvd mot en lokal etterligning av Navs API. Den bruker en
+<strong>Den er ikke koblet til noe</strong>, ingen rute og ingen jobb kaller den.
+Den er prøvd mot Navs testmiljø (se «Det du må gjøre før noe kan prøves
+mot Nav» under), og testen er <code dir="auto">crates/regnmed-gov/tests/sick_pay_live.rs</code>.
+Den bruker en
 systembruker-token med nøyaktig <code dir="auto">nav:helseytelser/sykepenger</code>, så skinnen
 trenger sin egen <code dir="auto">TokenProvider</code> når den kobles inn.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="forhåndsvisningen">Forhåndsvisningen</h3><a class="sl-anchor-link" href="#forhåndsvisningen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Forhåndsvisningen”</span></a></div>
@@ -626,9 +628,28 @@ til arbeidsgiveren uten egenmeldingsdager (21 dager er over 16 alene)
 og sendte søknaden. Kort etter svarte <code dir="auto">POST /v1/forespoersler</code> for
 314752538 med én forespørsel: status <code dir="auto">AKTIV</code>, sykmeldingsperioden
 over, <code dir="auto">inntektsdato</code> 2026-11-16 og <code dir="auto">arbeidsgiverperiodePaakrevd: true</code>.
-Det som gjenstår før §7, er at samme person blir ansatt i regnmeds
-testmiljø med samme fødselsnummer og underenhet, og at svaret på
-klientsystem-spørsmålet i steg 5 kommer.</p>
+<strong>Klienten mot Navs testmiljø, samme dag.</strong> <code dir="auto">tests/sick_pay_live.rs</code>
+(kjøres for hånd, aldri i CI) leste forespørselen og Navs eget
+inntektstall: 50 000 kr for august, september og oktober 2026, snitt
+50 000. Første kjøring fant en feil ingen test kunne fange: Nav sender
+<code dir="auto">opprettetTid</code> som lokal tid uten tidssone (<code dir="auto">2026-12-16T10:40:16.536710</code>),
+selv om skjemaet sier <code dir="auto">date-time</code>, og modellen avviste derfor alle
+svar. Feltet leses nå ordrett som tekst, siden ingenting i regnmed
+bruker tidspunktet, og enhetstesten leser både formen Nav faktisk
+sendte og formen skjemaet beskriver. Deretter svarte klienten på forespørselen med en
+inntektsmelding (<code dir="auto">Ny</code>: arbeidsgiverperiode 16.11.–01.12., inntekt og
+refusjon 50 000 kr), som ble <code dir="auto">GODKJENT</code> etter 8 sekunder, og
+forespørselen ble <code dir="auto">BESVART</code>. En korrigering (<code dir="auto">Endring</code>: refusjonen
+stopper 07.12.2026) ble også <code dir="auto">GODKJENT</code>, etter 12 sekunder.</p>
+<p>Samme person er ansatt i regnmeds testmiljø (311032240, underenhet
+314752538, samme fødselsnummer). Forhåndsvisningen gir 0 kr, fordi
+regnmed ikke har lønnskjøringer for de tre månedene, og viser dem som
+«ingen lønnskjøring i regnmed». Det er riktig etter §6, og viser hvorfor
+Navs tall må stå ved siden av regnmeds.</p>
+<p>§7 er altså oppfylt for KLIENTEN, men ikke for regnmed: ingen rute eller
+jobb henter forespørsler eller sender inntektsmeldinger ennå, og
+lagringen venter på avgjørelsene i §4. Svaret på
+klientsystem-spørsmålet i steg 5 er heller ikke kommet.</p>
 <p>Navs wiki (lest 2026-12-16) svarer på to av spørsmålene i steg 5. FAQ-en
 sier at bare sykepenger har API for inntektsmelding («pr nå så er det kun
 sykepenger»; siden er fra juli 2025), så foreldre- og pleiepenger er
