@@ -608,8 +608,27 @@ finnes ingen forespørsel å svare på før testdataene i steg 4 er laget.
 E-postene i steg 3, 4 og 5 ble sendt samme dag: kontaktinformasjonen
 til <a href="mailto:nav.prosjekt.2.inntektsmelding@nav.no">nav.prosjekt.2.inntektsmelding@nav.no</a> (med spørsmålet om klientsystem,
 siden ingen annen kanal er navngitt for leverandører og GitHub-issuene i
-repoet knapt besvares), og organisasjonsnummeret til <a href="mailto:dolly@nav.no">dolly@nav.no</a>. Begge
-venter på svar; testdataene i steg 4 lages når Dolly-tilgangen er gitt.</p>
+repoet knapt besvares), og organisasjonsnummeret til <a href="mailto:dolly@nav.no">dolly@nav.no</a>.</p>
+<p><strong>Steg 4 gjort samme dag.</strong> Dolly svarte med tilgang, og tjenesten
+«Tilgang til NAVs Dolly for samarbeidspartnere» ble delegert i Altinn.
+Dolly-varianten med BankID kan bare <strong>importere</strong> personer fra Tenor,
+ikke opprette dem. I gruppen «regnmed inntektsmelding» ligger to
+importerte personer, begge med Aa-registeret i Q1 og Q2:</p>
+<ul>
+<li>daglig leder for 311032240, med arbeidsforhold på 314752538;</li>
+<li>en sykmeldt testperson (41 år, så sykepengene ikke er stoppet av
+aldersgrensen) med arbeidsforhold, fastlønn 50 000 kr i måneden i
+Inntektstub fra november 2025 og en 100 % sykmelding
+16.11.–06.12.2026 (21 dager), alle på 314752538.</li>
+</ul>
+<p>Personen logget inn i «Ditt sykefravær» med TestID, sendte sykmeldingen
+til arbeidsgiveren uten egenmeldingsdager (21 dager er over 16 alene)
+og sendte søknaden. Kort etter svarte <code dir="auto">POST /v1/forespoersler</code> for
+314752538 med én forespørsel: status <code dir="auto">AKTIV</code>, sykmeldingsperioden
+over, <code dir="auto">inntektsdato</code> 2026-11-16 og <code dir="auto">arbeidsgiverperiodePaakrevd: true</code>.
+Det som gjenstår før §7, er at samme person blir ansatt i regnmeds
+testmiljø med samme fødselsnummer og underenhet, og at svaret på
+klientsystem-spørsmålet i steg 5 kommer.</p>
 <p>Navs wiki (lest 2026-12-16) svarer på to av spørsmålene i steg 5. FAQ-en
 sier at bare sykepenger har API for inntektsmelding («pr nå så er det kun
 sykepenger»; siden er fra juli 2025), så foreldre- og pleiepenger er
