@@ -362,7 +362,7 @@ bilag 1) lister kategorien. Se §6 for hvordan regnmed holder dem små.</li>
 </tr>
 <tr>
 <td><code dir="auto">kontaktinformasjon</code></td>
-<td>Navnet på personen som sender, speilet fra regnid</td>
+<td>Navnet på personen som sender, speilet fra regnid og tilpasset Navs tegnsett <code dir="auto">[.A-Za-zæøåÆØÅ0-9, _-]{2,64}</code> (<code dir="auto">regnmed_core::sick_pay::contact_name</code>: «André» blir «Andre», andre tegn faller bort, og et navn med under to tegn igjen sendes ikke). Navs skjema sier ikke dette; det ble funnet da test-Nav avviste «André Biseth» med 400 <code dir="auto">UGYLDIG_INNSENDING</code> 2026-12-16</td>
 </tr>
 <tr>
 <td>Tilgang</td>
