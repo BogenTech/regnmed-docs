@@ -901,7 +901,7 @@ numrene med seg.</p>
 </tr>
 <tr>
 <td>GET</td>
-<td><code dir="auto">/companies/{id}/employees/{employee}/income-report?inntektsdato=</code> (månedsinntekt til inntektsmeldingen, docs/inntektsmelding.md; <code dir="auto">LONN_KJOR</code>)</td>
+<td><code dir="auto">/companies/{id}/employees/{employee}/income-report?inntektsdato=</code> (månedsinntekt til inntektsmeldingen, docs/inntektsmelding.md; <code dir="auto">LONN_SYKEPENGER_LES</code>)</td>
 </tr>
 <tr>
 <td>GET/POST</td>
@@ -1447,12 +1447,12 @@ den viktigste mangelen.</li>
 (docs/trekkpalegg.md §2) og bevist i testmiljøet 2026-12-10 —
 trukket, bokført, betalt og rapportert i a-meldingen — men
 produksjonstilgang er ikke gitt. Til da trekkes bare pålegg registrert for hånd (#339).</li>
-<li><strong>Inntektsmelding til Nav</strong> (#184). Når Nav ber om inntektsmelding
-for en sykmeldt, må selskapet sende den selv, på nav.no eller i et
-annet system. regnmed registrerer ikke fravær. Navs API tar bare
-imot svar på en forespørsel fra Nav. Månedsinntekten etter § 8-28
-kan forhåndsvises fra lønnslinjene (Lønn → «Inntektsmelding til
-Nav»); resten venter på tilgang, se docs/inntektsmelding.md.</li>
+<li><strong>Inntektsmelding til Nav</strong> (#184). regnmed henter Navs
+forespørsler hver dag og sender inntektsmeldingen når et menneske har
+kontrollert forslaget (Lønn → «Sykepenger: inntektsmelding til Nav»),
+men bare i testmiljøet ennå. regnmed registrerer ikke fravær, og Navs
+API tar bare imot svar på en forespørsel fra Nav; uten forespørsel
+sendes meldingen på nav.no. Se docs/inntektsmelding.md.</li>
 <li><strong>Sykepengerefusjon, naturalytelser, pensjonstrekk, tariff-logikk,
 OTP</strong> — uttrykkelig utenfor v1 i #46 selv.</li>
 </ol>

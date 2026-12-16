@@ -99,7 +99,7 @@
 <tr>
 <td>GET</td>
 <td><code dir="auto">/companies/{company_id}/employees/{employee_id}/income-report</code></td>
-<td><code dir="auto">LONN_KJOR</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_LES</code></td>
 </tr>
 <tr>
 <td>DELETE</td>
@@ -330,6 +330,31 @@
 <td>POST</td>
 <td><code dir="auto">/companies/{company_id}/payroll/months/{period}/amelding/submissions/{submission_id}/feedback</code></td>
 <td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code dir="auto">/companies/{company_id}/payroll/sick-pay</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_LES</code>, <code dir="auto">LONN_SYKEPENGER_SEND</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code dir="auto">/companies/{company_id}/payroll/sick-pay/fetch</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_LES</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code dir="auto">/companies/{company_id}/payroll/sick-pay/submissions/{submission_id}/status</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_LES</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code dir="auto">/companies/{company_id}/payroll/sick-pay/{nav_reference_id}/draft</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_LES</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code dir="auto">/companies/{company_id}/payroll/sick-pay/{nav_reference_id}/submit</code></td>
+<td><code dir="auto">LONN_SYKEPENGER_SEND</code></td>
 </tr>
 <tr>
 <td>GET</td>

@@ -158,6 +158,11 @@ i klyngen (avsnitt 4). Scopene:</p>
 <td>Skatteetaten, Hente data; gitt i test 2026-12-07 og i produksjon 2026-12-11 (SSV-6690); ikke prøvd mot Maskinporten i produksjon</td>
 </tr>
 <tr>
+<td><code dir="auto">nav:helseytelser/sykepenger</code></td>
+<td>inntektsmelding for sykepenger (Nav krever at tokenet har dette scopet alene)</td>
+<td>Selvbetjent i Samarbeidsportalen («Tilgjengelig for alle»); gitt i test 2026-12-16, ikke bestilt i produksjon. Nav regner bruksvilkårene som oppfylt først når kontaktinformasjonen er sendt (docs/inntektsmelding.md §5)</td>
+</tr>
+<tr>
 <td><code dir="auto">altinn:authentication/systemregister.write</code>, <code dir="auto">altinn:authentication/systemuser.request.read</code> og <code dir="auto">.write</code></td>
 <td>registrere systemet, og be kundene om systembruker</td>
 <td>Digdir, registreringsskjemaet (2.3)</td>
@@ -268,7 +273,7 @@ manifestene: mangler hemmeligheten, er skinnen av og sier fra.</p>
 <td><code dir="auto">maskinporten-credentials</code> (lages av <code dir="auto">scripts/maskinporten-cluster-key.sh</code>, avsnitt 4)</td>
 <td><code dir="auto">key.pem</code>, <code dir="auto">client-id</code>, <code dir="auto">kid</code></td>
 <td>API, arbeideren</td>
-<td>a-melding, skattekort, RF-1086, selvstendige, frister, trekkpålegg, systembruker</td>
+<td>a-melding, skattekort, RF-1086, selvstendige, frister, trekkpålegg, inntektsmelding, systembruker</td>
 </tr>
 <tr>
 <td><code dir="auto">idporten-filing</code></td>
@@ -378,6 +383,11 @@ skjema, så de hører hjemme i hemmeligheten som slår det på (avsnitt 3).</p>
 <td><code dir="auto">https://api.skatteetaten.no/api/trekkpaalegg/v1</code></td>
 </tr>
 <tr>
+<td><code dir="auto">SYKEPENGER_API_URL</code></td>
+<td><code dir="auto">https://sykepenger-api.ekstern.dev.nav.no</code></td>
+<td><code dir="auto">https://sykepenger-api.nav.no</code></td>
+</tr>
+<tr>
 <td><code dir="auto">FRISTER_URL</code></td>
 <td><code dir="auto">https://frister.api.skatteetaten-test.no/v1</code></td>
 <td><code dir="auto">https://frister.api.skatteetaten.no/v1</code></td>
@@ -441,7 +451,7 @@ krever tilganger vi ikke har ennå. Kontrollen er avsnitt 5 punkt 2.</p>
 <code dir="auto">MASKINPORTEN_CLIENT_ID</code> tom, alle Maskinporten-skinnene står av og sier
 fra, og podden starter. Når hemmeligheten opprettes, slås <strong>alle</strong> på
 samtidig (a-melding, skattekort, RF-1086, systembruker, frister,
-trekkpålegg, betalinger til selvstendige).</li>
+trekkpålegg, betalinger til selvstendige, inntektsmelding til Nav).</li>
 <li><strong><code dir="auto">ALTINN_EVENTS_ENDPOINT</code></strong> = <code dir="auto">https://api.regnmed.no/webhooks/altinn</code>,
 i samme fil.</li>
 <li><strong><code dir="auto">scripts/altinn-system.py --env prod &lt;kommando&gt;</code></strong> går mot
