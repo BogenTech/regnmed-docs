@@ -598,7 +598,25 @@ innsendingen, som i a-meldingen, og vises aldri i lister.</li>
 (§4), før lagringen bygges.</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="det-du-må-gjøre-før-noe-kan-prøves-mot-nav">Det du må gjøre før noe kan prøves mot Nav</h3><a class="sl-anchor-link" href="#det-du-må-gjøre-før-noe-kan-prøves-mot-nav"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det du må gjøre før noe kan prøves mot Nav”</span></a></div>
-<p>Ingenting av dette er gjort, og ingenting er sendt til Nav. I rekkefølge:</p>
+<p><strong>Status 2026-12-16:</strong> steg 1 og 2 er gjort. Scopet ligger på
+testklienten <code dir="auto">regnmed-test</code>, ressursen ligger i systemets <code dir="auto">rights</code> i
+TT02, og testselskapet (311032240) godkjente endringen med TestID.
+Et systembruker-token for 311032240 med scopet fikk svar 200 og en tom
+liste fra <code dir="auto">POST /v1/forespoersler</code> i Navs testmiljø for underenheten
+314752538: veien gjennom Maskinporten, Altinn og Nav virker, men det
+finnes ingen forespørsel å svare på før testdataene i steg 4 er laget.
+E-postene i steg 3, 4 og 5 ble sendt samme dag: kontaktinformasjonen
+til <a href="mailto:nav.prosjekt.2.inntektsmelding@nav.no">nav.prosjekt.2.inntektsmelding@nav.no</a> (med spørsmålet om klientsystem,
+siden ingen annen kanal er navngitt for leverandører og GitHub-issuene i
+repoet knapt besvares), og organisasjonsnummeret til <a href="mailto:dolly@nav.no">dolly@nav.no</a>. Begge
+venter på svar; testdataene i steg 4 lages når Dolly-tilgangen er gitt.</p>
+<p>Navs wiki (lest 2026-12-16) svarer på to av spørsmålene i steg 5. FAQ-en
+sier at bare sykepenger har API for inntektsmelding («pr nå så er det kun
+sykepenger»; siden er fra juli 2025), så foreldre- og pleiepenger er
+utenfor inntil Nav sier noe annet. Om API-et godtar systembruker for
+klientsystem, står ikke noe sted, og det er derfor det eneste som
+gjenstår å spørre om.</p>
+<p>I rekkefølge:</p>
 <ol>
 <li><strong>Maskinporten (test):</strong> huk av <code dir="auto">nav:helseytelser/sykepenger</code> på
 testklienten i Samarbeidsportalen («Tilgjengelig for alle» må være
