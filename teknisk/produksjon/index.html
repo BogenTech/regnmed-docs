@@ -61,8 +61,8 @@ er felles: samme Maskinporten-klient, samme ID-porten-klient, samme
 Altinn-system.</p>
 <p><strong>Status 2026-12-18.</strong> Produksjon kjører v0.36.0 (2026-12-18), med alle
 skinnene <strong>av</strong>, unntatt Maskinporten: klienten og nøklene kom 2026-12-18
-(2.1), så Maskinporten-skinnene er på, men alt de kaller krever en
-systembruker BogenTech AS ikke har ennå. Hver skinne slår seg på når hemmelighetene den leser, finnes i
+(2.1), så Maskinporten-skinnene er på. BogenTech AS har godkjent sin
+systembruker, og den første hentingen (frister) virket (avsnitt 5). Hver skinne slår seg på når hemmelighetene den leser, finnes i
 navnerommet <code dir="auto">regnmed</code>, og ikke før. Rettelsene som fikk skattemeldingen og
 årsregnskapet gjennom i TT02 (#404–#410), er med i releasen. ID-porten-klienten
 for produksjon er opprettet, og Innrapportering-tilgangene hos Skatteetaten er
@@ -250,10 +250,18 @@ i Innrapportering-saken over. Årsregnskap trenger ikke noe eget scope
 <li>klientdelegering.</li>
 </ul>
 </li>
-<li>Systemet registreres med <code dir="auto">scripts/altinn-system.py</code>, samme definisjon som
-i TT02. Skriptet peker bare på TT02 i dag (kode, avsnitt 4).</li>
+<li>Systemet registreres med <code dir="auto">scripts/altinn-system.py --env prod register</code>,
+samme definisjon som i TT02. <strong>Gjort 2026-12-18:</strong> <code dir="auto">935115086_regnmed</code>,
+knyttet til Maskinporten-klienten <code dir="auto">76b03e27…</code> (2.1), med alle ni
+ressursene og de tre regnskapsførerpakkene, <code dir="auto">isVisible: false</code>. Lest
+tilbake med <code dir="auto">show</code>. Ressurser hvis scope ikke er gitt ennå (SSV-7015,
+Nav) står likevel på systemet: en systembruker får dem, men tokenet
+virker først når scopet er på klienten.</li>
 <li>Etter registreringen: kontroller at godkjenningssiden viser BogenTechs
-navn. TT02 viste «levert av N/A» (docs/gov.md).</li>
+navn. TT02 viste «levert av N/A» (docs/gov.md). Siden fantes først da
+BogenTech AS ba om sin systembruker (avsnitt 5 punkt 3, 2026-12-18), og
+forespørselen ble godkjent der, men leverandørnavnet ble ikke notert:
+sjekkes ved neste forespørsel.</li>
 </ol>
 <div class="sl-heading-wrapper level-h3"><h3 id="24-peppol-leverandør-prod">2.4 Peppol-leverandør (prod)</h3><a class="sl-anchor-link" href="#24-peppol-leverandør-prod"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2.4 Peppol-leverandør (prod)”</span></a></div>
 <p>Recommand er valgt (docs/efaktura.md §2.3). Leverandøren drives av BRBX BV
@@ -517,9 +525,14 @@ Kontroller med
 svarer GRANTED, uten å sende noe. Skriptet bruker en egen nøkkel på Mac-en
 (<code dir="auto">scripts/maskinporten-key.sh --env prod</code>) på samme klient.</li>
 <li>Systemet registreres (2.3). BogenTech AS godkjenner sin egen
-systembruker fra portalen.</li>
+systembruker fra portalen. <strong>Begge gjort 2026-12-18:</strong> kundevilkårene
+godtatt først (uten dem nekter regnmed forespørselen), så «Koble til
+Altinn» under Administrasjon → Firmaopplysninger og godkjenning i
+Altinn; status <code dir="auto">Accepted</code>. Forespørselen
+gikk med klyngens Maskinporten-nøkkel, som dermed er prøvd.</li>
 <li><strong>Første kontroll er en henting, ikke en innsending:</strong> frister for
-BogenTech AS på Oversikt. Den bare leser.</li>
+BogenTech AS på Oversikt. Den bare leser. <strong>Gjort 2026-12-18:</strong> 200,
+«Skatteetaten har ingen frister for selskapet nå».</li>
 <li>ID-porten-hemmelighetene opprettes. Første innsending i produksjon er
 en <strong>ekte</strong> innlevering for et ekte selskap og gjøres bare etter
 uttrykkelig godkjenning fra operatøren, skjema for skjema.</li>
