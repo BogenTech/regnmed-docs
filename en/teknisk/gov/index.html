@@ -1297,12 +1297,15 @@ klient uten oppdrag.</p>
 313248593 godkjente en klient-systembruker med <code dir="auto">regnskapsforer-lonn</code>,
 delegerte 311032240, og byråets token hentet klientens forespørsler hos
 Nav (docs/inntektsmelding.md §6, «Klient-systembruker mot Nav»).
-<code dir="auto">agent-clients</code> og a-meldingen er ikke kjørt, og resten av listen står:</p>
+<code dir="auto">agent-clients</code> er kjørt samme dag (punkt 1 og 4). A-meldingen gjennom
+byrået er ikke kjørt, og resten av listen står:</p>
 <ol>
 <li><strong>Scope</strong> <code dir="auto">altinn:accessmanagement/authorizedparties</code> på
 Maskinporten-klienten (test først). Uten det feiler klientlisten, og
-regel 2 brukes aldri — feil lukket. Det er ikke bestilt; sjekk i
-Samarbeidsportalen om det er åpent eller må bestilles.</li>
+regel 2 brukes aldri — feil lukket. <strong>Gjort i test 2026-12-18:</strong>
+scopet er «Tilgjengelig for alle» og ble lagt på <code dir="auto">regnmed-test</code>
+selvbetjent, uten bestilling. Maskinporten utsteder token. Ikke lagt
+på produksjonsklienten ennå.</li>
 <li>Systemregisteret trenger <strong>ingen endring</strong>: <code dir="auto">accessPackages</code> med de
 tre REGN-pakkene og <code dir="auto">isVisible: false</code> ble registrert 2026-11-11.
 Bekreft med <code dir="auto">scripts/altinn-system.py show</code>.</li>
@@ -1313,10 +1316,14 @@ som er regnskapsfører for 311032240:
 systembrukeren i Altinn → <code dir="auto">agent-clients &lt;byrå-orgnr&gt;</code> skal liste
 311032240 → <code dir="auto">scripts/maskinporten-scope-test.py</code> med byråets
 systembruker og en a-melding mot 311032240.</li>
-<li>Uverifisert mot Altinn: at en klient delegert til en
-klient-systembruker vises i <code dir="auto">authorizedparties</code> (Altinns side sier
-endepunktet brukes til å finne klientenes <code dir="auto">partyUuid</code>, men ikke
-uttrykkelig), at <code dir="auto">DELETE …/request/vendor/{id}</code> også sletter en avvist
+<li><strong>Verifisert i TT02 2026-12-18:</strong> en klient delegert til en
+klient-systembruker vises i <code dir="auto">authorizedparties</code>.
+<code dir="auto">agent-clients 313248593</code> listet byrået selv og underenheten
+214256312 uten pakker, og 311032240 med underenheten 314752538 med
+<code dir="auto">regnskapsforer-lonn</code>. Byråets egne enheter står altså i svaret, og
+regnmed holder dem utenfor klientlisten («3. regnmed leser hvilke
+klienter som er delegert» over).
+Fortsatt uverifisert mot Altinn: at <code dir="auto">DELETE …/request/vendor/{id}</code> også sletter en avvist
 klient-forespørsel, at Altinn Events godtar et abonnement på
 klientens dialoger med byråets token, og hva <code dir="auto">AUTH-00004</code> betyr for en
 klient-forespørsel (se under).</li>
