@@ -210,19 +210,19 @@ workerens katalog viser samme meny for samme rolle.</p>
 <tbody>
 <tr>
 <td><code dir="auto">ansatt</code></td>
-<td>16 — egne timer og utlegg, prosjektlisten, bilagsopplasting, egne oppgaver</td>
+<td>17 — egne timer og utlegg, prosjektlisten, bilagsopplasting, egne oppgaver</td>
 </tr>
 <tr>
 <td><code dir="auto">les</code></td>
-<td>31 — all lesing, ingen skriving utover <code dir="auto">oppgave_svar</code></td>
+<td>32 — all lesing, ingen skriving utover <code dir="auto">oppgave_svar</code></td>
 </tr>
 <tr>
 <td><code dir="auto">bokforing</code></td>
-<td>49 — alt unntatt migrering og timelås</td>
+<td>50 — alt unntatt migrering og timelås</td>
 </tr>
 <tr>
 <td><code dir="auto">admin</code></td>
-<td>54 — hele tabellen</td>
+<td>55 — hele tabellen</td>
 </tr>
 </tbody>
 </table>
@@ -260,8 +260,10 @@ sjekk (et utlegg for en annen person krever <code dir="auto">UTLEGG_GODKJENN</co
 endepunktets egen og måles ikke her. Testen er sett feile på feil
 deklarasjon både for lesing (<code dir="auto">prosjekter</code> med <code dir="auto">TIMER_LAAS</code>) og skriving
 (<code dir="auto">timer_registrer</code> med <code dir="auto">TIMER_SKRIV_ALLE</code>).</p>
-<p>Oppgaveverktøyene (<code dir="auto">oppgaver</code>, <code dir="auto">oppgave</code>, <code dir="auto">oppgave_svar</code>) tilbys <strong>alle</strong>
-agenter: en agent når sin egen kø på tilgang til selskapet alene (§5).</p>
+<p>Oppgaveverktøyene (<code dir="auto">oppgaver</code>, <code dir="auto">oppgave</code>, <code dir="auto">oppgave_samtale</code>,
+<code dir="auto">oppgave_svar</code>) tilbys <strong>alle</strong> agenter: en agent når sin egen kø på
+tilgang til selskapet alene (§5). <code dir="auto">oppgave_samtale</code> (#254) leser samtalen
+i Meldinger som oppgaven ble gitt i — docs/meldinger.md §3.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="timer-og-prosjekter-2026-11-16">Timer og prosjekter (2026-11-16)</h3><a class="sl-anchor-link" href="#timer-og-prosjekter-2026-11-16"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Timer og prosjekter (2026-11-16)”</span></a></div>
 <p>Ansatt-prompten lovet «fører timer på prosjekt», og tabellen hadde
 ingen vei til det — en agent bedt om «før 8 timer på utvikling man–fre»
@@ -615,7 +617,10 @@ spurte står i <code dir="auto">opprettet_av</code>. En agent starter ikke samta
 <li><code dir="auto">GET  /companies/{id}/agent/oppgaver?apne=</code> — køen</li>
 <li><code dir="auto">POST /companies/{id}/agent/oppgaver</code> — <code dir="auto">{melding, integration_id?, frist?}</code></li>
 <li><code dir="auto">GET  /companies/{id}/agent/oppgaver/{oid}</code> — oppgaven + hele sporet</li>
-<li><code dir="auto">POST /companies/{id}/agent/oppgaver/{oid}/svar</code> — <code dir="auto">{status, notat?}</code></li>
+<li><code dir="auto">POST /companies/{id}/agent/oppgaver/{oid}/svar</code> — <code dir="auto">{status, notat?}</code>;
+<code dir="auto">pagar</code> med notat står i samtalen oppgaven kom fra (#254)</li>
+<li><code dir="auto">GET  /companies/{id}/agent/oppgaver/{oid}/samtale?eldre_enn=&amp;antall=</code> —
+samtalen oppgaven ble gitt i, bare for agenten den ble gitt til (#254)</li>
 </ul>
 <p>I portalen: Administrasjon → Oppdrag og integrasjoner, kortet «Oppgaver
 til en agent». Å gi, trekke tilbake og svare krever <code dir="auto">INTEGRASJON_ADMIN</code>;

@@ -183,6 +183,22 @@ mennesker er det ingenting å glemme.</li>
 <li><strong>En agent starter ikke samtaler og skriver ikke til andre agenter</strong>:
 den svarer gjennom oppgavene sine. #103s egenskap («en agent skriver
 ikke sine egne ordrer») består.</li>
+<li><strong>Agenten leser rommet selv, og sier hvor langt den er kommet</strong> (#254).
+Bestillingen bærer bare de siste linjene; MCP-verktøyet
+<code dir="auto">oppgave_samtale</code> (<code dir="auto">GET /companies/{id}/agent/oppgaver/{oid}/samtale</code>)
+gir agenten resten av samtalen oppgaven ble gitt i, eldste først, i
+sider på 30 (høyst 100) bakover med <code dir="auto">eldre_enn</code>. Bare agenten oppgaven
+ble gitt til, og bare mens den fortsatt er med i rommet — et menneske
+leser rommet i Meldinger med rommets egen vakt, så endepunktet svarer
+404 til alle andre. Ingenting fra før en «Ny samtale» vises, slik det
+heller ikke sendes med en bestilling, og møtelenker er ikke med.
+Fremdrift går gjennom oppgaven, ikke ved siden av: <code dir="auto">oppgave_svar</code> med
+<code dir="auto">pagar</code> og et notat («jeg har bokført 3 av 5») står i samtalen som en
+melding fra agenten, og oppgaven er fortsatt åpen; en <code dir="auto">pagar</code> uten
+notat sier ingenting. <strong>Det finnes bevisst ikke noe verktøy for å
+skrive fritt i Meldinger</strong>: alt en agent sier, står i sporet til en
+oppgave et menneske ga den. Et <code dir="auto">@navn</code> i et notat gir ingen annen agent
+en oppgave — oppgaver lages bare når et menneske skriver.</li>
 </ul>
 <p><strong>Avgjørelse, bevisst:</strong> alle som når agenten kan be den om noe — også en
 <code dir="auto">ansatt</code> som selv ikke kan bokføre, og byråets folk. Det er meningen
@@ -271,6 +287,10 @@ tidsstempel. Klienten fjerner duplikater på id.</p>
 <tr>
 <td><code dir="auto">POST /chat/conversations/{id}/restart</code></td>
 <td>«Ny samtale» med en agent: ingenting før dette sendes med neste bestilling; svaret bærer <code dir="auto">ny_start</code> (400 mellom mennesker)</td>
+</tr>
+<tr>
+<td><code dir="auto">GET /companies/{id}/agent/oppgaver/{oid}/samtale</code></td>
+<td>samtalen en oppgave ble gitt i, for agenten den ble gitt til (§3, #254): <code dir="auto">{gruppe, eldre, meldinger: [{message_id, fra, fra_deg, tekst, tidspunkt, oppgave_id}]}</code>; <code dir="auto">?eldre_enn=&lt;message_id&gt;&amp;antall=</code> blar bakover</td>
 </tr>
 <tr>
 <td><code dir="auto">GET /chat/unread</code></td>
@@ -384,10 +404,6 @@ fortsatt på e-post når agenten spør (docs/agent.md §8.5).</li>
 <td>Push-varsel til mobilen (PWA) — e-posten finnes (§14)</td>
 <td>#253, andre steg</td>
 </tr>
-<tr>
-<td>MCP-verktøy så agenter kan lese og skrive meldinger selv</td>
-<td>#254</td>
-</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="9-tester">9. Tester</h2><a class="sl-anchor-link" href="#9-tester"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “9. Tester”</span></a></div>
@@ -402,6 +418,16 @@ samtalen som forsvinner når oppdraget avsluttes. «Ny samtale»: et
 åpent spørsmål fra før blir ikke fortsatt, bestillingen bærer ingenting
 fra før merket men det som er sagt etter, tråden beholder alle meldingene
 og viser merket, og 400 mellom to mennesker — sett feile uten filteret.
+<code dir="auto">tests/grupper/agent.rs</code>
+<code dir="auto">an_agent_reads_the_room_its_order_came_from</code> (#254): <code dir="auto">oppgave_samtale</code>
+over en ekte MCP-klient gir hele rommet, <code dir="auto">pagar</code> med notat havner i
+samtalen mens oppgaven står åpen, en <code dir="auto">pagar</code> uten notat gjør det ikke,
+agentens <code dir="auto">@Annen</code> gir den andre agenten ingen oppgave, et menneske og en
+annen agent får 404, en oppgave gitt utenfor Meldinger har ikke noe rom,
+sidene bakover med <code dir="auto">eldre_enn</code> henger sammen uten hull og sier fra når
+det ikke er mer, og ingenting fra før «Ny samtale» vises — heller ikke
+som et løfte om eldre meldinger. Sett feile med filteret fjernet, og med
+<code dir="auto">eldre</code> regnet før filteret.
 <code dir="auto">an_agents_task_history_is_its_conversation_and_long_threads_page</code>: en
 oppgave gitt fra kortet blir samtalen (bestilling, spørsmål, svar,
 resultat i rekkefølge, siste linje i listen), og siden + markøren henter
@@ -598,8 +624,8 @@ tråd, samme bjelle) med teksten «Startet et møte.». Lenken ligger i en
 egen kolonne, <code dir="auto">chat_message.meeting_url</code>, og <strong>aldri i <code dir="auto">body</code></strong> — det er
 bare <code dir="auto">body</code> en agents bestilling leser.</li>
 <li>Lesing av tråden (<code dir="auto">chat::message_json</code>) viser <code dir="auto">meeting_url</code> bare til
-mennesker; en agent med maskintoken ser <code dir="auto">null</code>. Det gjelder også MCP-
-verktøyene for meldinger når de kommer (#254).</li>
+mennesker; en agent med maskintoken ser <code dir="auto">null</code>. <code dir="auto">oppgave_samtale</code>
+(#254) har ikke feltet i det hele tatt.</li>
 <li>En agent kan ikke starte et møte, og en samtale med en agent har ingen
 møteknapp: agenter blir ikke med i møter.</li>
 </ul>
