@@ -1320,8 +1320,8 @@ samme dag (punkt 1 og 4). Resten av listen står:</p>
 Maskinporten-klienten (test først). Uten det feiler klientlisten, og
 regel 2 brukes aldri — feil lukket. <strong>Gjort i test 2026-12-18:</strong>
 scopet er «Tilgjengelig for alle» og ble lagt på <code dir="auto">regnmed-test</code>
-selvbetjent, uten bestilling. Maskinporten utsteder token. Ikke lagt
-på produksjonsklienten ennå.</li>
+selvbetjent, uten bestilling. Maskinporten utsteder token. Lagt på
+produksjonsklienten samme dag (docs/produksjon.md 2.1).</li>
 <li>Systemregisteret trenger <strong>ingen endring</strong>: <code dir="auto">accessPackages</code> med de
 tre REGN-pakkene og <code dir="auto">isVisible: false</code> ble registrert 2026-11-11.
 Bekreft med <code dir="auto">scripts/altinn-system.py show</code>.</li>
@@ -1342,11 +1342,31 @@ regnmed holder dem utenfor klientlisten («3. regnmed leser hvilke
 klienter som er delegert» over).
 Byråets token kan <strong>ikke</strong> lese klientens eksisterende Altinn
 Events-abonnement: sjekken før a-meldingen fikk 403 på abonnement
-131480, som selskapet selv opprettet (under). Om byråets token kan
-<strong>opprette</strong> et abonnement for klienten, er ikke prøvd.
-Fortsatt uverifisert mot Altinn: at <code dir="auto">DELETE …/request/vendor/{id}</code>
-også sletter en avvist klient-forespørsel, og hva <code dir="auto">AUTH-00004</code>
-betyr for en klient-forespørsel (se under).</li>
+131480, som selskapet selv opprettet (under). Et abonnement tilhører
+systembrukeren som laget det (<code dir="auto">consumer</code> i svaret), og Altinn svarer
+403, ikke 404, når en annen spør. regnmed tok bare 404 som «ikke
+vårt», så en klient som gikk over til byråets rute, ble stående uten
+abonnement til selskapets egen systembruker var tilbake. Nå har hver
+rute sitt eget abonnement: <code dir="auto">altinn_event_subscription.firm_orgnr</code>
+(migrasjon 0146, tom for selskapets egen systembruker) sier hvem som
+laget raden, og oppslaget tar ruten som er i bruk. Et bytte tilbake
+finner da sitt gamle abonnement i stedet for å lage et nytt, så to
+byråer som veksler, gir to abonnementer og ikke ett per bytte. 403
+regnes likevel som «ikke vårt» (<code dir="auto">altinn_events::subscription</code>), for
+rader fra før migrasjonen.
+<strong>Byråets token kan opprette et abonnement for klienten</strong> (prøvd med
+skript 2026-12-18): <code dir="auto">POST /events/api/v1/subscriptions</code> med
+<code dir="auto">subjectFilter</code> 311032240 og a-meldingens ressurs, med byråets
+klient-systembruker, svarte 201 (abonnement 132492, <code dir="auto">consumer</code> =
+byråets systembruker). Det ble lest tilbake (200) og slettet (200)
+med samme token.
+<strong><code dir="auto">DELETE …/request/vendor/{id}</code> sletter også en avvist
+klient-forespørsel</strong> (samme kveld): en klient-forespørsel til
+313248593 med en egen <code dir="auto">externalRef</code>, avvist i Altinn med TestID som
+byråets daglig leder, sto som <code dir="auto">Rejected</code>; slettingen svarte 202, og
+<code dir="auto">GET …/request/vendor/agent/{id}</code> svarte deretter 404 <code dir="auto">AUTH-00010</code>.
+Fortsatt uverifisert: hva <code dir="auto">AUTH-00004</code> betyr for en
+klient-forespørsel (se under).</li>
 <li><strong>Hele kjeden gjennom regnmed i TT02 (2026-12-18).</strong> Testklyngen,
 med Tenor-byrået FATTIG FORNEM TIGER AS (313248593) og klienten
 311032240:
