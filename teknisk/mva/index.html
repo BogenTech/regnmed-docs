@@ -157,7 +157,12 @@ særregelen 31. august for 3. termin; årstermin 10. mars; primærnæring
 10. april). Spesifikasjonen, mva-meldingen (skattleggingsperiodeAar
 for the yearly ordninger — the schema’s own distinction) and the
 portal picker all follow the company’s ordning; a periode number
-outside it is refused. Kortere terminer ved restanse are pålagt
+outside it is refused. Primærnæring gir også <code dir="auto">meldingskategori</code>
+<code dir="auto">primaernaering</code> i meldingen og konvolutten (alle andre ordninger gir
+<code dir="auto">alminnelig</code>): Skatteetaten sjekker kategorien mot Merverdiavgiftsregisteret
+og avviser et avvik (forretningsreglene R047/R048 i
+Skatteetaten/mva-meldingen), så ordningen som er registrert her må være
+den Skatteetaten har innvilget. Kortere terminer ved restanse are pålagt
 individually and deliberately out of scope until asked.</li>
 </ul>
 <p>Ledger sign convention throughout: positive = debit. Sales bases are
@@ -266,6 +271,14 @@ den samme setningen etter post 9.</p>
 </table>
 <p>Postnumrene tilhører gamle RF-0002; tosidigheten de beskriver er en
 egenskap ved KODEN og følger med inn i den kodebaserte meldingen.</p>
+<p><strong>I meldingen er det to linjer med samme kode</strong> (#347), slik Skatteetatens
+eksempelfiler <code dir="auto">mvakode81.xml</code> og <code dir="auto">mvakode86.xml</code> viser: den beregnede
+avgiften med grunnlag og sats, og fradraget som en egen linje uten grunnlag
+og sats med negativt beløp. Fram til 2026-12-18 regnet regnmed fradraget inn
+i <code dir="auto">fastsattMerverdiavgift</code>, men skrev ikke fradragslinjen. TT02 avviste da
+meldingen med to funn: summen av kodelinjene var ikke lik fastsatt
+merverdiavgift (R018), og koden for tjenester kjøpt fra utlandet krevde
+fradrag for inngående avgift i samme termin.</p>
 <p>Kostnadsmarkørene var tidligere rutet sammen med 8x/9x-kodene, slik at
 en innførsel beregnet avgift to ganger — én gang under kode 21 og én
 gang under kode 81. De hoppes nå over som kode 0. Kodelisten sier selv
@@ -580,8 +593,8 @@ så navnet i den bygger på regnmeds egen hendelseslogg.</li>
 <li>at <code dir="auto">DELETE</code> på en instans i bekreftelse er tillatt for personen som
 godkjente.</li>
 <li>at svaret normalt kommer innen tokenets levetid.</li>
-<li>at meldingskategorien alltid skal være <code dir="auto">alminnelig</code>, også for primærnæring.
-Det er slik <code dir="auto">regnmed-core::vat_return</code> skriver den i dag.</li>
+<li>en melding med <code dir="auto">primaernaering</code> fra et selskap som er registrert for
+primærnæring. Testselskapet 310857734 er registrert som alminnelig.</li>
 </ul>
 <p><strong>Et testselskap må ha egen mva-plikt hos Skatteetaten.</strong> Flagget i BRREG og
 Tenor er ikke nok: valideringen svarer da at virksomheten ikke er registrert.
