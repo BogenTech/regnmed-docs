@@ -61,7 +61,8 @@ er felles: samme Maskinporten-klient, samme ID-porten-klient, samme
 Altinn-system.</p>
 <p><strong>Status 2026-12-18.</strong> Produksjon kjører v0.36.0 (2026-12-18), med alle
 skinnene <strong>av</strong>, unntatt Maskinporten: klienten og nøklene kom 2026-12-18
-(2.1), så Maskinporten-skinnene er på. BogenTech AS har godkjent sin
+(2.1), så Maskinporten-skinnene er på, og ID-porten-hemmelighetene kom
+samme kveld (avsnitt 5 punkt 5). BogenTech AS har godkjent sin
 systembruker, og den første hentingen (frister) virket (avsnitt 5). Hver skinne slår seg på når hemmelighetene den leser, finnes i
 navnerommet <code dir="auto">regnmed</code>, og ikke før. Rettelsene som fikk skattemeldingen og
 årsregnskapet gjennom i TT02 (#404–#410), er med i releasen. ID-porten-klienten
@@ -222,7 +223,9 @@ kontrollsaken i test venter (SSV-6958).</p>
 <code dir="auto">regnmed-gov::idporten</code>);
 de to fra Skatteetaten legges på når SSV-7015 er innvilget. Klienthemmeligheten
 lages av operatøren og skrives rett inn i <code dir="auto">idporten-filing</code> (avsnitt 3), aldri
-noe annet sted.</p>
+noe annet sted: <code dir="auto">scripts/idporten-cluster-secrets.sh</code> spør etter den uten
+å vise den, lager forseglingsnøkkelen og oppretter begge hemmelighetene i
+avsnitt 3. <strong>Gjort 2026-12-18</strong>, se avsnitt 5 punkt 5.</p>
 <ul>
 <li>Scopes:
 <ul>
@@ -323,7 +326,7 @@ manifestene: mangler hemmeligheten, er skinnen av og sier fra.</p>
 <td>a-melding, skattekort, RF-1086, selvstendige, frister, trekkpålegg, inntektsmelding, systembruker</td>
 </tr>
 <tr>
-<td><code dir="auto">idporten-filing</code></td>
+<td><code dir="auto">idporten-filing</code> (lages sammen med <code dir="auto">vat-filing-worker</code> av <code dir="auto">scripts/idporten-cluster-secrets.sh</code>)</td>
 <td><code dir="auto">IDPORTEN_CLIENT_ID</code>, <code dir="auto">IDPORTEN_CLIENT_SECRET</code>, <code dir="auto">IDPORTEN_REDIRECT_URI</code>, <code dir="auto">IDPORTEN_SEALING_KEY</code>, <code dir="auto">SKATTEMELDING_APP_URL</code>, <code dir="auto">AARSREGNSKAP_APP_URL</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code></td>
 <td>API</td>
 <td>godkjenning med ID-porten for mva-melding, skattemelding og årsregnskap</td>
@@ -533,9 +536,15 @@ gikk med klyngens Maskinporten-nøkkel, som dermed er prøvd.</li>
 <li><strong>Første kontroll er en henting, ikke en innsending:</strong> frister for
 BogenTech AS på Oversikt. Den bare leser. <strong>Gjort 2026-12-18:</strong> 200,
 «Skatteetaten har ingen frister for selskapet nå».</li>
-<li>ID-porten-hemmelighetene opprettes. Første innsending i produksjon er
-en <strong>ekte</strong> innlevering for et ekte selskap og gjøres bare etter
-uttrykkelig godkjenning fra operatøren, skjema for skjema.</li>
+<li>ID-porten-hemmelighetene opprettes. <strong>Gjort 2026-12-18</strong> med
+<code dir="auto">scripts/idporten-cluster-secrets.sh</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code>
+10 som i test; etter omstart sier <code dir="auto">regnmed-api</code> «mva-melding can be
+filed (ID-porten set)». Innloggingen mot ID-porten er ikke prøvd ennå.
+Mva-melding og skattemelding krever Skatteetatens to scopes på klienten
+(SSV-7015); årsregnskapet trenger bare Altinn-scopene, som er på. Første
+innsending i produksjon er en <strong>ekte</strong> innlevering for et ekte selskap og
+gjøres bare etter uttrykkelig godkjenning fra operatøren, skjema for
+skjema.</li>
 <li>Peppol til slutt, etter 2.4.1–2.4.4. Kontroller at BogenTech AS er
 opprettet med <code dir="auto">isSmpRecipient: false</code> og <strong>ikke</strong> står i SMP-en, før
 noen kunde kobles på (docs/efaktura.md §3.6).</li>
