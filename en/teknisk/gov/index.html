@@ -1179,7 +1179,10 @@ flere. Valget står mellom de tre REGN-pakkene systemet er registrert med:</p>
 </table>
 <p>Tabellen samler det som står over (avsnittene om hver ressurs). For
 trekkpålegg (<code dir="auto">ske-informasjon-om-trekkpaalegg</code>) og kontrollopplysninger
-(<code dir="auto">ske-kontroll</code>) er ikke kartlagt hvilken pakke Skatteetaten godtar.</p>
+(<code dir="auto">ske-kontroll</code>) er ikke kartlagt hvilken pakke Skatteetaten godtar,
+bortsett fra at <code dir="auto">regnskapsforer-lonn</code> <strong>ikke</strong> gir trekkpålegg (403
+<code dir="auto">DAS-008</code> i TT02 2026-12-18, «Hele kjeden gjennom regnmed i TT02»
+under).</p>
 <p>Daglig leder (eller en med tilgangsstyring) i byrået godkjenner i Altinn
 via <code dir="auto">confirmUrl</code>, akkurat som for egen virksomhet. Bare lenker til
 <code dir="auto">altinn.no</code> vises. En godkjent klient-systembruker kan <strong>ikke endres</strong>
@@ -1292,13 +1295,11 @@ stående.</li>
 den retningen som betyr noe: Altinn nekter kallet selv om regnmed trodde
 klienten var delegert, og regnmed bruker aldri byråets token for en
 klient uten oppdrag.</p>
-<p><strong>Gjenstår — det brukeren må gjøre.</strong> Steg 3 er delvis kjørt
-2026-12-18, mot Navs sykepenge-API i stedet for a-meldingen: byrået
-313248593 godkjente en klient-systembruker med <code dir="auto">regnskapsforer-lonn</code>,
-delegerte 311032240, og byråets token hentet klientens forespørsler hos
-Nav (docs/inntektsmelding.md §6, «Klient-systembruker mot Nav»).
-<code dir="auto">agent-clients</code> er kjørt samme dag (punkt 1 og 4). A-meldingen gjennom
-byrået er ikke kjørt, og resten av listen står:</p>
+<p><strong>Gjenstår — det brukeren må gjøre.</strong> Steg 3 er kjørt 2026-12-18,
+først med skriptet mot Navs sykepenge-API (docs/inntektsmelding.md §6,
+«Klient-systembruker mot Nav»), deretter hele kjeden gjennom regnmed
+(«Hele kjeden gjennom regnmed i TT02» under). <code dir="auto">agent-clients</code> er kjørt
+samme dag (punkt 1 og 4). Resten av listen står:</p>
 <ol>
 <li><strong>Scope</strong> <code dir="auto">altinn:accessmanagement/authorizedparties</code> på
 Maskinporten-klienten (test først). Uten det feiler klientlisten, og
@@ -1315,7 +1316,8 @@ som er regnskapsfører for 311032240:
 <code dir="auto">confirmUrl</code> med TestID → <code dir="auto">agent-status &lt;id&gt;</code> → deleger 311032240 til
 systembrukeren i Altinn → <code dir="auto">agent-clients &lt;byrå-orgnr&gt;</code> skal liste
 311032240 → <code dir="auto">scripts/maskinporten-scope-test.py</code> med byråets
-systembruker og en a-melding mot 311032240.</li>
+systembruker og en a-melding mot 311032240. <strong>Gjort 2026-12-18</strong>,
+gjennom portalen i stedet for skriptene (under).</li>
 <li><strong>Verifisert i TT02 2026-12-18:</strong> en klient delegert til en
 klient-systembruker vises i <code dir="auto">authorizedparties</code>.
 <code dir="auto">agent-clients 313248593</code> listet byrået selv og underenheten
@@ -1323,10 +1325,45 @@ klient-systembruker vises i <code dir="auto">authorizedparties</code>.
 <code dir="auto">regnskapsforer-lonn</code>. Byråets egne enheter står altså i svaret, og
 regnmed holder dem utenfor klientlisten («3. regnmed leser hvilke
 klienter som er delegert» over).
-Fortsatt uverifisert mot Altinn: at <code dir="auto">DELETE …/request/vendor/{id}</code> også sletter en avvist
-klient-forespørsel, at Altinn Events godtar et abonnement på
-klientens dialoger med byråets token, og hva <code dir="auto">AUTH-00004</code> betyr for en
-klient-forespørsel (se under).</li>
+Byråets token kan <strong>ikke</strong> lese klientens eksisterende Altinn
+Events-abonnement: sjekken før a-meldingen fikk 403 på abonnement
+131480, som selskapet selv opprettet (under). Om byråets token kan
+<strong>opprette</strong> et abonnement for klienten, er ikke prøvd.
+Fortsatt uverifisert mot Altinn: at <code dir="auto">DELETE …/request/vendor/{id}</code>
+også sletter en avvist klient-forespørsel, og hva <code dir="auto">AUTH-00004</code>
+betyr for en klient-forespørsel (se under).</li>
+<li><strong>Hele kjeden gjennom regnmed i TT02 (2026-12-18).</strong> Testklyngen,
+med Tenor-byrået FATTIG FORNEM TIGER AS (313248593) og klienten
+311032240:
+<ul>
+<li>Byrået ble lagt rett i testdatabasen med en administrator og et
+<code dir="auto">regnskap</code>-oppdrag på 311032240. Tenor-byrået står ikke i
+Finanstilsynets register, så <code dir="auto">POST /firms</code> ville nektet det.
+<code dir="auto">autorisasjon_ref</code> sier at det er gjort for hånd.</li>
+<li>Klient-systembrukeren fra skriptprøven ble slettet i Altinn, så
+regnmed laget sin egen: «Koble til Altinn» med <code dir="auto">regnskapsforer-lonn</code>
+→ «Godkjenn i Altinn» med TestID som byråets daglig leder →
+311032240 delegert i Altinn → «Sjekk i Altinn» viste 311032240 med
+«Oppdrag i regnmed: Ja» og «Delegert i Altinn: Ja».</li>
+<li>Selskapets egen systembruker ble satt til en annen status mens
+prøven pågikk, ellers vinner regel 1 og byrået brukes aldri. Den
+ble satt tilbake til <code dir="auto">Accepted</code> etterpå.</li>
+<li>Fra Lønn-siden, alle med <code dir="auto">firm_orgnr = 313248593</code> i
+<code dir="auto">altinn_call_route</code>: sykepengeforespørsler fra Nav (OK, ingen nye),
+skattekort (bestilling BR32995 besvart), og a-meldingen for august
+2027 sendt som erstatning, <strong>mottatt uten avvik</strong>. Webhooken kom to
+ganger, og begge oppfølgingene gikk også gjennom byrået
+(<code dir="auto">follow_up</code>).</li>
+<li><strong>Trekkpålegg feilet</strong>: Skatteetaten svarte 403 <code dir="auto">DAS-008</code> på
+byråets token. <code dir="auto">regnskapsforer-lonn</code> dekker altså ikke
+<code dir="auto">ske-informasjon-om-trekkpaalegg</code>; om de to andre REGN-pakkene gjør
+det, er ikke prøvd.</li>
+<li><strong>Funn i portalen:</strong> «Sjekk i Altinn» viser klientens underenhet
+314752538 som en egen klientrad («–», «Oppdrag i regnmed: Nei»),
+ved siden av 311032240. Altinn lister underenheten for seg, og
+regnmed slår den ikke sammen med hovedenheten.</li>
+</ul>
+</li>
 <li><strong>Utsatt:</strong> rutevalget logges, men brukes ikke ennå. Oppfølginger
 (svarhenting, webhooken) velger på nytt i stedet for å bruke ruten
 innsendingen gikk gjennom, og Altinn Events-abonnementet er per
