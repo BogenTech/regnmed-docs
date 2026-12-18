@@ -168,13 +168,19 @@ regnmed ikke skal ha (§4).</li>
 (<code dir="auto">scripts/altinn-system.py</code>) inneholder
 <code dir="auto">nav_sykepenger_inntektsmelding</code>, <code dir="auto">nav_foreldrepenger_inntektsmelding</code>
 og <code dir="auto">nav_sykdom-i-familien_inntektsmelding</code> (Altinns metadata for
-produksjon; TT02 er ikke sjekket). Klient-systembrukere er ennå ikke
-bygget (docs/gov.md), og om Navs API godtar et token for en
-klient-systembruker, sier ingen av Navs sider. Det må prøves.</li>
+produksjon; TT02 er ikke sjekket). Nav bekreftet 2026-12-18 at
+API-et godtar systembruker for klientsystem, så byrået kan bruke sin
+klient-systembruker (docs/gov.md). Det er ennå ikke prøvd i Navs
+testmiljø.</li>
 <li><strong>Vilkår.</strong> Bruken reguleres av Navs «Bruksvilkår – Nav sitt API for
 sykepenger – V1» (PDF lenket fra wikiens side «Vilkår for bruk av
 API-et»). Nav anser ikke vilkårene som oppfylt før leverandørens
-kontaktinformasjon er sendt til <a href="mailto:nav.prosjekt.2.inntektsmelding@nav.no">nav.prosjekt.2.inntektsmelding@nav.no</a>.</li>
+kontaktinformasjon er sendt til <a href="mailto:nav.prosjekt.2.inntektsmelding@nav.no">nav.prosjekt.2.inntektsmelding@nav.no</a>.
+BogenTechs kontaktinformasjon ble sendt 2026-12-16, og Nav bekreftet
+2026-12-18 at den er notert.</li>
+<li><strong>Spørsmål til Nav.</strong> Tekniske spørsmål går i Navs åpne Slack-kanal
+for leverandører (invitasjonen kom i e-posten fra Nav 2026-12-18), ikke
+som GitHub-issues, som Nav knapt besvarer.</li>
 <li><strong>Testmiljø.</strong> <code dir="auto">https://sykepenger-api.ekstern.dev.nav.no</code>, mot
 Altinn TT02 og test-Maskinporten. Testpersoner med sykmelding lages i
 Navs testdataverktøy Dolly. Tilgang til Dolly bestilles ved å sende
@@ -713,14 +719,26 @@ Navs tall må stå ved siden av regnmeds.</p>
 <p>§7 var da oppfylt for KLIENTEN, men ikke for regnmed. Skinnen over ble
 bygget samme dag. En lokal regnmed med samme selskap hentet den samme
 forespørselen gjennom «Hent fra Nav nå» og viste forslaget med Navs
-50 000 kr og arbeidsgiverperioden 16.11.–01.12. Svaret på
-klientsystem-spørsmålet i steg 5 er ikke kommet.</p>
+50 000 kr og arbeidsgiverperioden 16.11.–01.12.</p>
+<p><strong>Svar fra Nav 2026-12-18</strong> (Seksjon for helseytelser) på e-posten i
+steg 3:</p>
+<ul>
+<li>Kontaktinformasjonen er notert. Dermed er vilkåret i steg 3 oppfylt.</li>
+<li>API-et godtar systembruker for klientsystem. Regnskapsførerens vei
+(§6, «Skinnen», <code dir="auto">altinn_agent::route</code>) er altså åpen hos Nav. Den er ennå ikke
+prøvd i testmiljøet.</li>
+<li>Sykmelding og søknad krever at brukeren har fått delegert
+tilgangspakken <code dir="auto">lonn-personopplysninger-saerlig-kategori</code>. regnmed
+henter dem ikke (§4), så det endrer ingenting.</li>
+<li>Underenheten må oppgis i kallet. regnmed spør allerede per underenhet
+(<code dir="auto">employee.business_unit_orgnumber</code>).</li>
+</ul>
 <p>Navs wiki (lest 2026-12-16) svarer på to av spørsmålene i steg 5. FAQ-en
 sier at bare sykepenger har API for inntektsmelding («pr nå så er det kun
 sykepenger»; siden er fra juli 2025), så foreldre- og pleiepenger er
 utenfor inntil Nav sier noe annet. Om API-et godtar systembruker for
-klientsystem, står ikke noe sted, og det er derfor det eneste som
-gjenstår å spørre om.</p>
+klientsystem, sto ikke noe sted. Det ble spurt om i e-posten i steg 3 og
+besvart 2026-12-18 (over).</p>
 <p>I rekkefølge:</p>
 <ol>
 <li><strong>Maskinporten (test):</strong> huk av <code dir="auto">nav:helseytelser/sykepenger</code> på
@@ -740,8 +758,8 @@ som oppfylt før det er gjort.</li>
 bruke den, og lag en sykmeldt testperson på en underenhet av
 testselskapet slik §5 punkt 4 beskriver.</li>
 <li><strong>Spør Nav</strong> (<a href="mailto:ekstern.datautveksling@nav.no">ekstern.datautveksling@nav.no</a>) om foreldrepenger- og
-k9-API-ene er åpne for leverandører, og om API-et godtar en
-klient-systembruker for regnskapsførere.</li>
+k9-API-ene er åpne for leverandører. (Klient-systembruker er
+besvart: Nav godtar det, svar 2026-12-18.)</li>
 </ol>
 <p>Før produksjon: de samme stegene i produksjon, etter at testen er
 <code dir="auto">GODKJENT</code> (§7), som for de andre skinnene (docs/gov.md).</p>
