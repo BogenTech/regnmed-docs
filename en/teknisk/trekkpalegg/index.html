@@ -129,6 +129,11 @@ gjennomføre trekkpålegg for kunden; vi er databehandler.</li>
 </tr>
 <tr>
 <td>GET</td>
+<td><code dir="auto">/api/trekkpaalegg/v1/{trekkpliktig}</code></td>
+<td>Det samme for en navngitt trekkpliktig (API 1.5). Den formen regnmed bruker: et byrås token navngir byrået, så uten stien leses byråets egne pålegg.</td>
+</tr>
+<tr>
+<td>GET</td>
 <td><code dir="auto">/api/trekkpaalegg/v1/{trekkid}/{trekkversjon}</code></td>
 <td>Én bestemt versjon.</td>
 </tr>
@@ -224,13 +229,16 @@ skattetrekk i samme a-melding.</li>
 <ol>
 <li>
 <p><strong>Hent.</strong> En jobb i arbeideren henter <strong>hele listen</strong>,
-<code dir="auto">GET /api/trekkpaalegg/v1</code> uten <code dir="auto">fraSekvensnummer</code>, <strong>daglig</strong> for
+<code dir="auto">GET /api/trekkpaalegg/v1/{trekkpliktig}</code> uten <code dir="auto">fraSekvensnummer</code>, <strong>daglig</strong> for
 hvert selskap som har <strong>sin egen</strong> godkjente systembruker og har
 levert minst én a-melding gjennom regnmed — aldri gjennom et
 regnskapsførerbyrås klient-systembruker (docs/gov.md,
-«Klient-systembruker»); et byrå henter med knappen. Med
-<code dir="auto">regnskapsforer-lonn</code> nekter Skatteetaten det (403 <code dir="auto">DAS-008</code> i TT02
-2026-12-18), så et lønnsbyrå får ikke trekkpålegg for klienten. Listen gir siste versjon av samtlige pålegg med
+«Klient-systembruker»); et byrå henter med knappen. Byrået må ha
+godkjent regnmed med <code dir="auto">regnskapsforer-lonn</code>, den eneste av
+regnskapsførerpakkene som gir trekkpålegg (docs/gov.md, tabellen over
+pakkene). Arbeidsgiveren står i stien: et byrås token navngir byrået,
+og uten stien leser Skatteetaten byråets egne pålegg og svarer 403
+<code dir="auto">DAS-008</code> (TT02 2026-12-18). Listen gir siste versjon av samtlige pålegg med
 status (§1), og et selskap har en håndfull, så det er ingen
 vannmerke å holde rede på og ingen sider å bla gjennom. En versjon
 (<code dir="auto">trekkid</code>, <code dir="auto">trekkversjon</code>) regnmed ikke har, lagres; en den alt
@@ -368,7 +376,8 @@ aldri dukket opp der.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="bygget-slik-334-2026-11-27">Bygget slik (#334, 2026-11-27)</h3><a class="sl-anchor-link" href="#bygget-slik-334-2026-11-27"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Bygget slik (#334, 2026-11-27)”</span></a></div>
 <ul>
 <li><strong>Klienten</strong> er <code dir="auto">regnmed-gov::garnishment</code>: ett kall,
-<code dir="auto">GET /api/trekkpaalegg/v1</code> med systembrukertokenet, mot testmiljøet
+<code dir="auto">GET /api/trekkpaalegg/v1/{trekkpliktig}</code> med systembrukertokenet (API
+1.5; arbeidsgiveren i stien, så samme kall virker for et byrå), mot testmiljøet
 med mindre <code dir="auto">TREKKPALEGG_URL</code> sier noe annet. Enhver annen status enn
 2xx er en feil med Skatteetatens svar ordrett; en 404 leses ikke som
 «ingen pålegg», siden det ikke er avklart hva den betyr (§4). En 403

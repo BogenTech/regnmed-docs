@@ -868,6 +868,7 @@ API-ene godtar dem slik:</p>
 <th>a-melding</th>
 <th>skattekort</th>
 <th>aksjonærreg.</th>
+<th>trekkpålegg</th>
 </tr>
 </thead>
 <tbody>
@@ -876,18 +877,21 @@ API-ene godtar dem slik:</p>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code dir="auto">regnskapsforer-uten-signeringsrettighet</code></td>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code dir="auto">regnskapsforer-lonn</code></td>
 <td>✓</td>
 <td>✓</td>
 <td>—</td>
+<td>✓</td>
 </tr>
 </tbody>
 </table>
@@ -1173,16 +1177,22 @@ flere. Valget står mellom de tre REGN-pakkene systemet er registrert med:</p>
 </tr>
 <tr>
 <td><code dir="auto">regnskapsforer-lonn</code></td>
-<td>a-melding og skattekort, ikke aksjonærregisteret</td>
+<td>a-melding, skattekort og trekkpålegg, ikke aksjonærregisteret</td>
 </tr>
 </tbody>
 </table>
-<p>Tabellen samler det som står over (avsnittene om hver ressurs). For
-trekkpålegg (<code dir="auto">ske-informasjon-om-trekkpaalegg</code>) og kontrollopplysninger
-(<code dir="auto">ske-kontroll</code>) er ikke kartlagt hvilken pakke Skatteetaten godtar,
-bortsett fra at <code dir="auto">regnskapsforer-lonn</code> <strong>ikke</strong> gir trekkpålegg (403
-<code dir="auto">DAS-008</code> i TT02 2026-12-18, «Hele kjeden gjennom regnmed i TT02»
-under).</p>
+<p>Tabellen samler det som står over (avsnittene om hver ressurs).
+<strong>Trekkpålegg</strong> (<code dir="auto">ske-informasjon-om-trekkpaalegg</code>) gis bare av
+<code dir="auto">regnskapsforer-lonn</code>: Altinns policy for ressursen nevner den og
+<code dir="auto">lonn</code>, ingen av signeringspakkene (lest i ressursregisteret i både TT02
+og produksjon 2026-12-18), og Altinns egen tjenesteliste for
+<code dir="auto">regnskapsforer-med-signeringsrettighet</code> har den ikke. Prøvd i TT02 samme
+dag: med <code dir="auto">regnskapsforer-lonn</code> svarer Skatteetaten 200 med klientens
+pålegg, med <code dir="auto">med-signeringsrettighet</code> 403 <code dir="auto">DAS-008</code>. Et byrå som skal
+hente trekkpålegg, må altså godkjenne regnmed med <code dir="auto">regnskapsforer-lonn</code>,
+og mister da aksjonærregisteroppgaven og skattemeldingen; det er
+Altinns pakkeoppdeling, ikke noe regnmed kan endre. Hvilken pakke
+kontrollopplysninger (<code dir="auto">ske-kontroll</code>) krever, er ikke kartlagt.</p>
 <p>Daglig leder (eller en med tilgangsstyring) i byrået godkjenner i Altinn
 via <code dir="auto">confirmUrl</code>, akkurat som for egen virksomhet. Bare lenker til
 <code dir="auto">altinn.no</code> vises. En godkjent klient-systembruker kan <strong>ikke endres</strong>
@@ -1359,9 +1369,17 @@ skattekort (bestilling BR32995 besvart), og a-meldingen for august
 ganger, og begge oppfølgingene gikk også gjennom byrået
 (<code dir="auto">follow_up</code>).</li>
 <li><strong>Trekkpålegg feilet</strong>: Skatteetaten svarte 403 <code dir="auto">DAS-008</code> på
-byråets token. <code dir="auto">regnskapsforer-lonn</code> dekker altså ikke
-<code dir="auto">ske-informasjon-om-trekkpaalegg</code>; om de to andre REGN-pakkene gjør
-det, er ikke prøvd.</li>
+byråets token. Årsaken var regnmeds kall, ikke pakken: regnmed
+spurte <code dir="auto">GET /api/trekkpaalegg/v1</code>, som leser pålegg for den
+tokenet navngir — og et byrås token navngir byrået. API-et fikk i
+versjon 1.5 (februar 2026) <code dir="auto">GET /api/trekkpaalegg/v1/{trekkpliktig}</code>,
+og med klientens organisasjonsnummer i stien svarte Skatteetaten 200
+med klientens pålegg (prøvd med skript samme dag). regnmed bruker
+nå den formen også for selskapets egen systembruker, som svarer
+likt på begge. <code dir="auto">regnskapsforer-med-signeringsrettighet</code> ble prøvd
+samtidig og ga 403 også med stien; <code dir="auto">uten-signeringsrettighet</code> ble
+ikke prøvd, siden Altinns policy utelater den på samme måte
+(tabellen over pakkene).</li>
 <li><strong>Funn i portalen:</strong> «Sjekk i Altinn» viser klientens underenhet
 314752538 som en egen klientrad («–», «Oppdrag i regnmed: Nei»),
 ved siden av 311032240. Altinn lister underenheten for seg, og
