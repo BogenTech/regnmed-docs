@@ -374,8 +374,9 @@ hent svar».</li>
 </ol>
 <p><strong>Hva som lagres om personen:</strong> regnmed-personen, ID-portens <code dir="auto">sub</code>
 (parvis, ikke fødselsnummer), <code dir="auto">acr</code>, <code dir="auto">auth_time</code> og navnet Altinn har på
-personen. <strong>Fødselsnummeret tas aldri vare på.</strong> <code dir="auto">pid</code> leses ikke ut av
-tokenet. Altinn-profilen inneholder <code dir="auto">ssn</code>, men parseren henter bare navnet, og
+personen. <strong>Fødselsnummeret tas aldri vare på.</strong> <code dir="auto">pid</code> brukes ikke for
+mva-meldingen; bare et enkeltpersonforetaks skattemelding bruker det, og da
+bare forseglet og kort (<a href="/teknisk/skattemelding/">skattemelding.md</a>). Altinn-profilen inneholder <code dir="auto">ssn</code>, men parseren henter bare navnet, og
 en feil fra profilen logges bare med statuskoden. Navnet hentes fra Altinn
 fordi ID-porten bare oppgir navn for noen eID-er. Altinns <code dir="auto">party.name</code> har
 etternavnet først, så regnmed setter sammen fornavn, mellomnavn og etternavn fra
