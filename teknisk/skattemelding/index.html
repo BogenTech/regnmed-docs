@@ -73,7 +73,8 @@ med beregnet personinntekt sendes med innehaverens egen skattemelding som
 «Enkeltpersonforetak» under). <strong>Godtatt i TT02 (2026-12-19):</strong> et
 syntetisk enkeltpersonforetak sendt fra test.regnmed.no, godkjent av
 innehaveren innlogget med TestID, kontrollert uten avvik (<code dir="auto">validertOK</code>)
-og sendt; næringsspesifikasjonen står i innehaverens skattemelding på
+og sendt, kvittert av Skatteetaten med understatusen «Tilgjengelig»;
+næringsspesifikasjonen står i innehaverens skattemelding på
 skatt-test.sits.no med beløpene regnmed sendte.</p>
 <table>
 <thead>
@@ -730,7 +731,11 @@ næringsinntekt 260 000 kr, personinntekt 258 850 kr og formue fra
 næringsvirksomhet 50 000 kr: det regnmed sendte. Innsendingen ble
 likevel stående som <code dir="auto">sendt</code>, fordi arbeideren ventet på et svardokument
 som ikke kommer for <code dir="auto">ikkeKomplett</code>, til Altinn-tokenet gikk ut. Rettet
-ved å lese understatusen (over).</li>
+ved å lese understatusen (over, #521). Etter rettingen hentet en ny
+innlogging («Logg inn og hent svaret») svaret på samme instans:
+<code dir="auto">kvittert</code>, med <code dir="auto">status.substatus</code> lik <code dir="auto">{"label": "Tilgjengelig", "description": "Skattemeldingen er tilgjengelig for innsending"}</code> lagret
+som <code dir="auto">kvittering</code>. Etiketten fra Skatteetatens notatbok stemmer altså med
+TT02.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="neste-steg">Neste steg</h2><a class="sl-anchor-link" href="#neste-steg"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Neste steg”</span></a></div>
 <ol>
