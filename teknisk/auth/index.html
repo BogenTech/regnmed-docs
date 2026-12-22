@@ -1419,6 +1419,11 @@ stamdata:</p>
 <li><code dir="auto">GET /platform/companies/{id}</code> — drill-down: firmaopplysninger,
 medlemmer, åpne invitasjoner og abonnementsforholdet (dekningsrader
 m/ referanse) på én side. Support ser; alt under er systemadmin.</li>
+<li><code dir="auto">POST /platform/companies/{id}/closure</code> — avslutter selskapet for en kunde
+som ikke betaler eller ikke svarer, eller åpner det igjen. Begrunnelsen er
+påkrevd og står i selskapets egen historikk. Fra da løper fristen for
+sletting (docs/personvern.md §6). <code dir="auto">GET /platform/terminations</code> viser hvem
+det gjelder. Begge krever systemadmin.</li>
 <li><code dir="auto">PUT /platform/companies/{id}/settings</code> — retter firmaopplysninger på
 kundens vegne (samme lagring som selskapets egen PUT /settings —
 adresse, e-post, kontonummer, orgform; ingenting hasjet).</li>
@@ -1527,10 +1532,10 @@ plattformrolle finnes eller selve API-et er utilgjengelig; kravet om
 skriftlig samtykke med referanse gjelder begge veier.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="det-som-ellers-ikke-finnes">Det som ellers ikke finnes</h3><a class="sl-anchor-link" href="#det-som-ellers-ikke-finnes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det som ellers ikke finnes”</span></a></div>
 <ul>
-<li><strong>Ingen vei som sletter et selskap.</strong> Å avslutte (docs/personvern.md §5) er
-en skrivesperre som kan åpnes igjen. Sletting finnes verken i API-et, CLI-et
-eller for plattformrollene, og når den skal skje, er ikke avgjort (samme
-dokument §6).</li>
+<li><strong>Ingen person kan slette et selskap.</strong> Å avslutte (docs/personvern.md §5)
+er en skrivesperre som kan åpnes igjen. Slettingen 90 dager etter opphør
+gjøres av en nattlig jobb, og databasen nekter før fristen er ute og kunden
+er varslet (samme dokument §6).</li>
 <li><strong>Ingen tilgang i tokenet.</strong> Tokenet beviser identitet, ingenting
 annet. Derfor virker en tilbakekalling straks, uten å vente på at et
 token løper ut.</li>
