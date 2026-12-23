@@ -129,6 +129,26 @@ aksje. Da kan summen av delene per konstruksjon ikke avvike fra
 helheten, og selskapsnivået (post 21) og aksjonærnivået stemmer
 automatisk overens. Vedtaket bokføres (2050 → 2800) i <strong>samme
 transaksjon</strong> som det registreres.</li>
+<li><strong>Typen</strong> (<code dir="auto">kind</code>, migrasjon 0152) avgjør hva som bokføres. <code dir="auto">ordinary</code>
+behandler utbyttet regnskapet for året før satte av, så bare
+forskjellen bokføres. Er beløpene like, blir det ikke noe bilag, og
+<code dir="auto">voucher_id</code> er tom. <code dir="auto">additional</code> (tilleggsutbytte) og <code dir="auto">extraordinary</code>
+bokføres i sin helhet. Uten <code dir="auto">kind</code> velges <code dir="auto">ordinary</code> når en avsetning
+venter, ellers <code dir="auto">additional</code>. <code dir="auto">ordinary</code> uten avsetning nektes. En
+avsetning kan bare behandles én gang: <code dir="auto">accrual_year</code> er året den gjelder,
+og er unik per selskap.</li>
+<li><strong>Avsetningen leses fra hovedboken</strong>: det disponeringen (88xx, eller 892x
+i importert historikk) førte til 2800, med rettelser etterpå. Derfor kan
+også en avsetning i importerte bøker vedtas uten å bli ført to ganger.
+Portalen minner om alle avsetninger fra år avsluttet i regnmed, og om den
+nyeste importerte når den er to år gammel eller nyere. Eldre importerte år
+regnes som behandlet før de kom hit.</li>
+<li><strong>0 kr per aksje</strong> er generalforsamlingens nei til forslaget. Hele
+avsetningen tilbakeføres. Det godtas bare når en avsetning venter, og
+vedtaket er ikke med i aksjonærregisteroppgaven.</li>
+<li>Vedtak fra før migrasjonen er <code dir="auto">additional</code>, siden ingen avslutning hadde satt av noe.
+Årsregnskapet og næringsspesifikasjonen leser typen
+(<a href="/teknisk/aarsregnskap/">aarsregnskap.md</a>, <a href="/teknisk/skattemelding/">skattemelding.md</a>).</li>
 </ul>
 <p><code dir="auto">regnmed-core::aksjebok</code> eier foldingen (<code dir="auto">beholdning</code>,
 <code dir="auto">aarsbevegelse</code>) og transaksjonstypene. Databasen utleder retningen fra
@@ -530,7 +550,7 @@ utkast som venter på advokat.</li>
 <tr>
 <td>GET/POST</td>
 <td><code dir="auto">/companies/{id}/dividends</code></td>
-<td>utbyttevedtak (<code dir="auto">?preview=true</code>: fordeling uten å bokføre)</td>
+<td>utbyttevedtak med type, og avsetninger som venter på vedtak (<code dir="auto">avsatt</code>). <code dir="auto">?preview=true</code>: fordeling og beløpet som bokføres (<code dir="auto">bokfores_ore</code>), uten å bokføre</td>
 </tr>
 <tr>
 <td>GET</td>

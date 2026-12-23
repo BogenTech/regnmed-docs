@@ -368,7 +368,9 @@ verdsetter aksjene i selskapet ut fra formuen i skattemeldingen (sktl.
 § 4-12). regnmed fyller inn <code dir="auto">formueOgGjeld</code> per 31.12 fra balansen: ett
 <code dir="auto">formuesobjekt</code> av typen <code dir="auto">formuesobjektIkkeOmfattetAvVerdsettingsrabatt</code>
 (fra <code dir="auto">2025_formuesobjekttypeUpersonligSkattepliktig</code>) lik omløpsmidlene, og
-<code dir="auto">gjeld/annenGjeld</code> lik langsiktig og kortsiktig gjeld, i hele kroner, og
+<code dir="auto">gjeld/annenGjeld</code> lik langsiktig og kortsiktig gjeld, i hele kroner,
+<strong>uten utbyttet årsavslutningen satte av</strong> (ingen skylder det før
+generalforsamlingen har vedtatt det året etter), og
 summene Skatteetaten avleder og sammenligner:
 <code dir="auto">samletVerdiFoerEventuellVerdsettingsrabatt</code>, <code dir="auto">samletGjeld</code> og
 <code dir="auto">verdsettingAvAksje/samletVerdiBakAksjeneISelskapet</code> (formue minus gjeld;
@@ -414,20 +416,24 @@ resultatet, alle lik resultatet før skatt. Andre forskjeller kan ikke
 oppstå, fordi <code dir="auto">TAX_DIFFERENCES</code> nekter året.</p>
 <p><strong>Egenkapitalavstemmingen</strong> (<code dir="auto">N_EGENKAPITALAVSTEMMING_MANGLER</code>): inngående
 egenkapital, endringene i året og utgående egenkapital. regnmed regner
-endringen fra bevegelsen på 20xx i året og kan navngi to typer fra
-<code dir="auto">2025_egenkapitalendringstype</code>: <code dir="auto">aaretsOverskudd</code> (eller
+endringen fra bevegelsen på 20xx i året og navngir den med typer fra
+<code dir="auto">2025_egenkapitalendringstype</code> (listen for 2026 er lik). Utbyttet leses fra
+bevegelsen på 2800 i hovedboken, og typen fra utbyttevedtakene: <code dir="auto">avsattEllerForventetUtbytte</code>,
+<code dir="auto">tilleggsutbytte</code> og <code dir="auto">ekstraordinaertUtbytte</code>. Vedtok generalforsamlingen
+et annet beløp enn avsatt, blir forskjellen <code dir="auto">annenNegativEndringIEgenkapital</code>
+eller <code dir="auto">annenPositivEndringIEgenkapital</code>. Resten er <code dir="auto">aaretsOverskudd</code> (eller
 <code dir="auto">aaretsUnderskudd</code>), som årsavslutningen disponerer til 2050, og
 <code dir="auto">kontantinnskudd</code>, økning på 2000 aksjekapital og 2020 overkurs (stiftelse
 og kapitalforhøyelse). Inngående egenkapital er utgående minus årets
 bevegelse; en åpningsbalanse datert i året (manuell, eller SAF-T-historikk
 som starter etter 1.1) regnes som utgangspunktet, ikke som en endring. Er
-egenkapitalen endret på noen annen måte, for eksempel ved utbytte, er det
+egenkapitalen endret på noen annen måte, for eksempel ved konsernbidrag, er det
 en <strong>hindring</strong>: typen står ikke på noen konto. Det samme gjelder
 aksjekapital eller overkurs ført i et bilag uten bankkonto (19xx): det er
 konvertert gjeld, tinginnskudd eller fondsemisjon, ikke kontantinnskudd
 (<code dir="auto">regnmed-db::tax_return_filing::business_specification</code>). regnmed skriver
 <code dir="auto">utgaaendeEgenkapital</code> som kontroll, og <code dir="auto">sumTilleggIEgenkapital</code>
-(kontantinnskudd og overskudd) og <code dir="auto">sumFradragIEgenkapital</code> (underskudd)
+(kontantinnskudd og overskudd) og <code dir="auto">sumFradragIEgenkapital</code> (underskudd og utbytte)
 som de andre avledede summene. Skatteetaten regner dem ut selv, men sjette
 kjøring viste at en tom <code dir="auto">sumTilleggIEgenkapital</code> gir et avvik;
 <code dir="auto">sumFradragIEgenkapital</code> skrives likt, men er ikke prøvd i TT02.</p>
