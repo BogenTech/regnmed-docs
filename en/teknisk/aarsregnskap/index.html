@@ -292,6 +292,19 @@ bekreftet og signert 20:36:19, og Altinn avsluttet prosessen
 (<code dir="auto">EndEvent_1</code>) og arkiverte instansen. Notene ble skannet <code dir="auto">Clean</code>. Appen
 godtar altså 10. Om Brønnøysund faktisk behandler innsendingen maskinelt,
 vises ikke i TT02.</p>
+<p><strong>Fjerde kjøring i TT02</strong> (2026-12-23, innsending <code dir="auto">01a2a38d</code>, 310857734,
+regnskapsår 2025, image <code dir="auto">sha-fe264b80</code>): den første <strong>korrigeringen</strong>, det
+første årsregnskapet med <strong>utbytte</strong> og de første <strong>notene skrevet av
+regnmed</strong>, i samme innsending. Perioden ble åpnet igjen, et utelatt foreslått
+utbytte på 50 000 kr ført med bilag datert 31.12.2025 (2050 mot 2800), og
+perioden låst. Innlogging med selskapets syntetiske daglige leder, ny instans
+<code dir="auto">51600592/10e33b7e…</code> opprettet 16:39:25, signert 16:39:31, og Altinn avsluttet
+prosessen (<code dir="auto">EndEvent_1</code>) og arkiverte den. Notene ble skannet <code dir="auto">Clean</code>.
+Innsendingen peker på den fra tredje kjøring (<code dir="auto">korrigerer</code>), og appens PDF
+viser tallene fra hovedboken: årsresultat 78 000, ordinært utbytte 50 000,
+28 000 til annen egenkapital, utbytte 50 000 som kortsiktig gjeld,
+egenkapital 58 000 og 0 årsverk. Hvordan Regnskapsregisteret behandler to
+innsendinger for samme år, vises ikke i TT02.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="brønnøysunds-egen-dokumentasjon">Brønnøysunds egen dokumentasjon</h3><a class="sl-anchor-link" href="#brønnøysunds-egen-dokumentasjon"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Brønnøysunds egen dokumentasjon”</span></a></div>
 <p>Lest 2026-12-06 fra
 <a href="https://brreg.github.io/docs/apidokumentasjon/regnskapsregisteret/maskinell-innrapportering/hvordan-sende-inn/">brreg.github.io/docs</a>
@@ -1161,7 +1174,8 @@ forskjellen udisponert og stopper filen. Den disponeres med et manuelt bilag
 på 8800 mot 2050, siden et år bare avsluttes én gang
 (<a href="/teknisk/arsavslutning/">arsavslutning.md</a>). Feil som ikke krever et nytt
 årsregnskap, rettes i året de oppdages.</p>
-<p>En korrigering og notene fra regnmed er ikke prøvd i TT02 ennå.</p>
+<p>En korrigering med noter fra regnmed gikk gjennom i TT02 2026-12-23 (fjerde
+kjøring over).</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="testet">Testet</h3><a class="sl-anchor-link" href="#testet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testet”</span></a></div>
 <ul>
 <li><code dir="auto">regnmed-core::annual_accounts</code>:
@@ -1281,8 +1295,8 @@ punktum (punktum, 2027-XSD-en), avrunding (myke kontroller med avvik på
 2), fortegnet på udekket tap (sumformelen), virksomhetssertifikat (TT02
 krevde det ikke), signering med personens token (veiledningen og andre
 kjøring), noter som PDF (appens egen tekst). Skjemaet har egne
-utbyttelinjer i disponeringen, og regnmed fyller dem ut. Et årsregnskap
-med utbytte er ikke prøvd i TT02 ennå.</p>
+utbyttelinjer i disponeringen, og regnmed fyller dem ut (ordinært utbytte
+prøvd i fjerde kjøring).</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="det-brukeren-må-gjøre">Det brukeren må gjøre</h3><a class="sl-anchor-link" href="#det-brukeren-må-gjøre"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Det brukeren må gjøre”</span></a></div>
 <ol>
 <li>
