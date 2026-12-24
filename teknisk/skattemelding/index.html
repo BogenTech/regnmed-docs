@@ -216,23 +216,36 @@ en gjetning (#50).</p>
 <td><strong><code dir="auto">docs/informasjonsmodell/Inntektsår 2025/uml_naeringsspesifikasjon_v6.pdf</code> og <code dir="auto">uml_skattemelding_upersonlige_v5.pdf</code></strong></td>
 </tr>
 <tr>
-<td>2026</td>
-<td>v7?</td>
-<td>v6?</td>
-<td><strong>ikke bekreftet</strong></td>
+<td><strong>2026</strong></td>
+<td><strong>v7</strong></td>
+<td><strong>v6</strong></td>
+<td><strong>tabellen «Oversikt over inntektsår og XSD-versjoner» i <a href="https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-innsending?tab=Informasjonsmodeller">API-dokumentasjonen</a></strong></td>
 </tr>
 </tbody>
 </table>
-<p>Alle stier er i
+<p>Stiene er i
 <a href="https://github.com/Skatteetaten/skattemeldingen">Skatteetaten/skattemeldingen</a>,
-lest 2026-11-29 (commit <code dir="auto">c2a945e6</code>). Bare 2025 er i registeret: eldre år er
-ikke aktuelle for nye kunder, og hver rad krever at XSD-en vendores og
-testes.</p>
-<p><strong>2026 er ikke bekreftet.</strong> <code dir="auto">naeringsspesifikasjon_v7_ekstern.xsd</code> ble
-generert 2026-11-18 og <code dir="auto">skattemeldingUpersonlig_v6_ekstern.xsd</code> 2026-11-19,
-og mønsteret over peker dit, men det finnes ingen mappe for inntektsår 2026
-ennå. Spørsmålet står i SSV-6691. Når svaret kommer: vendor XSD-en under
-<code dir="auto">docs/skattemelding/</code>, legg til raden, og XSD-testen kjører renderen mot den.</p>
+lest 2026-11-29 (commit <code dir="auto">c2a945e6</code>). API-dokumentasjonen ble lest
+2026-12-24, og XSD-ene for 2026 er hentet samme dag (commit <code dir="auto">7ddc9500</code>).
+2025 og 2026 er i registeret: eldre år er ikke aktuelle for nye kunder, og
+hver rad krever at XSD-en vendores og testes.
+<code dir="auto">every_year_validates_against_its_official_xsds</code> rendrer hvert år i
+registeret, med skattekostnad og med skatteinntekt, og kjører begge
+dokumentene mot årets egne XSD-er.</p>
+<p><strong>Endret fra v6 til v7 av det regnmed skriver:</strong> <code dir="auto">permanentForskjell</code> er
+delt i <code dir="auto">inntektsoekendePermanentForskjell</code> og
+<code dir="auto">inntektsreduserendePermanentForskjell</code>, og den reduserende står etter
+summene. <code dir="auto">sumEgenkapital</code> er flyttet bak seksjonene i <code dir="auto">gjeldOgEgenkapital</code>.
+De andre typene regnmed skriver, og alt regnmed skriver i skattemeldingen
+(v5 → v6), er uendret. Kodelistene regnmed bruker har de samme kodene i
+2025 og 2026.</p>
+<p><strong>Skjermingsrenten for 2026 mangler.</strong> Skattedirektoratet fastsetter den
+for enkeltpersonforetak i januar 2027. Til den er lagt inn i <code dir="auto">VERSIONS</code>, får
+et enkeltpersonforetak med skjermingsgrunnlag en hindring for 2026, ikke en
+rente på null. Et foretak uten skjermingsgrunnlag trenger den ikke.</p>
+<p><strong>2026 er ikke prøvd mot Skatteetaten.</strong> Skjemaene stemmer, men kontrollen
+i TT02 har bare sett 2025. Skatteetaten hadde ikke publisert kontrollene
+for 2026 (<code dir="auto">kontrolldefinisjoner_eksterne_2026.json</code> var tom 2026-12-23).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="næringsspesifikasjonen-fra-hovedboken">Næringsspesifikasjonen fra hovedboken</h2><a class="sl-anchor-link" href="#næringsspesifikasjonen-fra-hovedboken"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Næringsspesifikasjonen fra hovedboken”</span></a></div>
 <p><code dir="auto">BusinessSpecification::from_ledger</code> leser samme to saldolister som
 årsregnskapet (docs/aarsregnskap.md): året for resultatkontoene og alt fram
@@ -414,7 +427,7 @@ skattemeldingens 150 000 kr (<code dir="auto">avvikSkattemelding</code>), og
 <code dir="auto">N_AVVIK_TILBAKEFØRT_SKATTEKOSTNAD</code> krevde skattekostnaden tilbakeført.
 Næringsspesifikasjonen fører derfor skattekostnaden som permanent forskjell
 (<code dir="auto">positivSkattekostnad</code>, eller <code dir="auto">negativSkattekostnad</code> når den er negativ,
-fra <code dir="auto">2025_permanentForskjellstype</code>) med <code dir="auto">sumTilleggINaeringsinntekt</code>, og
+fra <code dir="auto">{år}_permanentForskjellstype</code>) med <code dir="auto">sumTilleggINaeringsinntekt</code>, og
 <code dir="auto">beregnetNaeringsinntekt</code> med <code dir="auto">skattemessigResultat</code> og det fordelte
 resultatet, alle lik resultatet før skatt. Andre forskjeller kan ikke
 oppstå, fordi <code dir="auto">TAX_DIFFERENCES</code> nekter året.</p>
@@ -763,7 +776,9 @@ TT02.</li>
 <li>Innsending i TT02: godtatt uten avvik og uten merknader 2026-12-05
 (sjuende kjøring). <strong>Ingen innsending, heller ikke i TT02, uten
 uttrykkelig godkjenning fra prosjekteieren først.</strong></li>
-<li>Bekreftet versjon for 2026 (SSV-6691).</li>
+<li>Versjonene for 2026: bekreftet og bygget 2026-12-24. Gjenstår:
+skjermingsrenten i januar 2027, og en innsending for 2026 i TT02 når
+Skatteetaten åpner året.</li>
 <li>ENK i TT02: godtatt 2026-12-19 med et syntetisk enkeltpersonforetak
 fra Tenor, innlogget som innehaveren (#420).</li>
 </ol>
