@@ -69,7 +69,7 @@ og uten merknader (kjøringene står under). Innsendingen er av til
 <code dir="auto">SKATTEMELDING_APP_URL</code> settes. Den er satt i produksjon, men
 skattemeldingen kan ikke sendes derfra ennå: Skatteetatens scope
 <code dir="auto">skatteetaten:formueinntekt/skattemelding</code> legges på ID-porten-klienten når
-SSV-7015 er innvilget (<a href="/teknisk/produksjon/">produksjon.md</a>, avsnitt 2.2 og 5).
+Skatteetaten har gitt tilgangen (<a href="/teknisk/produksjon/">produksjon.md</a>, avsnitt 2.2 og 5).
 Ingen er sendt per 2026-12-24.
 <strong>Bygget (2026-12-19, #420):</strong> enkeltpersonforetak — næringsspesifikasjonen
 med beregnet personinntekt sendes med innehaverens egen skattemelding som
@@ -158,7 +158,7 @@ send»). Mva-flyten ble kjørt mot TT02 uten avvik 2026-11-22 og 2026-11-23.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="scopet-på-klienten">Scopet på klienten</h2><a class="sl-anchor-link" href="#scopet-på-klienten"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Scopet på klienten”</span></a></div>
 <p>Godkjenningen må be ID-porten om <code dir="auto">skatteetaten:formueinntekt/skattemelding</code>
 i tillegg til <code dir="auto">altinn:instances.read</code> og <code dir="auto">.write</code>. Scopet ble tildelt i
-test 2026-11-30 (SSV-6691, DM-30, sammen med <code dir="auto">…/skattemelding/eiendom</code>;
+test 2026-11-30 (sammen med <code dir="auto">…/skattemelding/eiendom</code>,
 docs/gov.md) og lagt på ID-porten-test-klienten samme dag, og Altinn-ressursen
 <code dir="auto">app_skd_formueinntekt-skattemelding-v2</code> ligger i systemets <code dir="auto">rights</code>.</p>
 <p><strong>Sjekket 2026-11-29, før tildelingen:</strong> test-klienten i ID-porten hadde

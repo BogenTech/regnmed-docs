@@ -59,56 +59,21 @@
 produksjon. Én liste i stedet for én per skjema, fordi de fleste skrittene
 er felles: samme Maskinporten-klient, samme ID-porten-klient, samme
 Altinn-system.</p>
-<p><strong>Status 2026-12-18.</strong> Produksjon kjører v0.36.0 (2026-12-18), med alle
-skinnene <strong>av</strong>, unntatt Maskinporten: klienten og nøklene kom 2026-12-18
-(2.1), så Maskinporten-skinnene er på, og ID-porten-hemmelighetene kom
-samme kveld (avsnitt 5 punkt 5). BogenTech AS har godkjent sin
-systembruker, og den første hentingen (frister) virket (avsnitt 5). Hver skinne slår seg på når hemmelighetene den leser, finnes i
-navnerommet <code dir="auto">regnmed</code>, og ikke før. Rettelsene som fikk skattemeldingen og
-årsregnskapet gjennom i TT02 (#404–#410), er med i releasen. ID-porten-klienten
-for produksjon er opprettet, og Innrapportering-tilgangene hos Skatteetaten er
-bestilt i SSV-7015. Hva som alt er gitt, og hva som bevisst venter, står i 2.1. Hva som er prøvd i testmiljøene, og unntakene, står i
-#186.
-Det eneste selskapet i produksjonsdatabasen er BogenTech AS, så ingen kunde
-venter ennå.</p>
-<p><strong>Hvem gjør hva.</strong></p>
-<ul>
-<li><em>Operatøren</em> er den som representerer BogenTech: avtaler, bestillinger og
-klienter i Samarbeidsportalen.</li>
-<li><em>Kode</em> er endringer i repoet: <code dir="auto">deploy/prod</code>, skript og dokumentasjon.</li>
-</ul>
+<p>Hver skinne slår seg på når hemmelighetene den leser, finnes i navnerommet
+<code dir="auto">regnmed</code>, og ikke før. Hva som er prøvd i testmiljøene, og unntakene, står
+i #186.</p>
+<p><em>Operatøren</em> er den som representerer selskapet som driver tjenesten:
+avtaler, bestillinger og klienter i Samarbeidsportalen.</p>
 <p>Ingen hemmelighet skrives i repoet (docs/secrets.md).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="1-før-noe-annet">1. Før noe annet</h2><a class="sl-anchor-link" href="#1-før-noe-annet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “1. Før noe annet”</span></a></div>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Hva</th>
-<th>Hvem</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1.1</td>
-<td>Gjennomgang av kundevilkårene (#359). Altinns bruksvilkår §1.2 krever at hver kunde har en avtale som viderefører dem, og aksepten er bygget (#185)</td>
-<td>operatøren</td>
-<td>gjennomgått internt uten advokat 2026-12-18 (docs/kundevilkar-gjennomgang.md); versjonen er datert 2026-12-19 og binder fra utrullingen</td>
-</tr>
-<tr>
-<td>1.2</td>
-<td>Altinns bruksvilkår for sluttbrukersystemleverandører</td>
-<td>operatøren</td>
-<td>signert 2026-11-11 (gjelder organisasjonen)</td>
-</tr>
-<tr>
-<td>1.3</td>
-<td>Digdirs «Bruksvilkår for private virksomheter», som dekker Maskinporten og ID-porten</td>
-<td>operatøren</td>
-<td>signert 2026-11-11 (Samarbeidsportalen → Min profil → Virksomhetens bruksvilkår, sjekket 2026-12-18)</td>
-</tr>
-</tbody>
-</table>
+<ol>
+<li>Kundevilkårene må gjelde. Altinns bruksvilkår §1.2 krever at hver kunde
+har en avtale som viderefører dem (#185, docs/vilkar-teknisk.md).</li>
+<li>Operatøren signerer Altinns bruksvilkår for
+sluttbrukersystemleverandører.</li>
+<li>Operatøren signerer Digdirs «Bruksvilkår for private virksomheter», som
+dekker Maskinporten og ID-porten.</li>
+</ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="2-bestillinger">2. Bestillinger</h2><a class="sl-anchor-link" href="#2-bestillinger"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. Bestillinger”</span></a></div>
 <p>Bestill test og produksjon hver for seg, og oppgi alltid
 organisasjonsnummer, miljø og klient-id (docs/gov.md). Én sak per
@@ -118,28 +83,10 @@ gitt.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="21-maskinporten-klient-prod">2.1 Maskinporten-klient (prod)</h3><a class="sl-anchor-link" href="#21-maskinporten-klient-prod"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2.1 Maskinporten-klient (prod)”</span></a></div>
 <p>Opprettes i Samarbeidsportalen for produksjon, med en egen nøkkel generert
 i klyngen (avsnitt 4).</p>
-<p><strong>Opprettet 2026-12-18:</strong> «regnmed - BogenTech AS (Maskinporten)», klient-id
-<code dir="auto">76b03e27-f216-4986-9008-650c6bc31f73</code>, <code dir="auto">private_key_jwt</code>, tokenlevetid 120
-sekunder. Lagt på samme dag, alle
-«Tildelt meg» eller «Tilgjengelig for alle» og brukt av koden:
-<code dir="auto">skatteetaten:trekkpaalegg</code>, <code dir="auto">skatteetaten:frister</code>,
-<code dir="auto">altinn:authentication/systemregister.write</code>,
-<code dir="auto">altinn:authentication/systemuser.request.read</code> og <code dir="auto">.write</code>,
-<code dir="auto">altinn:events.subscribe</code>, <code dir="auto">digdir:dialogporten</code> og
-<code dir="auto">altinn:accessmanagement/authorizedparties</code>. Resten legges på når
-Skatteetaten har innvilget SSV-7015.</p>
-<p><strong>Lagt på 2026-12-22:</strong> <code dir="auto">nav:helseytelser/sykepenger</code>, etter at Nav
-bekreftet kontaktinformasjonen 2026-12-18.
-<code dir="auto">scripts/maskinporten-scope-test.py --env prod</code> ga GRANTED med Mac-nøkkelen,
-både for klienten alene og med <code dir="auto">--systemuser 935115086</code>. Ingen kall er gjort
-mot Nav i produksjon ennå.</p>
-<p>Klyngens nøkkel (<code dir="auto">maskinporten-credentials</code>, avsnitt 4) og en egen nøkkel
-på operatørens Mac (<code dir="auto">maskinporten-key.sh --env prod</code>) er registrert samme
-kveld, og <code dir="auto">regnmed-api</code>/<code dir="auto">regnmed-worker</code> er startet på nytt med
-hemmeligheten. <code dir="auto">scripts/maskinporten-scope-test.py --env prod</code> ga GRANTED
-for de åtte scopene fra 2026-12-18 med Mac-nøkkelen. Klyngens nøkkel er ikke prøvd med
-et kall ennå: det skjer først når BogenTech AS har en systembruker (avsnitt
-5 punkt 3–4).</p>
+<p><code dir="auto">private_key_jwt</code>, tokenlevetid 120 sekunder. Klyngen har sin nøkkel
+(<code dir="auto">maskinporten-credentials</code>, avsnitt 4), og operatørens Mac har sin egen
+(<code dir="auto">maskinporten-key.sh --env prod</code>), begge på samme klient. Kontroller hvert
+scope med <code dir="auto">scripts/maskinporten-scope-test.py --env prod &lt;scope&gt;</code>.</p>
 <p>Scopene:</p>
 <table>
 <thead>
@@ -178,17 +125,17 @@ et kall ennå: det skjer først når BogenTech AS har en systembruker (avsnitt
 <tr>
 <td><code dir="auto">skatteetaten:frister</code></td>
 <td>frister på Oversikt</td>
-<td>Skatteetaten, Hente data. <strong>Allerede gitt for produksjon</strong> (SSV-6690)</td>
+<td>Skatteetaten, Hente data</td>
 </tr>
 <tr>
 <td><code dir="auto">skatteetaten:trekkpaalegg</code></td>
 <td>trekkpålegg</td>
-<td>Skatteetaten, Hente data; gitt i test 2026-12-07 og i produksjon 2026-12-11 (SSV-6690); ikke prøvd mot Maskinporten i produksjon</td>
+<td>Skatteetaten, Hente data</td>
 </tr>
 <tr>
 <td><code dir="auto">nav:helseytelser/sykepenger</code></td>
 <td>inntektsmelding for sykepenger (Nav krever at tokenet har dette scopet alene)</td>
-<td>Selvbetjent i Samarbeidsportalen («Tilgjengelig for alle»); gitt i test 2026-12-16 og i produksjon 2026-12-22 (GRANTED). Navs bruksvilkår er oppfylt: Nav bekreftet kontaktinformasjonen 2026-12-18 (docs/inntektsmelding.md §5)</td>
+<td>Selvbetjent i Samarbeidsportalen («Tilgjengelig for alle»), når Navs bruksvilkår er oppfylt (docs/inntektsmelding.md §5)</td>
 </tr>
 <tr>
 <td><code dir="auto">altinn:authentication/systemregister.write</code>, <code dir="auto">altinn:authentication/systemuser.request.read</code> og <code dir="auto">.write</code></td>
@@ -198,7 +145,7 @@ et kall ennå: det skjer først når BogenTech AS har en systembruker (avsnitt
 <tr>
 <td><code dir="auto">altinn:accessmanagement/authorizedparties</code></td>
 <td>klientdelegering for byråer</td>
-<td>Selvbetjent i Samarbeidsportalen («Tilgjengelig for alle»); lagt på testklienten og prøvd 2026-12-18 (docs/gov.md), og lagt på produksjonsklienten samme dag (GRANTED)</td>
+<td>Selvbetjent i Samarbeidsportalen («Tilgjengelig for alle»)</td>
 </tr>
 <tr>
 <td><code dir="auto">altinn:events.subscribe</code>, <code dir="auto">digdir:dialogporten</code></td>
@@ -209,27 +156,16 @@ et kall ennå: det skjer først når BogenTech AS har en systembruker (avsnitt
 </table>
 <p><code dir="auto">skatteetaten:kravogbetalinger</code> er gitt i test, men ikke bygget, og
 bestilles ikke før noe leser det.</p>
-<p><strong>Bestilt 2026-12-18 i SSV-7015</strong> (Innrapportering, produksjon): a-melding,
-skattekort, RF-1086 og betalinger til selvstendig næringsdrivende, sammen med
-mva-validering og skattemelding (2.2). Skatteetaten gir tilgangen til
-organisasjonen, ikke til en klient, så scopene kan legges på
-Maskinporten-klienten når den er opprettet. <code dir="auto">skatteetaten:innleveringkontroll</code>
-er <strong>ikke</strong> bestilt: leveringen er bare prøvd mot et etterlignet API, og
-kontrollsaken i test venter (SSV-6958).</p>
+<p>Skatteetaten gir tilgangen til organisasjonen, ikke til en klient, så
+scopene legges på Maskinporten-klienten når de er innvilget.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="22-id-porten-klient-prod">2.2 ID-porten-klient (prod)</h3><a class="sl-anchor-link" href="#22-id-porten-klient-prod"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2.2 ID-porten-klient (prod)”</span></a></div>
 <p>For skjemaene en person godkjenner: mva-melding, skattemelding og
 årsregnskap.</p>
-<p><strong>Opprettet 2026-12-18:</strong> «regnmed - BogenTech AS», klient-id
-<code dir="auto">50b257c6-bed3-413b-96ef-27f00ef0ac0f</code>. Type web, <code dir="auto">client_secret_post</code>, bare
-<code dir="auto">authorization_code</code>, PKCE S256, standard levetider. Scopene <code dir="auto">openid</code>,
-<code dir="auto">profile</code>, <code dir="auto">altinn:instances.read</code> og <code dir="auto">altinn:instances.write</code> er lagt på
-(<code dir="auto">profile</code> fulgte med da klienten ble opprettet; regnmed ber ikke om den, se
-<code dir="auto">regnmed-gov::idporten</code>);
-de to fra Skatteetaten legges på når SSV-7015 er innvilget. Klienthemmeligheten
-lages av operatøren og skrives rett inn i <code dir="auto">idporten-filing</code> (avsnitt 3), aldri
-noe annet sted: <code dir="auto">scripts/idporten-cluster-secrets.sh</code> spør etter den uten
-å vise den, lager forseglingsnøkkelen og oppretter begge hemmelighetene i
-avsnitt 3. <strong>Gjort 2026-12-18</strong>, se avsnitt 5 punkt 5.</p>
+<p>Type web, <code dir="auto">client_secret_post</code>, bare <code dir="auto">authorization_code</code>, PKCE S256,
+standard levetider. Klienthemmeligheten lages av operatøren og skrives rett
+inn i <code dir="auto">idporten-filing</code> (avsnitt 3), aldri noe annet sted:
+<code dir="auto">scripts/idporten-cluster-secrets.sh</code> spør etter den uten å vise den, lager
+forseglingsnøkkelen og oppretter begge hemmelighetene i avsnitt 3.</p>
 <ul>
 <li>Scopes:
 <ul>
@@ -258,58 +194,24 @@ i Innrapportering-saken over. Årsregnskap trenger ikke noe eget scope
 </ul>
 </li>
 <li>Systemet registreres med <code dir="auto">scripts/altinn-system.py --env prod register</code>,
-samme definisjon som i TT02. <strong>Gjort 2026-12-18:</strong> <code dir="auto">935115086_regnmed</code>,
-knyttet til Maskinporten-klienten <code dir="auto">76b03e27…</code> (2.1), med alle ni
-ressursene og de tre regnskapsførerpakkene, <code dir="auto">isVisible: false</code>. Lest
-tilbake med <code dir="auto">show</code>. Ressurser hvis scope ikke er gitt ennå (SSV-7015)
-står likevel på systemet: en systembruker får dem, men tokenet
-virker først når scopet er på klienten.</li>
-<li>Etter registreringen: kontroller at godkjenningssiden viser BogenTechs
-navn. TT02 viste «levert av N/A» (docs/gov.md). Siden fantes først da
-BogenTech AS ba om sin systembruker (avsnitt 5 punkt 3, 2026-12-18), og
-forespørselen ble godkjent der, men leverandørnavnet ble ikke notert:
-sjekkes ved neste forespørsel.</li>
+samme definisjon som i TT02, med <code dir="auto">isVisible: false</code>. Les det tilbake med
+<code dir="auto">show</code>. Ressurser hvis scope ikke er gitt ennå, kan likevel stå på
+systemet: en systembruker får dem, men tokenet virker først når scopet er
+på klienten.</li>
+<li>Etter registreringen: kontroller at godkjenningssiden viser
+leverandørens navn. TT02 viste «levert av N/A» (docs/gov.md).</li>
 </ol>
 <div class="sl-heading-wrapper level-h3"><h3 id="24-peppol-leverandør-prod">2.4 Peppol-leverandør (prod)</h3><a class="sl-anchor-link" href="#24-peppol-leverandør-prod"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2.4 Peppol-leverandør (prod)”</span></a></div>
 <p>Recommand er valgt (docs/efaktura.md §2.3). Leverandøren drives av BRBX BV
 i Belgia, med drift og sikkerhetskopier i EU/EØS. Databehandleravtalen er
 en del av vilkårene deres.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Hva</th>
-<th>Hvem</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.4.1</td>
-<td><del>Avklare Recommands underdatabehandlere i USA</del> <strong>Avgjort 2026-12-18</strong> uten å spørre Recommand: fakturaene går ikke til Postmark eller Apollo.io med regnmeds oppsett, og bilag 1 punkt 11 tillater nå underleverandørers overføringer med gyldig grunnlag (docs/kundevilkar-gjennomgang.md)</td>
-<td>operatøren</td>
-</tr>
-<tr>
-<td>2.4.2</td>
-<td>Lese og akseptere vilkårene og databehandleravtalen deres, og opprette produksjonskontoen</td>
-<td>operatøren</td>
-</tr>
-<tr>
-<td>2.4.3</td>
-<td>Fullføre identitetssjekken for BogenTech AS. En representant med signaturrett i Enhetsregisteret må gjøre det</td>
-<td>operatøren</td>
-</tr>
-<tr>
-<td>2.4.4</td>
-<td><del>Legge Recommand til som underdatabehandler</del> <strong>Gjort:</strong> bilag 1 punkt 8 i versjonen datert 2026-12-19, som er den første som rulles ut, så ingen må godta på nytt for dette</td>
-<td>kode</td>
-</tr>
-<tr>
-<td>2.4.5</td>
-<td>Avgjøre hvem som betaler for dokumentene (docs/efaktura.md §6 punkt 2)</td>
-<td>operatøren</td>
-</tr>
-</tbody>
-</table>
+<ol>
+<li>Operatøren leser og godtar vilkårene og databehandleravtalen, og
+oppretter produksjonskontoen.</li>
+<li>En representant med signaturrett i Enhetsregisteret fullfører
+identitetssjekken.</li>
+<li>Recommand står som underdatabehandler i kundevilkårenes bilag 1 punkt 8.</li>
+</ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="3-hemmeligheter-i-produksjon">3. Hemmeligheter i produksjon</h2><a class="sl-anchor-link" href="#3-hemmeligheter-i-produksjon"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Hemmeligheter i produksjon”</span></a></div>
 <p>Opprettes for hånd i navnerommet <code dir="auto">regnmed</code>, som i test. Alle er valgfrie i
 manifestene: mangler hemmeligheten, er skinnen av og sier fra.</p>
@@ -524,46 +426,35 @@ Mac-en: den finnes bare i skallets minne og i hemmeligheten.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-rekkefølgen-og-første-kontroll">5. Rekkefølgen og første kontroll</h2><a class="sl-anchor-link" href="#5-rekkefølgen-og-første-kontroll"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Rekkefølgen og første kontroll”</span></a></div>
 <ol>
-<li>En release med avsnitt 4 (kode) og rettelsene etter v0.31.0 rulles ut.
-Ingenting endrer seg, siden alle skinnene fortsatt er av. <strong>Gjort:</strong>
-v0.36.0, 2026-12-18.</li>
+<li>En release med avsnitt 4 rulles ut. Ingenting endrer seg, siden alle
+skinnene fortsatt er av.</li>
 <li>Maskinporten-hemmeligheten opprettes med
-<code dir="auto">KUBECTL=kubectl KUBECONFIG=~/.kube/glugg.yaml scripts/maskinporten-cluster-key.sh regnmed 76b03e27-f216-4986-9008-650c6bc31f73</code>
-(avsnitt 4; klienten er opprettet, 2.1). Uten <code dir="auto">KUBECTL</code> bruker skriptet
-<code dir="auto">sudo -n kubectl</code>, som er testklyngens form, og stopper med «sudo: a
-password is required» før noe er laget. <strong>Gjort 2026-12-18</strong> (2.1).
-Kontroller med
+<code dir="auto">KUBECTL=kubectl KUBECONFIG=~/.kube/glugg.yaml scripts/maskinporten-cluster-key.sh regnmed &amp;lt;prod-klient-id&amp;gt;</code>
+(avsnitt 4). Uten <code dir="auto">KUBECTL</code> bruker skriptet <code dir="auto">sudo -n kubectl</code>, som er
+testklyngens form, og stopper før noe er laget. Kontroller med
 <code dir="auto">scripts/maskinporten-scope-test.py --env prod &lt;scope&gt;</code> at hvert scope
 svarer GRANTED, uten å sende noe. Skriptet bruker en egen nøkkel på Mac-en
 (<code dir="auto">scripts/maskinporten-key.sh --env prod</code>) på samme klient.</li>
-<li>Systemet registreres (2.3). BogenTech AS godkjenner sin egen
-systembruker fra portalen. <strong>Begge gjort 2026-12-18:</strong> kundevilkårene
-godtatt først (uten dem nekter regnmed forespørselen), så «Koble til
-Altinn» under Administrasjon → Firmaopplysninger og godkjenning i
-Altinn; status <code dir="auto">Accepted</code>. Forespørselen
-gikk med klyngens Maskinporten-nøkkel, som dermed er prøvd.</li>
-<li><strong>Første kontroll er en henting, ikke en innsending:</strong> frister for
-BogenTech AS på Oversikt. Den bare leser. <strong>Gjort 2026-12-18:</strong> 200,
-«Skatteetaten har ingen frister for selskapet nå».</li>
-<li>ID-porten-hemmelighetene opprettes. <strong>Gjort 2026-12-18</strong> med
-<code dir="auto">scripts/idporten-cluster-secrets.sh</code>, <code dir="auto">AARSREGNSKAP_NOTE_MASKINELL_BEHANDLING</code>
-10 som i test; etter omstart sier <code dir="auto">regnmed-api</code> «mva-melding can be
-filed (ID-porten set)». Innloggingen mot ID-porten er ikke prøvd ennå.
-Mva-melding og skattemelding krever Skatteetatens to scopes på klienten
-(SSV-7015); årsregnskapet trenger bare Altinn-scopene, som er på. Første
-innsending i produksjon er en <strong>ekte</strong> innlevering for et ekte selskap og
-gjøres bare etter uttrykkelig godkjenning fra operatøren, skjema for
-skjema.</li>
-<li>Peppol til slutt, etter 2.4.1–2.4.4. Kontroller at BogenTech AS er
-opprettet med <code dir="auto">isSmpRecipient: false</code> og <strong>ikke</strong> står i SMP-en, før
-noen kunde kobles på (docs/efaktura.md §3.6).</li>
+<li>Systemet registreres (2.3). Selskapet godtar kundevilkårene og godkjenner
+sin egen systembruker fra portalen. Uten vilkårene nekter regnmed
+forespørselen.</li>
+<li><strong>Første kontroll er en henting, ikke en innsending:</strong> frister på
+Oversikt. Den bare leser.</li>
+<li>ID-porten-hemmelighetene opprettes med
+<code dir="auto">scripts/idporten-cluster-secrets.sh</code>. Etter omstart sier <code dir="auto">regnmed-api</code>
+«mva-melding can be filed (ID-porten set)». Første innsending i
+produksjon er en <strong>ekte</strong> innlevering for et ekte selskap og gjøres bare
+etter uttrykkelig godkjenning fra operatøren, skjema for skjema.</li>
+<li>Peppol til slutt, etter 2.4. Kontroller at det første selskapet er
+opprettet med <code dir="auto">isSmpRecipient: false</code> og <strong>ikke</strong> står i SMP-en, før noen
+kunde kobles på (docs/efaktura.md §3.6).</li>
 </ol>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-ikke-med">6. Ikke med</h2><a class="sl-anchor-link" href="#6-ikke-med"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Ikke med”</span></a></div>
 <ul>
 <li><strong>Skattemelding for inntektsår 2026:</strong> bygget mot Skatteetatens skjemaer
 for 2026, men ikke prøvd i TT02 ennå. Et enkeltpersonforetak med
 skjermingsgrunnlag nektes til skjermingsrenten for 2026 er lagt inn
-(januar 2027, docs/skattemelding.md).</li>
+(docs/skattemelding.md).</li>
 <li><strong>Krav og betalinger:</strong> gitt i test, men ikke bygget.</li>
 </ul>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/BogenTech/regnmed/edit/main/docs/produksjon.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/en/teknisk/portal/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>The portal</span></span></a><a href="/en/teknisk/produkter/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Produktregister og enkelt varelager</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

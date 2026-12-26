@@ -150,13 +150,8 @@ måned kan ikke faktureres to ganger, og en feilet fakturering
 etterlater ingen rad og prøves igjen.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="4-prisen-pakkevedtak-2026-11-18-i-kraft-2026-11-19">4. Prisen (pakkevedtak 2026-11-18, i kraft 2026-11-19)</h2><a class="sl-anchor-link" href="#4-prisen-pakkevedtak-2026-11-18-i-kraft-2026-11-19"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. Prisen (pakkevedtak 2026-11-18, i kraft 2026-11-19)”</span></a></div>
-<p>Markedet priser <strong>modulene</strong>: konkurrentene annonserer ~200 kr/mnd og
-tar 400–700 når kunden trenger bank, KID, lønn og timer (verifisert
-mot prissidene 2026-07-28 — Tripletex «fra 199», men lønn krever Pro
-479 + 65/lønnsbruker; Fiken 219 + 69 per modul per bruker; Conta
-209/339 årlig fakturert, lønn som tillegg; PowerOffice 425 + 9 kr per
-bilag). regnmed angriper strukturen: <strong>alt er inkludert og brukere
-koster aldri</strong>. Pakkene skiller på størrelse, ikke på funksjoner:</p>
+<p><strong>Alt er inkludert, og brukere koster aldri.</strong> Pakkene skiller på
+størrelse, ikke på funksjoner:</p>
 <table>
 <thead>
 <tr>
@@ -197,28 +192,15 @@ koster aldri</strong>. Pakkene skiller på størrelse, ikke på funksjoner:</p>
 </table>
 <p>Bilaggrensen er myk og stopper aldri bokføringen; ansatte og
 integrasjoner har en fast grense (§7 «Pakker, tillegg og priser i
-konsollen»). Grensene er satt før det finnes kunder å måle mot, og
-skal måles på nytt når det er rundt 20 selskaper (#279).</p>
-<p><strong>Hvorfor pakkene byttet akse.</strong> Det første prisvedtaket (2026-07-28,
-migrasjon 0042) hadde <code dir="auto">basis</code> 49 kr og <code dir="auto">standard</code> 99 kr, funksjonelt
-identiske og bare skilt av e-postsupport. Support er en dårlig
-pakkegrense: en rasjonell kunde velger den billigste, så i praksis
-betaler alle 49 kr. En pakkegrense må være noe som vokser med kundens
-størrelse. Et anslag fra sammenligningssider (Smartbyrå, april 2026,
-oppsummert i #279; <strong>ikke verifisert mot leverandørenes egne
-prissider</strong>) setter markedets gulv for et betalt regnskapsabonnement
-til 150–250 kr, og 450–850 kr med lønn og bank. Standard til 129 kr
-er satt under det med alt inkludert, mens Liten til 49 kr beholder
-inngangen for holdingselskap, enkeltpersonforetak og sovende AS.</p>
+konsollen»).</p>
+<p>Prisvedtaket fra 2026-07-28 (migrasjon 0042) hadde pakkene <code dir="auto">basis</code> til
+49 kr og <code dir="auto">standard</code> til 99 kr, like i funksjon og bare skilt av
+e-postsupport. En pakkegrense skal følge kundens størrelse, så de ble
+byttet ut.</p>
 <p><strong>Eksisterende kunder beholder sin pakke.</strong> <code dir="auto">basis</code> og <code dir="auto">standard</code> er
 ikke lenger til salgs, men prisradene står, så et selskap på dem
 betaler 49/99 kr videre, uten grenser, også etter et opphold
 (grandfathering ved ny <code dir="auto">slug</code>, §7 «Pakker, tillegg og priser i konsollen»).</p>
-<p><strong>Bevisst ikke vedtatt</strong> (#279, brukerbeslutning 2026-12-18):
-pionerpris (de første ~100 selskapene på 49/99 for alltid), årspris
-(10 måneder for 12 — <code dir="auto">interval</code> finnes på <code dir="auto">abonnement_pris</code>, men ingen
-årsrad er lagt inn) og byrårabatt (alternativ H, se under). Hver av dem
-er en ny beslutning med egen sak, ikke en rest av denne.</p>
 <p><strong>Mva legges på etter driftsselskapets EGEN registrering</strong>, aldri som
 en konstant (<code dir="auto">abonnement::utgaende_mva</code>). Prisene over er eks. mva; er
 driftsselskapet registrert i Merverdiavgiftsregisteret på fakturadatoen,
@@ -236,17 +218,10 @@ bare under grensen. Det samme oppslaget bestemmer bruttoen Stripe-Prisen
 opprettes med, ellers ville kortet blitt trukket 25 % mer enn fakturaen
 viser og beløpskontrollen i <code dir="auto">bokfor_stripe_betaling</code> slått ut ved hvert
 trekk.</p>
-<p>Funksjonelt er pakkene identiske, og skal forbli slik: en
-funksjonssperre ville gjeninnført modulmazen vi konkurrerer mot.
+<p>Funksjonelt er pakkene identiske, og skal forbli slik.
 Supportnivået håndheves av supportkanalen (et menneske som ser på
 pakken), ikke av koden. En prisendring er en ny rad i <code dir="auto">abonnement_pris</code>
-med kilde.</p>
-<p>Byrået kan nå <strong>betale for klientene</strong> (§8, #423). Bevisst utsatt, med
-retning: <strong>byrårabatt</strong> (#279 alternativ H — regnskapsførerne er
-distribusjonskanalen, og prisen må formes med de første pilotbyråene,
-ikke gjettes); gratisplan
-for sovende selskaper (en rad med pris 0 fakturerer ingenting —
-mekanismen finnes alt).</p>
+med kilde. Byrået kan betale for klientene (§8, #423).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="5-faktureringen-egen-motor-ingen-betalingsleverandør">5. Faktureringen: egen motor, ingen betalingsleverandør</h2><a class="sl-anchor-link" href="#5-faktureringen-egen-motor-ingen-betalingsleverandør"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “5. Faktureringen: egen motor, ingen betalingsleverandør”</span></a></div>
 <p>Abonnementsfakturaene utstedes av <strong>regnmeds egen fakturamotor</strong> i
 driftsselskapets hovedbok: gap-frie nummer, KID, reskontro, purring —
