@@ -42,7 +42,7 @@ regnmed er laget av BogenTech AS (https://www.bogentech.no). Produktsiden er htt
 - [Konvensjoner](https://docs.regnmed.no/developers/conventions/): Beløp, datoer, feil, ratebegrensning, idempotens og paginering. Reglene som gjelder på tvers av alle endepunkter.
 - [Eksempler](https://docs.regnmed.no/developers/examples/): Ferdige curl-oppskrifter for de vanligste flytene, bygget fra de faktiske forespørselsstrukturene og testene.
 - [MCP og agenter](https://docs.regnmed.no/developers/mcp-and-agents/): Ta med din egen LLM-agent. MCP-serveren, verktøyene, rolleprompter og oppgaver til en agent.
-- [Verifiser selv](https://docs.regnmed.no/developers/verify-it-yourself/): Ikke stol på oss, kontroller. Slik etterprøver du at en hovedbok ikke er endret, uten å stole på API-et.
+- [Verifiser selv](https://docs.regnmed.no/developers/verify-it-yourself/): Slik etterprøver du at en hovedbok ikke er endret, uten å stole på API-et.
 - [Selvhosting](https://docs.regnmed.no/developers/self-hosting/): Kjør regnmed selv. Hva som trengs, miljøvariablene som betyr noe, og hva AGPL krever av deg.
 - [Bidra](https://docs.regnmed.no/developers/contributing/): Slik bidrar du til regnmed. CLA, bidragsytertilbud, test- og språkregler.
 - [Identitet og tilgang](https://docs.regnmed.no/developers/api/identity/): Hvem er jeg, hvem har tilgang til hva: `/me`, medlemmer, roller, invitasjoner, byrå, oppdrag, abonnement og de åpne vilkårssidene.
@@ -66,7 +66,7 @@ regnmed er laget av BogenTech AS (https://www.bogentech.no). Produktsiden er htt
 - [Conventions](https://docs.regnmed.no/en/developers/conventions/): Amounts, dates, errors, rate limiting, idempotency and pagination. The rules that apply across all endpoints.
 - [Examples](https://docs.regnmed.no/en/developers/examples/): Ready-made curl recipes for the most common flows, built from the actual request structs and tests.
 - [MCP and agents](https://docs.regnmed.no/en/developers/mcp-and-agents/): Bring your own LLM agent. The MCP server, the tools, role prompts and tasks for an agent.
-- [Verify it yourself](https://docs.regnmed.no/en/developers/verify-it-yourself/): Don't trust us, check. How to verify that a general ledger has not been altered, without trusting the API.
+- [Verify it yourself](https://docs.regnmed.no/en/developers/verify-it-yourself/): How to verify that a general ledger has not been altered, without trusting the API.
 - [Self-hosting](https://docs.regnmed.no/en/developers/self-hosting/): Run regnmed yourself. What you need, the environment variables that matter, and what the AGPL requires of you.
 - [Contributing](https://docs.regnmed.no/en/developers/contributing/): How to contribute to regnmed. CLA, the contributor offer, test and language rules.
 - [Identity and access](https://docs.regnmed.no/en/developers/api/identity/): Who am I and who may do what: `/me`, members, roles, invitations, firm, engagement, subscription and the public terms pages.
