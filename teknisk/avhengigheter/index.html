@@ -95,8 +95,9 @@ rullet ut, endres ikke før neste slipp.</p>
 </table>
 <p>Når et bibliotek under et annet har en rettelse som biblioteket over ikke
 har tatt inn ennå, tvinges den rettede versjonen inn med <code dir="auto">overrides</code> i
-<code dir="auto">package.json</code>. Det gjelder <code dir="auto">css-what</code> 8.1.0 i begge nettsidene (Astro →
-<code dir="auto">svgo</code> krever fortsatt 7). Fjern linjen når <code dir="auto">svgo</code> selv krever 8.</p>
+<code dir="auto">package.json</code>. Det gjelder <code dir="auto">css-what</code> 8 og <code dir="auto">css-select</code> 7 i begge nettsidene
+(Astro → <code dir="auto">svgo</code> krever fortsatt 7 og 6). <code dir="auto">css-select</code> 7 er det som henter inn
+rettet <code dir="auto">domutils</code>. Fjern linjene når <code dir="auto">svgo</code> selv krever disse versjonene.</p>
 <p>Holdt tilbake med vilje: <code dir="auto">reqwest</code> 0.13. Den bytter krypto til <code dir="auto">aws-lc-rs</code>
 (C og assembler i musl-bygget) og leser rotsertifikatene fra systemet, og
 imagene våre har ingen. Da ville hvert kall ut over HTTPS feilet. Oppgraderes
