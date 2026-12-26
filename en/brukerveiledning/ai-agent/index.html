@@ -63,10 +63,9 @@
 </ul>
 <p>Teknisk oppsett står i <a href="/developers/">dokumentasjon for utviklere</a>. Her er det du som eier selskapet trenger å vite.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="koble-til-din-egen-agent">Koble til din egen agent</h2><a class="sl-anchor-link" href="#koble-til-din-egen-agent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Koble til din egen agent”</span></a></div>
-<aside aria-label="Merknad" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Merknad</p><div class="starlight-aside__content"><p>Dette er ikke slått på ennå. Når det er det, står adressen i portalen under Administrasjon → Brukere og roller, i kortet <strong>Personlige agenter</strong>.</p></div></aside>
 <ol>
-<li>Kopier adressen fra kortet <strong>Personlige agenter</strong>. Den ender på <code dir="auto">/mcp</code>.</li>
-<li>Legg den til i agenten din som en egen tilkobling. I Claude og ChatGPT heter det «connector».</li>
+<li>Kopier adressen: <code dir="auto">https://api.regnmed.no/mcp</code>. Den står også i portalen under Administrasjon → Brukere og roller, i kortet <strong>Personlige agenter</strong>.</li>
+<li>Legg den til i agenten din som en egen tilkobling. I Claude og ChatGPT heter det «connector». Vi har prøvd det med Claude. ChatGPT bruker samme standard, men er ikke prøvd ennå.</li>
 <li>Nettleseren åpner innloggingen til regnmed. Logg inn som vanlig, og les siden som spør om du vil gi programmet tilgang. Den sier hvilket program det er. Godkjenn bare hvis det er du som startet dette.</li>
 <li>Gå tilbake til agenten og spør om noe, for eksempel «Hvilke fakturaer er forfalt?»</li>
 </ol>
@@ -108,7 +107,7 @@
 <ul>
 <li>Agenten kan ikke få tilgang til å styre medlemmer, oppdrag, integrasjoner eller selskapsinnstillinger.</li>
 <li>En agent som er usikker, har en konkret handling: den stiller et spørsmål i stedet for å gjette.</li>
-<li>Vil du bruke en agent på din egen maskin, må du bygge MCP-serveren fra kildekoden. Ferdige programfiler er ikke på plass ennå.</li>
+<li>Vil du kjøre MCP-serveren på din egen maskin, for eksempel for å la agenten lese filer der, må du bygge den fra kildekoden. Ferdige programfiler er ikke på plass ennå.</li>
 </ul>
 <p>Se også <a href="/teknisk/agent/">Teknisk dokumentasjon: Agent</a> og <a href="/teknisk/integrations/">Integrasjoner</a>.</p>
 <img src="/screens/integrasjoner-light.png" alt="Agenter og integrasjoner" width="1440" height="900" loading="lazy" />
