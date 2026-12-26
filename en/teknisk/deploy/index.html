@@ -548,6 +548,7 @@ token (<a href="/teknisk/agent/">agent.md</a>, «Koble til agenten din»):</p>
 <th>Hvor</th>
 <th>Variabel</th>
 <th>Verdi i test</th>
+<th>Verdi i prod</th>
 </tr>
 </thead>
 <tbody>
@@ -555,18 +556,20 @@ token (<a href="/teknisk/agent/">agent.md</a>, «Koble til agenten din»):</p>
 <td>regnmed-api</td>
 <td><code dir="auto">MCP_RESOURCE_URL</code></td>
 <td><code dir="auto">https://api.test.regnmed.no/mcp</code></td>
+<td><code dir="auto">https://api.regnmed.no/mcp</code></td>
 </tr>
 <tr>
 <td>regnid</td>
 <td><code dir="auto">RESOURCES</code></td>
 <td><code dir="auto">https://api.test.regnmed.no/mcp=regnmed (test)</code></td>
+<td><code dir="auto">https://api.regnmed.no/mcp=regnmed</code></td>
 </tr>
 </tbody>
 </table>
 <p>Det registreres ingen klient. API-et nekter å starte hvis adressen er noe
-annet enn <code dir="auto">/mcp</code>, eller hvis <code dir="auto">OIDC_AUDIENCE</code> mangler. <strong>Prod har dem ikke</strong>:
-der er <code dir="auto">/mcp</code> av til de settes i <code dir="auto">deploy/prod/patches/</code>. En regnid som ikke
-kjenner <code dir="auto">RESOURCES</code>, må oppgraderes først.</p>
+annet enn <code dir="auto">/mcp</code>, eller hvis <code dir="auto">OIDC_AUDIENCE</code> mangler. Begge står
+i <code dir="auto">deploy/test/patches/</code> og <code dir="auto">deploy/prod/patches/</code>, og <code dir="auto">/mcp</code> er av der de
+mangler. Det krever regnid v0.1.7 eller nyere.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="3-selskapsadministrator-lages-ikke-her">3. Selskapsadministrator lages ikke her</h3><a class="sl-anchor-link" href="#3-selskapsadministrator-lages-ikke-her"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Selskapsadministrator lages ikke her”</span></a></div>
 <p>Den kommer av seg selv: den som onboarder et selskap fra
 Enhetsregisteret blir dets administrator (docs/marketplace.md).
