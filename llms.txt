@@ -8,7 +8,7 @@ regnmed er laget av BogenTech AS (https://www.bogentech.no). Produktsiden er htt
 
 - [Kom i gang](https://docs.regnmed.no/brukerveiledning/kom-i-gang/): Logg inn, velg riktig rute, opprett selskapet fra Enhetsregisteret og finn fram i portalen.
 - [Første faktura](https://docs.regnmed.no/brukerveiledning/forste-faktura/): Fra tom portal til en utstedt, sendt faktura, steg for steg.
-- [Fakturering](https://docs.regnmed.no/brukerveiledning/fakturering/): Kundereskontro, kreditnota, repeterende faktura, tilbud og ordre, PDF og EHF, e-postutsendelse, KID og faktura i valuta.
+- [Fakturering](https://docs.regnmed.no/brukerveiledning/fakturering/): Kreditnota, repeterende faktura, samlefakturering, rabatt, forskudd, tap på krav, logo, engelske fakturaer, tilbud og ordre, PDF og EHF, KID og valuta.
 - [Purring og betalingsoppfølging](https://docs.regnmed.no/brukerveiledning/purring/): Forfalte fakturaer, purretrappen, gebyr og forsinkelsesrente, og hvor regnmed stopper.
 - [Bilag og innboks](https://docs.regnmed.no/brukerveiledning/bilag-og-innboks/): Fra kvittering og leverandørfaktura til bokført bilag, med bilagsforslag, e-post-inn og attestering.
 - [Hovedbok og kontoplan](https://docs.regnmed.no/brukerveiledning/hovedbok/): Kontoplanen, drill-down per konto, manuell bilagsføring og hvorfor bokførte bilag aldri endres.
