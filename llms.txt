@@ -26,7 +26,7 @@ regnmed er laget av BogenTech AS (https://www.bogentech.no). Produktsiden er htt
 - [Tilgang og roller](https://docs.regnmed.no/brukerveiledning/tilgang-og-roller/): Hvem som kan gjøre hva i selskapet ditt, hvordan du inviterer folk, lager egne roller, og hva «ingen tilgang» betyr.
 - [For regnskapsførere og byråer](https://docs.regnmed.no/brukerveiledning/for-regnskapsforere/): Registrere byrået, få autorisasjonen verifisert, ta imot oppdrag og slippe inn medarbeidere.
 - [For revisorer](https://docs.regnmed.no/brukerveiledning/for-revisorer/): Skrivebeskyttet tilgang, verifikasjonsrapporten og hvordan du etterprøver regnskapet uten å stole på regnmed.
-- [Migrering fra et annet system](https://docs.regnmed.no/brukerveiledning/migrering/): Flytt regnskapet fra Tripletex, Fiken, Visma, Conta og andre med SAF-T, kontakter og åpne poster.
+- [Migrering fra et annet system](https://docs.regnmed.no/brukerveiledning/migrering/): Flytt regnskapet fra Tripletex, Fiken, Visma, Conta og andre med SAF-T, kontakter, produkter og åpne poster.
 - [Abonnement og priser](https://docs.regnmed.no/brukerveiledning/abonnement-og-priser/): Hva regnmed koster, hvordan prøvetid og frist virker, og hvorfor et utløpt abonnement aldri tar regnskapet ditt som gissel.
 - [Ta med data og avslutte](https://docs.regnmed.no/brukerveiledning/ta-med-data-og-avslutte/): Last ned alt selskapet har i regnmed i én fil, og avslutt selskapet når du slutter.
 - [Ta med din egen AI-agent](https://docs.regnmed.no/brukerveiledning/ai-agent/): La din egen AI-modell arbeide som ansatt eller regnskapsfører i selskapet, med samme rettigheter og samme sporbarhet som et menneske.
