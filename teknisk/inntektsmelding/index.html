@@ -359,7 +359,7 @@ bilag 1) lister kategorien. Se §6 for hvordan regnmed holder dem små.</li>
 </tr>
 <tr>
 <td>Refusjon</td>
-<td><strong>Felt i skjemaet</strong>, forhåndsutfylt med avtalt månedslønn. Om selskapet betaler lønn under sykefraværet er en avgjørelse per ansatt. Hverken kravet eller Navs utbetaling bokføres (egen sak, §4)</td>
+<td><strong>Felt i skjemaet</strong>, forhåndsutfylt med avtalt månedslønn. Om selskapet betaler lønn under sykefraværet er en avgjørelse per ansatt. Kravet og Navs utbetaling bokføres (§8)</td>
 </tr>
 <tr>
 <td>Naturalytelser</td>
@@ -941,6 +941,18 @@ summerer til beløpet Nav oppgir. Grunnen siterer aldri en linje, som
 bærer fødselsnummer. Portalen viser den med rødt, og en person
 bokfører den for hånd.</li>
 </ul>
+<p><strong>Krav mot utbetaling per ansatt.</strong> 1576 er én sum for selskapet, så en
+rest der sier ikke hvem den gjelder. <code dir="auto">regnmed-db::nav_settlement::by_employee</code>
+setter derfor kravene opp mot sykepengelinjene i de bokførte rapportene,
+koblet på fødselsnummeret i forespørselen og i Navs fil. Summen av krav
+minus utbetalt er alltid det kravene og rapportene har latt stå på 1576.
+To rader kan mangle navn: en utbetaling for noen som ikke er registrert som
+ansatt, og det som ble gjort opp samlet etter et bytte til
+utbetalingsgrunnlag («ikke fordelt»). Portalen viser også saldoen på 1576
+og sier fra når den er en annen, for eksempel fordi noen har ført en
+differanse bort for hånd. Tallene ligger i <code dir="auto">refusjon.per_ansatt</code> og
+<code dir="auto">refusjon.saldo_ore</code> på <code dir="auto">GET /companies/{id}/payroll/sick-pay</code>, bak
+<code dir="auto">LONN_SYKEPENGER_LES</code>; fødselsnummeret forlater aldri serveren.</p>
 <p><strong>Vannmerket er Navs id.</strong> Neste henting spør etter id over den høyeste
 som er lagret, og rapportene behandles i stigende rekkefølge. Hver
 rapport blir lagret, bokført eller ikke, så én rapport som ikke kan
@@ -957,7 +969,8 @@ byte for byte med rettigheten og ikke av en revisor, og at neste henting
 bare spør etter nyere id-er. Den ser en rapport som ikke summerer, bli
 lagret som <code dir="auto">refused</code> uten navn eller fødselsnummer i grunnen, og en
 rapport etter bytte til utbetalingsgrunnlag gjøre opp det som stod åpent
-på 1576.</p>
+på 1576. Til slutt betaler Nav for en person uten krav, og testen ser at
+oppstillingen per ansatt skiller de tre radene og summerer til saldoen.</p>
 <p>I Navs testmiljø finnes en rapport bare når Nav har laget den for
 organisasjonen.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/BogenTech/regnmed/edit/main/docs/inntektsmelding.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Rediger side</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/teknisk/hovedbok/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Forrige<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Hovedbok: kontoplan og manuell bilagsføring</span></span></a><a href="/teknisk/integrations/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Neste<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Maskin-tilgang til API-et</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
