@@ -1369,16 +1369,23 @@ Alle tre veiene i §2 er avgrenset til ett selskap i selve datamodellen —
 <code dir="auto">company_member</code>, <code dir="auto">engagement</code> og <code dir="auto">integration_grant</code> bærer hver sin
 <code dir="auto">company_id</code>, og tilgangsoppslaget (<code dir="auto">company_access_for_person</code> i
 tenancy.rs) kjenner ingen jokertegn. Plattformrollene i neste avsnitt
-går ikke gjennom det oppslaget og gir <strong>ingen</strong> selskabstilgang: bilag,
-saldoer, rapporter og reskontroposter er utenfor rekkevidde for enhver
-leverandørrolle.</p>
+går ikke gjennom det oppslaget og gir <strong>ingen</strong> selskabstilgang alene:
+bilag, saldoer, rapporter og reskontroposter er utenfor rekkevidde for
+enhver leverandørrolle.</p>
+<p><strong>Revidert 2026-12-26 (brukerbeslutning).</strong> Fram til da var regelen at
+det ikke skulle finnes noen leverandørvei inn i et regnskap i det hele
+tatt. Den er endret: BogenTechs egne folk skal kunne åpne <strong>støttetilgang</strong>
+til ett selskap, med begrunnelse, i høyst et døgn, og kunden får alltid
+vite det. Kunder som står fast, klarer ikke alltid å invitere noen selv.
+Se «Støttetilgang» nedenfor.</p>
 <p>Det ble besluttet i #57, og begrunnelsen er produktets egen
 tillitshistorie: hovedboken selges som etterprøvbar («ikke stol på oss —
 kontrollér»), og en global administrator er nøyaktig den bakveien vi
 selger fraværet av. En revisor som spør «hvem hos leverandøren kan lese
-klientens regnskap?» skal få svaret <em>ingen</em> — og takket være
-forankringen (docs/anchoring.md) er også den påstanden kontrollerbar i
-den delen som betyr mest: en omskrevet hovedbok kan bevises, uansett
+klientens regnskap?» skal få svaret <em>ingen, i kraft av rollen sin alene</em>,
+og når støttetilgang er åpnet: <em>den som har åpnet den, og her er hvem,
+når, hvorfor og hva de gjorde</em>. Takket være forankringen (docs/anchoring.md) er
+påstanden kontrollerbar i den delen som betyr mest: en omskrevet hovedbok kan bevises, uansett
 hvem som skrev.</p>
 <p>Avgjørelsen er festet i test, ikke bare i tekst:
 <code dir="auto">an_admin_crosses_no_company_boundary</code> i <code dir="auto">tests/grupper/access.rs</code> viser at den
@@ -1396,8 +1403,7 @@ plattformrolle når <strong>administrative stamdata på tvers av selskaper og
 byråer</strong> — personer, medlemskap, invitasjoner-i-praksis (tildeling av
 medlemskap) og kunderegistre — og ingenting i noen hovedbok. Alt den
 kan ligger under <code dir="auto">/platform/*</code> på sin egen sub-router
-(<code dir="auto">regnmed-api::platform</code>); tilgangsvakten <code dir="auto">access::require</code> og
-tenancy-oppslaget er uendret.</p>
+(<code dir="auto">regnmed-api::platform</code>); tenancy-oppslaget er uendret.</p>
 <p>To roller, lagret i <code dir="auto">platform_member</code> (migrasjon 0049):</p>
 <ul>
 <li><strong><code dir="auto">support</code></strong> ser selskaper, byråer og brukere med tilknytninger, og
@@ -1456,9 +1462,123 @@ serverer det som er listet.</li>
 <p>Identitetsdata (navn/e-post) eies av IdP-en og speiles hit ved
 innlogging — regnmed redigerer dem aldri (neste innlogging ville
 overskrevet), konsollen lenker til utstederen i stedet
-(BogenTech/regnid#1). Sperregrensene består uendret: ingen
-plattformrolle når noen hovedbok, og alle kallene over går gjennom samme
-loggede <code dir="auto">vakt</code>.</p>
+(BogenTech/regnid#1). Ingen av kallene over når noen hovedbok, og alle
+går gjennom samme loggede <code dir="auto">vakt</code>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="støttetilgang">Støttetilgang</h4><a class="sl-anchor-link" href="#støttetilgang"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Støttetilgang”</span></a></div>
+<p>Hvordan en i BogenTech kommer inn i ett selskaps regnskap for å hjelpe.
+Det er ikke et medlemskap: tilgangsoppslaget i <code dir="auto">tenancy.rs</code>, oppdrag,
+meldinger og byråenes klientliste kjenner den ikke. Bare tilgangsvakten
+<code dir="auto">access::require</code> gjør det, etter at det vanlige oppslaget ikke fant noe.</p>
+<p><strong>Den gjelder alle selskaper</strong> og er ikke knyttet til hvilken
+vilkårsversjon selskapet har godtatt. Kundevilkårene §4.4 beskriver den.</p>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Håndhevet i</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Krever aktiv plattformrolle og skriftlig begrunnelse</td>
+<td><code dir="auto">support_access::open</code>, og tabellens <code dir="auto">check</code> på begrunnelsen</td>
+</tr>
+<tr>
+<td>Ett selskap, høyst 24 timer</td>
+<td>tabellens <code dir="auto">check</code>; utløpet regnes per forespørsel, det finnes ingen jobb som må huske å stenge</td>
+</tr>
+<tr>
+<td>Starter med lesing, uten lønn</td>
+<td><code dir="auto">access::support_rights</code></td>
+</tr>
+<tr>
+<td>Endringer og lønn slås på hver for seg, bare med hvem hos kunden som ba om det, og når. En telefonsamtale holder</td>
+<td><code dir="auto">support_access::extend</code>, og tabellens <code dir="auto">check</code></td>
+</tr>
+<tr>
+<td>Kunden kan avslutte når som helst, og det virker på neste kall. Det gjør også en tilbakekalt plattformrolle</td>
+<td><code dir="auto">support_access::end</code>; <code dir="auto">active_for</code> spørres på hver forespørsel</td>
+</tr>
+<tr>
+<td>Ingen bruk uten logg: raden skrives før forespørselen behandles, og feiler den, feiler forespørselen</td>
+<td><code dir="auto">AuthPerson</code> i <code dir="auto">auth.rs</code>. Vakten ser bare tilgangen <code dir="auto">AuthPerson</code> la fram etter loggingen, så et endepunkt kan ikke glemme den</td>
+</tr>
+<tr>
+<td>Det som blir gjort, står som «BogenTech støtte (navn)» på bilag og i sporene</td>
+<td><code dir="auto">AuthPerson::display</code></td>
+</tr>
+<tr>
+<td>Kunden får e-post om åpning og hver utvidelse</td>
+<td>raden i <code dir="auto">access_notice</code> skrives i samme transaksjon som tilgangen</td>
+</tr>
+</tbody>
+</table>
+<p>Alt dette er <strong>alltid kundens eget</strong>, også med endringer og lønn slått på:
+medlemmer, roller, oppdrag, integrasjoner, firmaopplysninger, avslutning av
+selskapet og avtalen med oss; attestering, godkjenning av betalinger og
+utlegg; innsending til myndighetene (mva-melding, årsregnskap,
+skattemelding, a-melding, aksjonærregisteroppgave, oppgave over betalinger
+til selvstendig næringsdrivende); og alt om sykefravær. Lønnskjøring og
+aksjeeierbok følger med fordi de samme rettighetene også sender inn.
+Attesteringsregler, periodelås og den uforanderlige hovedboken gjelder for
+støtte som for alle andre.</p>
+<p><strong>E-posten</strong> går til selskapets administratorer (ikke den varselet handler
+om), ellers til selskapets egen adresse. API-et sender med en gang, og
+<code dir="auto">regnmed work</code> prøver igjen til den er sendt (docs/jobs.md). Det som ikke er
+sendt, står med årsaken i plattformkonsollens oversikt, også når ingen har
+en adresse.</p>
+<p><strong>Selskapets administratorer ser</strong> hvem som er inne nå øverst på hver side, og under
+Administrasjon → Brukere og roller hver tilgang med begrunnelse,
+utvidelser og hvert kall. Radene følger med når selskapet tar ut dataene
+sine.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="ingen-kan-gi-seg-selv-tilgang">Ingen kan gi seg selv tilgang</h4><a class="sl-anchor-link" href="#ingen-kan-gi-seg-selv-tilgang"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ingen kan gi seg selv tilgang”</span></a></div>
+<p>En plattformrolle kan tildele medlemskap, og et medlemskap åpner
+hovedboken. Derfor avvises den som utfører kallet som mottaker, for
+begge roller og på alle veiene som kan gi tilgang:</p>
+<table>
+<thead>
+<tr>
+<th>Vei</th>
+<th>Håndhevet i</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nytt medlemskap eller ny rolle i et selskap</td>
+<td><code dir="auto">platform::platform_assign_company</code></td>
+</tr>
+<tr>
+<td>Nytt medlemskap eller ny rolle i et byrå (åpner alle byråets klienter)</td>
+<td><code dir="auto">platform::platform_assign_firm</code></td>
+</tr>
+<tr>
+<td>Gjenoppretting av eget deaktivert medlemskap</td>
+<td><code dir="auto">members::set_active</code> når kilden er <code dir="auto">plattform</code></td>
+</tr>
+<tr>
+<td>Plattformrolle til seg selv, også forlengelse av egen utløpsdato</td>
+<td><code dir="auto">platform::grant_platform_role</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sperren ligger i databaselaget, før noe skrives, og forsøket står
+likevel i <code dir="auto">platform_access_log</code>. En systemadmin kan fortsatt fjerne sin
+egen tilgang. Er det bare én systemadmin, må rollen fornyes med
+<code dir="auto">regnmed platform-grant</code>, altså av en med driftstilgang.</p>
+<p>De tre første veiene avviser også <strong>enhver annen med en aktiv
+plattformrolle</strong> (<code dir="auto">platform::refuse_staff</code>): et vanlig medlemskap har
+verken begrunnelse eller utløp, så BogenTechs folk kommer inn med
+støttetilgang eller kundens egen invitasjon, ikke fordi en kollega
+tildelte dem det.
+Tildeling kan heller ikke gjøre den siste administratoren til noe annet.</p>
+<p>Tildeling til alle andre varsles på e-post til administratorene i selskapet
+eller byrået, på samme måte som støttetilgang.</p>
+<p><strong>Det sperren ikke dekker:</strong> mottakeren godkjennes ikke av selskapet eller
+byrået først, men de får e-posten, ser det i sin egen endringslogg
+(<code dir="auto">kilde = 'plattform'</code>) og under Leverandørtilgang, og kan trekke
+tilgangen samme dag. Et byråmedlemskap varsles bare til <strong>byrået</strong>:
+byråets klienter ser personen i medlemslisten sin. Og får noen en
+plattformrolle <em>etter</em> at de fikk et medlemskap, blir medlemskapet stående.</p>
 <p>Kravene fra #57 er håndhevet strukturelt, ikke i rutiner:</p>
 <ol>
 <li><strong>Logget.</strong> <code dir="auto">vakt</code>-middlewaren omslutter hele sub-routeren: token →
@@ -1487,9 +1607,10 @@ integrasjonsidentitet avvises både ved tildeling og i vakten. En kundes
 tilknytning til sitt selskap er for øvrig <strong>fast</strong>: part-id-en er del av
 hasjkjeden, så det finnes bevisst ingen funksjon som flytter en kunde
 mellom selskaper.</p>
-<p><strong>Støtteveien via kunden består</strong> og er fortsatt førstevalget der den
-strekker til: en <strong>invitasjon</strong> (§7) med den minste rollen som holder,
-eller et <strong>oppdrag</strong> til et byrå — synlig, logget, trekkbar samme dag.
+<p><strong>Støtteveien via kunden består</strong> ved siden av støttetilgangen: en
+<strong>invitasjon</strong> (§7) med den minste rollen som holder, eller et <strong>oppdrag</strong>
+til et byrå — synlig, logget, trekkbar samme dag. Inviterer kunden selv en
+av oss, gjelder tilgangen kunden gir (kundevilkårene §4.4).
 Plattformrollen finnes for det invitasjonen ikke dekker (feiladresserte
 invitasjoner, låste medlemskap, onboarding-hjelp), og prisen for den er
 betalt i punktene over: den er logget, synlig og tidsbegrenset, bygget
@@ -1740,7 +1861,11 @@ annet som fanger.</p>
 </tr>
 <tr>
 <td><code dir="auto">tests/grupper/plattform.rs</code></td>
-<td>Plattformgrensen (§8) begge veier: en selskapsadmin er fremmed for <code dir="auto">/platform</code>, en plattform-systemadmin får 404 på hovedbok/stamdata/administrasjon i ethvert selskap; hvert kall logges (også avviste) og loggen leses av selskapets admin men ikke av <code dir="auto">les</code>; support får ikke kunderegistre, medlemsendringer eller plattformadministrasjon; tilbakekalling virker på neste forespørsel; tildelinger står med <code dir="auto">kilde='plattform'</code> i selskapets egen logg</td>
+<td>Plattformgrensen (§8) begge veier: en selskapsadmin er fremmed for <code dir="auto">/platform</code>, en plattform-systemadmin får 404 på hovedbok/stamdata/administrasjon i ethvert selskap; hvert kall logges (også avviste) og loggen leses av selskapets admin men ikke av <code dir="auto">les</code>; support får ikke kunderegistre, medlemsendringer eller plattformadministrasjon; tilbakekalling virker på neste forespørsel; tildelinger står med <code dir="auto">kilde='plattform'</code> i selskapets egen logg; ingen plattformrolle kan gi seg selv medlemskap, ny rolle, gjenopprettet tilgang eller forlenget plattformrolle; ingen med plattformrolle kan bli tildelt et medlemskap av en annen, tildelinger varsles, og siste administrator kan ikke tildeles bort</td>
+</tr>
+<tr>
+<td><code dir="auto">tests/grupper/support_access.rs</code></td>
+<td>Støttetilgang (§8): åpner for ethvert selskap, også uten godtatte vilkår; ett selskap, lesing uten lønn, én om gangen; endringer og lønn krever hvem og når; bilaget sier BogenTech; tilgangsstyring og innsending forblir stengt; utløp, kundens avslutning og tilbakekalt rolle virker på neste kall; en forespørsel som ikke kan logges, avvises</td>
 </tr>
 <tr>
 <td><code dir="auto">tests/grupper/matrix.rs</code></td>
