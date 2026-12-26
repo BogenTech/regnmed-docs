@@ -699,7 +699,7 @@ bare prosent i v1. En kronerabatt kan føres som en negativ linje.</li>
 </tr>
 <tr>
 <td><code dir="auto">POST /companies/{id}/invoices/{iid}/payments</code></td>
-<td>record a payment by hand (<code dir="auto">dato</code>, <code dir="auto">belop_ore</code>, <code dir="auto">konto</code> 19xx, default 1920): one voucher money-account / receivable WITH the party, matched against the invoice in the same transaction under the party’s reskontro lock. Requires <code dir="auto">FAKTURA_SKRIV</code> and <code dir="auto">BILAG_BOKFOR</code>; refuses more than is open, a date in the future, a non-19xx account, a kreditnota and a currency invoice (settled from Bank, where the agio is posted); the attestation policy governs it like any manual voucher</td>
+<td>record a payment by hand (<code dir="auto">dato</code>, <code dir="auto">belop_ore</code>, <code dir="auto">konto</code> 19xx, default 1920): one voucher money-account / receivable WITH the party, matched against the invoice in the same transaction under the party’s reskontro lock. Requires <code dir="auto">FAKTURA_SKRIV</code> and <code dir="auto">BILAG_BOKFOR</code>; refuses more than is open, a date in the future, a non-19xx account and a kreditnota; a currency invoice also needs <code dir="auto">valuta_cent</code>, and the exchange difference is posted in the same transaction (docs/valuta.md); <code dir="auto">?preview=true</code> answers the result and posts nothing; the attestation policy governs it like any manual voucher</td>
 </tr>
 <tr>
 <td><code dir="auto">GET /companies/{id}/quotes/{qid}</code></td>
