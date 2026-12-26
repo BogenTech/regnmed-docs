@@ -74,6 +74,9 @@ RS256-tokens mot en konfigurert issuer/JWKS
 baker aldri inn detaljer om én bestemt IdP; enhver spec-følgende issuer
 virker. Konfig: <code dir="auto">OIDC_ISSUER</code>, valgfri <code dir="auto">OIDC_AUDIENCE</code>, <code dir="auto">OIDC_JWKS_FILE</code>
 (utvikling/test: statisk JWKS, signaturen valideres like fullt).</p>
+<p><code dir="auto">/mcp</code> har sin egen mottaker (<code dir="auto">MCP_RESOURCE_URL</code>), og de to utelukker
+hverandre: et token for den ene avvises av den andre
+(<a href="/teknisk/agent/">agent.md</a>, «Koble til agenten din»).</p>
 <p>Avvist med 401, dekket av tester: manglende og oppdiktede tokens, tokens
 signert med feil nøkkel, utløpte tokens, feil audience.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="2-aktørene">2. Aktørene</h2><a class="sl-anchor-link" href="#2-aktørene"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “2. Aktørene”</span></a></div>
@@ -83,6 +86,9 @@ person med <code dir="auto">kind='integrasjon'</code> — nettopp for at tilgang
 attribusjon og revisjonsspor skal være identiske for robot og menneske.</p>
 <p>Tre veier inn til et selskap:</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">person ──── company_member ─────────────────────────► selskap   («direkte»)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">│</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">├─────── firm_member ──► byrå ── oppdrag ────────► selskap   (byrånavnet)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">│</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">└─────── integration_grant ──────────────────────► selskap   («integrasjon»)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="person ──── company_member ─────────────────────────► selskap   («direkte»)   │   ├─────── firm_member ──► byrå ── oppdrag ────────► selskap   (byrånavnet)   │   └─────── integration_grant ──────────────────────► selskap   («integrasjon»)"><div></div></button></div></figure></div>
+<p>En <strong>personlig agent</strong> (migrasjon 0155) har ingen fjerde vei. Den følger alle
+veiene til personen den handler for, under navnet «agent», minus selskapene
+som har slått personlige agenter av.</p>
 <ul>
 <li>Et <strong>oppdrag</strong> er den kontraktsfestede relasjonen mellom et
 regnskaps-/revisjonsbyrå og en klient, med omfang og gyldighet.
@@ -1602,13 +1608,17 @@ kommer til senere og for rader som ble skrevet før den fantes.
 <code dir="auto">right_slugs</code> filtrerer det samme, så <code dir="auto">/me</code> ikke lover en maskin
 knapper som kommer til å feile.</p>
 <p><code dir="auto">machine</code> er sann når minst én av veiene inn til selskapet er et
-<code dir="auto">integration_grant</code> (<code dir="auto">via = 'integrasjon'</code> fra
+<code dir="auto">integration_grant</code> eller en personlig agent (<code dir="auto">via = 'integrasjon'</code> eller
+<code dir="auto">'agent'</code> fra
 <code dir="auto">company_access_for_person</code> — samme spørring, ingen ekstra kostnad på
 forespørselsveien).</p>
 <p><code dir="auto">kan_delegeres</code> nekter <code dir="auto">MEDLEM_ADMIN</code>, <code dir="auto">OPPDRAG_ADMIN</code>,
 <code dir="auto">INTEGRASJON_ADMIN</code>, <code dir="auto">SELSKAP_ADMIN</code>, <code dir="auto">MVA_SEND</code>, <code dir="auto">ARSREGNSKAP_SEND</code> og
 <code dir="auto">SKATTEMELDING_SEND</code>. Taket er ingen egen
 rettighet, det ligger oppå dem som finnes.</p>
+<p>En personlig agent mangler i tillegg <code dir="auto">BETALING_GODKJENN</code>, <code dir="auto">UTLEGG_GODKJENN</code>,
+<code dir="auto">ATTESTERING_UTFOR</code> og <code dir="auto">ATTESTERING_ADMIN</code> (<code dir="auto">Access::withheld</code>). Den har personens roller, også
+når personen er administrator, og en godkjenning skal være et menneskes.</p>
 <p>Festet i <code dir="auto">tests/grupper/integrasjon.rs</code>
 (<code dir="auto">an_agent_with_admin_may_migrate_but_never_widen_access</code>), <strong>sett
 feile</strong>: uten filteret inviterer roboten medlemmer inn i selskapet.</p>

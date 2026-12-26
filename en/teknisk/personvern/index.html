@@ -137,6 +137,14 @@ Et enkeltpersonforetaks skattemelding er innehaverens egen og adresseres med
 innehaverens fødselsnummer fra ID-porten-innloggingen. Det ligger bare
 kryptert, og bare til innsendingen er opprettet i Altinn
 (<a href="/teknisk/skattemelding/">skattemelding.md</a>, «Enkeltpersonforetak»).</p>
+<p><strong>Når noen kobler til sin egen agent</strong> (Claude, ChatGPT og lignende,
+<a href="/teknisk/agent/">agent.md</a>), sendes det agenten henter, til leverandøren av den.
+Det kan være alt personen selv har tilgang til, også lønn og kundenes navn.
+Leverandøren er selskapets valg og selskapets databehandler, ikke vår
+underdatabehandler (kundevilkårene punkt 2.6 og databehandleravtalen
+punkt 8). Selskapet kan slå det av for alle. Vi lagrer hvem som koblet til
+hvilket program, antall kall per dag og hvilke endringer det gjorde
+(<code dir="auto">integration</code>, <code dir="auto">integration_usage</code>, <code dir="auto">integration_call</code>), aldri samtalen.</p>
 <p>Alt lagres i EØS. Underdatabehandlerne står i databehandleravtalen punkt 8,
 blant dem Recommand, aksesspunktet for e-faktura; deres egne
 underleverandører kan behandle begrensede opplysninger utenfor EØS

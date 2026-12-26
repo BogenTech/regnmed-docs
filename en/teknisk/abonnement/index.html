@@ -461,7 +461,9 @@ integrasjoner/agenter har en hard grense</strong>: en ny ansatt eller et nytt
 integrasjonsgrant over grensen avvises med en melding som navngir pakken
 (<code dir="auto">plans::ensure_room</code>, kjørt i samme transaksjon som innsettingen, etter en lås på
 selskapsraden, så to samtidige forespørsler ikke begge tar siste plass). Grensene
-leses fra pakken selskapet har dekning på i dag. <strong>Prøveperioden og selskaper uten
+leses fra pakken selskapet har dekning på i dag. <strong>Personlige agenter teller ikke</strong>
+(brukerbeslutning 2026-12-26): de har ingen tilgang selskapet har gitt dem, bare
+personens egen (docs/agent.md). <strong>Prøveperioden og selskaper uten
 dekning har ingen grenser</strong>, og de gamle pakkene <code dir="auto">basis</code> og <code dir="auto">standard</code> har heller
 ingen, så eksisterende kunder merker ingenting (grandfathering).</li>
 <li><strong>Pakkebytte</strong>: <code dir="auto">POST …/subscription/change</code> (selskapsadmin). En <strong>oppgradering</strong>

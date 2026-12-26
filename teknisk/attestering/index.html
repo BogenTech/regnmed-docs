@@ -137,6 +137,18 @@ auditerte handlinger); dette gjør det til en regel.</li>
 sitt eget krav. Selvgodkjenning var uttrykkelig tillatt i #42 v1 —
 attestering legger seg oppå, som planlagt.</li>
 </ol>
+<p>En <strong>personlig agent</strong> og mennesket den handler for er samme person i alle
+reglene (<code dir="auto">principal_of</code>): du kan ikke godkjenne det din egen agent laget, og
+agenten kan ikke bokføre det du attesterte. Selv godkjenner den aldri. Og med
+<code dir="auto">krev_for_maskin</code> nektes en integrasjon å bokføre uten dokument, uansett
+beløp: manuelt bilag, bank, innbetaling, forskudd, tap, eiertransaksjon,
+dagsoppgjør, periodisering, årsavslutning og motpostering
+(<code dir="auto">refuse_machine_posting</code>). Det finnes ikke noe dokument å attestere.
+Fakturaer har sitt eget dokument og berøres ikke.
+Regelen gjelder <strong>ikke</strong> det som har en egen rettighet og bokføres av en egen
+rutine: lønn, avskrivning og avhending, kursregulering, varetelling, utbytte,
+utbetaling og import.
+Vil selskapet stoppe en maskin der, lar det være å gi den rettigheten.</p>
 <p>Grensen måles på <strong>debetsummen i bilagsutkastet</strong>, ikke på dokumentets
 størrelse eller noe lagret felt: kontrollen gjelder beløpet som faktisk
 bokføres.</p>
