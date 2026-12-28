@@ -351,7 +351,11 @@ til å lese dem. Høyst fire vises samtidig.</li>
 <li><strong>Dialoger.</strong> Felles dialog (<code dir="auto">lib/dialog.svelte.js</code>) navngir seg selv
 etter tittelen (<code dir="auto">aria-labelledby</code>), og hvert felt har en ekte <code dir="auto">&lt;label&gt;</code>
 (et spørsmål uten egen etikett får dialogtittelen som navn). Før var
-ingen felt i noen dialog navngitt for skjermlesere.</li>
+ingen felt i noen dialog navngitt for skjermlesere.
+Et spørsmål hører til siden som stilte det: endres adressen mens det
+står åpent (Tilbake, et bokmerke), lukkes det som om du svarte Avbryt.
+Før ble det stående over den nye siden, og OK utførte den gamle
+handlingen.</li>
 <li><strong>Oppstart.</strong> Svarer ikke serveren (<code dir="auto">/portal-config</code>), sier portalen
 det med «Prøv igjen» i stedet for å snurre for alltid.</li>
 <li><strong>Feilgrense</strong> (<code dir="auto">components/Feilgrense.svelte</code>, #109). Et unntak mens
