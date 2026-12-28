@@ -159,7 +159,7 @@ avvises høyt, aldri gjettet. Ren beregning i
 <ul>
 <li>beløp = km × sats</li>
 <li>trekkfri del = km × trekkfri sats (aldri over beløpet)</li>
-<li><strong>trekkpliktig del</strong> = differansen (2026: 1,80 kr/km)</li>
+<li><strong>trekkpliktig del</strong> = differansen (2026: 1,80 kr/km, 2027: 2,21 kr/km)</li>
 </ul>
 <p>Godkjenning posterer hele beløpet (debet 7100 bilgodtgjørelse som
 standard) mot mellomregning; bilagslinjen bærer km og sats. Utbetalingen
@@ -208,6 +208,7 @@ OpenRouteService ikke brukes opp av den som blar i krav.</p>
 <th>Kjøretøy</th>
 <th>Satsdomene</th>
 <th>2026, øre/km (stat / trekkfri)</th>
+<th>2027</th>
 </tr>
 </thead>
 <tbody>
@@ -215,37 +216,44 @@ OpenRouteService ikke brukes opp av den som blar i krav.</p>
 <td>Bil, også utslippsfri</td>
 <td><code dir="auto">km_godtgjorelse</code></td>
 <td>530 / 350</td>
+<td>571 / 350</td>
 </tr>
 <tr>
 <td>Motorsykkel over 125 ccm</td>
 <td><code dir="auto">km_godtgjorelse_motorsykkel</code></td>
 <td>295 / 295</td>
+<td>uendret</td>
 </tr>
 <tr>
 <td>Moped, motorsykkel til og med 125 ccm</td>
 <td><code dir="auto">km_godtgjorelse_moped</code></td>
 <td>200 / 200</td>
+<td>uendret</td>
 </tr>
 <tr>
 <td>Snøscooter og ATV</td>
 <td><code dir="auto">km_godtgjorelse_snoscooter</code></td>
 <td>1000 / 1000</td>
+<td>uendret</td>
 </tr>
 <tr>
 <td>Båt med motor</td>
 <td><code dir="auto">km_godtgjorelse_bat</code></td>
 <td>750 / 750</td>
+<td>uendret</td>
 </tr>
 <tr>
 <td>Passasjertillegg, per passasjer</td>
 <td><code dir="auto">km_passasjertillegg</code></td>
 <td>100 / 100</td>
+<td>uendret</td>
 </tr>
 </tbody>
 </table>
 <p>Kilder: særavtale reise i Norge 2026–2027 §§ 2–3 og Skatteetatens
-satser for bilgodtgjørelse 2026 (hentet 2026-11-13; hver rad bærer sin
-kilde i satsregisteret). En bil betales likt uansett drivstoff; at den
+satser for bilgodtgjørelse 2026 (hentet 2026-11-13). For 2027: PM-2026-11 og
+satsforskriften 2027 § 4 (hentet 2026-12-27). Hver rad bærer sin kilde i
+satsregisteret. En bil betales likt uansett drivstoff; at den
 er utslippsfri lagres fordi bompengene ikke er like. Beløp =
 km × (sats + passasjerer × tillegg), trekkfri del tilsvarende — ren
 beregning i <code dir="auto">regnmed-core::expenses::trip_allowance</code>. Tillegg for
@@ -288,7 +296,8 @@ og portalen spør den (<code dir="auto">…/reise/days</code>) i stedet for å t
 <p><strong>To sett satser møtes på hvert døgn:</strong></p>
 <ul>
 <li>
-<p><strong>Trekkfritt</strong> (satsforskriften 2026, FOR-2025-11-07-2216 §§ 2–3) er
+<p><strong>Trekkfritt</strong> (satsforskriften §§ 2–3: FOR-2025-11-07-2216 for 2026,
+FOR-2026-11-18-2405 for 2027) er
 det som kan betales uten skattetrekk og arbeidsgiveravgift — og det er
 det <strong>samme i Norge og i utlandet</strong>:</p>
 <table>
@@ -296,6 +305,7 @@ det <strong>samme i Norge og i utlandet</strong>:</p>
 <tr>
 <th></th>
 <th>2026</th>
+<th>2027</th>
 <th>Satsdomene</th>
 </tr>
 </thead>
@@ -303,30 +313,36 @@ det <strong>samme i Norge og i utlandet</strong>:</p>
 <tr>
 <td>Overnatting på hotell, per døgn</td>
 <td>693 kr</td>
+<td>712 kr</td>
 <td><code dir="auto">diett_hotell_trekkfri</code></td>
 </tr>
 <tr>
 <td>Pensjonat, brakke, hybel uten kjøkken</td>
+<td>400 kr</td>
 <td>400 kr</td>
 <td><code dir="auto">diett_pensjonat_trekkfri</code></td>
 </tr>
 <tr>
 <td>Privat, hybel med kjøkken</td>
 <td>107 kr</td>
+<td>110 kr</td>
 <td><code dir="auto">diett_privat_trekkfri</code></td>
 </tr>
 <tr>
 <td>Dagreise 6–12 timer</td>
+<td>200 kr</td>
 <td>200 kr</td>
 <td><code dir="auto">diett_dag_6_12_trekkfri</code></td>
 </tr>
 <tr>
 <td>Dagreise over 12 timer</td>
 <td>400 kr</td>
+<td>400 kr</td>
 <td><code dir="auto">diett_dag_over_12_trekkfri</code></td>
 </tr>
 <tr>
 <td>Ulegitimert nattillegg, bare innenlands</td>
+<td>452 kr</td>
 <td>452 kr</td>
 <td><code dir="auto">nattillegg_trekkfri</code></td>
 </tr>
@@ -341,8 +357,9 @@ Firmaopplysninger, <code dir="auto">reise_satser</code>): enten de samme skattef
 <table>
 <thead>
 <tr>
-<th>Statens særavtale, 2026</th>
-<th>Norge</th>
+<th>Statens særavtale</th>
+<th>Norge 2026</th>
+<th>Norge 2027</th>
 <th>Utlandet</th>
 </tr>
 </thead>
@@ -350,27 +367,31 @@ Firmaopplysninger, <code dir="auto">reise_satser</code>): enten de samme skattef
 <tr>
 <td>Døgn med overnatting</td>
 <td>1 012 kr (<code dir="auto">diett_overnatting</code>)</td>
+<td>1 080 kr</td>
 <td>landets sats</td>
 </tr>
 <tr>
 <td>Dagreise eller påbegynt døgn, 6 til 12 timer</td>
 <td>397 kr (<code dir="auto">diett_dag_6_12</code>)</td>
+<td>422 kr</td>
 <td>halv landssats (under 12 t)</td>
 </tr>
 <tr>
 <td>Over 12 timer uten overnatting</td>
 <td>736 kr (<code dir="auto">diett_dag_over_12</code>)</td>
+<td>782 kr</td>
 <td>full landssats (fra 12 t)</td>
 </tr>
 <tr>
 <td>Nattillegg, privat overnatting</td>
 <td>452 kr (<code dir="auto">nattillegg</code>)</td>
+<td>452 kr</td>
 <td>finnes ikke</td>
 </tr>
 </tbody>
 </table>
 <p>Særavtale reise innenlands §§ 9–10 og utenfor Norge § 8. At det
-påbegynte døgnet betales etter timebåndene (397/736 i Norge, halv
+påbegynte døgnet betales etter timebåndene (397/736 kr i Norge i 2026, halv
 eller full landssats ute) er vår lesning av «etter bokstav b eller
 c» — avtalen sier ikke mer.</p>
 <p>Overskuddet over den skattefrie satsen er <strong>trekkpliktig lønn</strong> med
@@ -385,8 +406,8 @@ innsending, så en endring rører aldri et innsendt krav.</p>
 Statens frokosttrekk gjelder ikke når nattillegget betales
 (innenlands § 9 nr. 4); det trekkfrie gjør det.</p>
 <p><strong>Utlandet.</strong> Statens landssatser står i en tabell per land, og for
-noen land per by (<code dir="auto">travel_rate_abroad</code>, 171 rader fra særavtalens
-vedlegg 2026, vendored i <a href="https://github.com/BogenTech/regnmed/blob/main/docs/reise/README.md">docs/reise/</a> — med
+noen land per by (<code dir="auto">travel_rate_abroad</code>, 171 rader per år fra særavtalens
+vedlegg, 2026 og 2027, vendored i <a href="https://github.com/BogenTech/regnmed/blob/main/docs/reise/README.md">docs/reise/</a> — med
 departementets «som for»-land og regionenes «øvrige»). Satsen er i
 landets valuta og regnes om med Norges Banks kurs på døgnets dato
 («kursen … da reisen fant sted», § 15); en kurs eldre enn en uke nektes

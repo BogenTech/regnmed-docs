@@ -183,13 +183,60 @@ per nøkkel i Samarbeidsportalen (docs/secrets.md).</li>
 <li>Peppol BIS Billing 3.0: ny regelversjon? → oppdater commit og SHA-256 i
 <code dir="auto">scripts/ehf-schematron.sh</code>. Peppol slipper nye regler to ganger i året.</li>
 </ol>
+<p><strong>Utført for 2027 (lest 2026-12-27, migration 0157):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Resultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Mva</td>
+<td>uendret: 25, 15 og 12 % (<a href="https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/avgiftssatser-2027/id3173439/">avgiftssatser 2027</a>)</td>
+</tr>
+<tr>
+<td>2 Næringsspesifikasjon</td>
+<td>ingen liste for 2027 er publisert; eksport av 2027 bruker 2025–2026-listen og sier det. Skjermingsrenten for 2026 settes i januar</td>
+</tr>
+<tr>
+<td>3 SAF-T</td>
+<td>1.40 gjelder fra 1. januar og er på plass. SAF-T 2.0 kom 2026-12-14, er frivillig og uten dato for krav; ikke bygget</td>
+</tr>
+<tr>
+<td>4 Satser</td>
+<td>forsinkelsesrente 12,50 %, standardkompensasjon 420 kr, statens km-sats 5,71 kr, diett inn- og utland; inkassosats og aga uendret</td>
+</tr>
+<tr>
+<td>4 Trekktabell</td>
+<td><code dir="auto">withholding_table</code> regner 2027, sjekket mot hele den publiserte fila (<a href="/teknisk/lonn/">lonn.md</a>)</td>
+</tr>
+<tr>
+<td>5 Frister</td>
+<td>uendret: mva etter skatteforvaltningsforskriften § 8-3-10, a-meldingen den 5. (a-opplysningsforskriften § 2-1)</td>
+</tr>
+<tr>
+<td>6 RF-1086</td>
+<td>ingen ny årgang meldt på Skatteetatens SBS-side</td>
+</tr>
+<tr>
+<td>7 Maskinporten-nøkler</td>
+<td>utviklingsnøkkelen utløper 24. juli 2027 (docs/secrets.md). Nøklene i klyngene er ikke kontrollert; datoene står i Samarbeidsportalen</td>
+</tr>
+<tr>
+<td>8 Peppol BIS</td>
+<td>3.1.0, obligatorisk fra 22. februar 2027; dokumentene våre består den</td>
+</tr>
+</tbody>
+</table>
 <p>Sources to watch: Skatteetatens API-dokumentasjon og SAF-T-sider,
 statsbudsjettet (regjeringen.no), lovdata endringslover for bokførings-
 og regnskapsloven.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="open-gaps-tracked">Open gaps (tracked)</h2><a class="sl-anchor-link" href="#open-gaps-tracked"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Open gaps (tracked)”</span></a></div>
 <ul>
 <li>✅ #49 satsregister: shipped — dated <code dir="auto">sats</code> table seeded with
-verified values (forsinkelsesrente H1-2025→H2-2026,
+verified values (forsinkelsesrente H1-2025→H1-2027,
 standardkompensasjon, inkassosats/purregebyr, km-satser, terskler),
 each row carrying its legal kilde; <code dir="auto">value_on</code> lookup mirrors
 <code dir="auto">rate_on</code>; the revisjonsrapport’s “Regelverkssatser” kontroll flags
