@@ -89,7 +89,16 @@
 <p>Står fakturanumrene, KID-en eller kundens navn i bankteksten, og beløpet stemmer på øret, er fakturaene ofte fylt ut når du trykker <strong>Bokfør</strong>. Det er et forslag, så se over før du bokfører. Er det flere fakturaer som kan passe, velger du selv.</p>
 <p>Har kunden betalt for lite, retter du beløpet på fakturaen det gjelder. Resten blir stående som utestående. En faktura i utenlandsk valuta registrerer du innbetalingen på fra fakturaen.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="utbetaling-fra-vipps-stripe-eller-kortterminal">Utbetaling fra Vipps, Stripe eller kortterminal</h3><a class="sl-anchor-link" href="#utbetaling-fra-vipps-stripe-eller-kortterminal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Utbetaling fra Vipps, Stripe eller kortterminal”</span></a></div>
-<p>Betalingsleverandøren trekker ofte gebyret før pengene kommer på konto. Da er beløpet i banken lavere enn salget, og begge deler må bokføres:</p>
+<p>Betalingsleverandøren trekker ofte gebyret før pengene kommer på konto. Da er beløpet i banken lavere enn salget, og begge deler må bokføres.</p>
+<p><strong>Fra Vipps og Stripe</strong> kan regnmed lese tallene fra rapporten:</p>
+<ol>
+<li>Last ned rapporten som <strong>CSV</strong> (ikke Excel). Hos Vipps heter den «Oppgjørsrapport» og ligger under Rapporter i bedriftsportalen. Den må dekke alle dagene siden forrige utbetaling. La valget for personopplysninger stå av, for regnmed trenger ikke navnene på kundene dine. Hos Stripe heter den «Payout reconciliation», og du velger «Itemized».</li>
+<li>Trykk <strong>Bokfør</strong> på bankposten, og så <strong>Les oppgjørsrapport</strong>. Velg filen.</li>
+<li>Salg og gebyr fylles ut. Salget er det du solgte for, minus det du har betalt tilbake til kunder. Velg hva salget var, for mva-satsen står ikke i rapporten. Har du solgt med flere satser, legger du til en linje og deler beløpet.</li>
+<li>Trykk <strong>Bokfør og koble</strong>. Rapporten legges ved bilaget.</li>
+</ol>
+<p>Passer ikke rapporten med bankposten, sier regnmed hvorfor. Er salget fra en annen mva-termin eller et annet år enn dagen pengene kom, får du beskjed om det. Da skal salget føres på salgsdagen, ikke på dagen pengene kom.</p>
+<p><strong>Fra andre leverandører</strong>, for eksempel en kortterminal, skriver du tallene selv:</p>
 <ol>
 <li>Trykk <strong>Bokfør</strong> på bankposten, og så <strong>Del på flere kontoer</strong>.</li>
 <li>Skriv hele salget på den første linjen, for eksempel 1 000 kr, og velg hva det var.</li>
