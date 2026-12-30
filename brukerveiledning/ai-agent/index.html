@@ -94,12 +94,13 @@
 <li>Selskapet kan kreve at <strong>bilag en agent bokfører fra innboksen, attesteres av et menneske, uansett beløp</strong>. En annen agent kan ikke attestere. Du slår det på i attesteringspolicyen. Beløpsgrensen er feil målestokk for en maskin, for det som gjør et bilag verdt et blikk er at ingen har sett det.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="oppsett-i-portalen">Oppsett i portalen</h2><a class="sl-anchor-link" href="#oppsett-i-portalen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Oppsett i portalen”</span></a></div>
-<p>Under Administrasjon → Oppdrag og integrasjoner ligger <strong>Agenter og integrasjoner</strong>:</p>
+<p>Under Administrasjon → Brukere og roller ligger <strong>Agenter og integrasjoner</strong>:</p>
 <ol>
 <li>Trykk <strong>Ny agent</strong>. Gi agenten et navn og en rolle, og skriv eventuelle egne instrukser.</li>
 <li>Velg leverandør og modell, og legg inn API-nøkkelen du har fått fra leverandøren. Nøkkelen lagres kryptert og vises aldri igjen.</li>
 <li>Trykk <strong>Opprett</strong>. Regnmed kjører agenten, og den er klar til å få oppgaver.</li>
 </ol>
+<p><strong>Hvis nøkkelen slutter å virke</strong>, for eksempel fordi den er utløpt eller slettet, svarer agenten at leverandøren ikke godtok den. Legg inn en ny: finn agenten i samme kort, og velg <strong>Mer</strong> → <strong>Bytt modell</strong>. Gi så oppgaven på nytt.</p>
 <p>Regnskapsdata agenten trenger, sendes til leverandøren du velger. Kontroller at du har en avtale med leverandøren som dekker det.</p>
 <p>Kjører du agenten på din egen maskin, registrerer du den i stedet med klient-ID-en den logger inn med. Da ligger hemmeligheten i agentens egen konfigurasjon, ikke i regnmed.</p>
 <p><strong>Oppgaver til en agent</strong> lar deg gi agenten en oppgave i klartekst («Gi oppgaven»). Oppgaven kan ikke endres etter at den er gitt, så sporet viser hva agenten faktisk ble bedt om. En endret oppgave er en ny oppgave. Agenten svarer med et resultat, eller med et spørsmål når den er usikker. Du kan svare på spørsmålet («Svar til agenten»). Agenten kan ikke gi seg selv oppgaver, og det er det som gjør sporet verdt å lese.</p>

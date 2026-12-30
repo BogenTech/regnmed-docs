@@ -1123,6 +1123,10 @@ og workeren lar oppgaven ligge for agenten som henter sin egen kø.</p>
 <p>Sløyfen stopper etter <code dir="auto">MAX_TURNS</code> (12) og SIER at den stoppet. En sløyfe
 som ikke stopper bruker kundens penger; en agent som stille gir opp er verre
 enn en som melder fra om en vegg.</p>
+<p>Svarer leverandøren med en feil, blir oppgaven <code dir="auto">avvist</code> med grunnen som
+svar. En avvist API-nøkkel (401) forklares med vanlige ord og sier hvor en
+ny nøkkel legges inn; andre feil gjengis med leverandørens egen tekst,
+kortet til 400 tegn. Avvist er endelig, så oppgaven må gis på nytt.</p>
 <p>Modellen avslutter med en markør — <code dir="auto">FERDIG:</code>, <code dir="auto">SPØRSMÅL:</code> eller <code dir="auto">AVVIST:</code> —
 som blir statusen køen alt kjenner (#103). Workeren finner ikke opp egne.
 Tekst uten markør GJETTES IKKE: workeren sender svaret tilbake én gang med
