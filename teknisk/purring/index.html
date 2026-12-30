@@ -81,6 +81,15 @@ after forfall, actual days / 365, <strong>segmented across the halvårlige
 satser</strong> in the satsregister — each period rounded half away from
 zero, so the spesifikasjon in the document sums exactly to the total.
 A day without a covering sats fails loudly; rates are never guessed.</li>
+<li><strong>Hver dag rentebelegges én gang.</strong> Et skritt med rente krever renten fra
+dagen etter forfall, eller fra dagen etter det forrige skrittet som krevde
+rente. Den tidligere renten er alt bokført som en egen åpen post.</li>
+<li><strong>Brevet oppgir alt som skyldes.</strong> Gebyr og rente fra tidligere skritt som
+ikke er betalt, står på en egen linje («Tidligere krevd gebyr og rente») og
+er med i «Å betale». Beløpet beregnes av den åpne resten på de postene.</li>
+<li><strong>Inntektskontoene opprettes ved behov.</strong> Mangler selskapet 3950 eller
+8050, legges kontoen til i samme transaksjon som bilaget. En deaktivert
+konto blir ikke aktivert igjen, og skrittet nektes.</li>
 <li><strong>Purregebyr per inkassoforskriften §1-2</strong>: earliest 14 days after
 forfall, capped at <code dir="auto">purregebyr_maks</code> (or <code dir="auto">standardkompensasjon</code> for
 næringsdrivende skyldnere, forsinkelsesrenteloven §3a) valid on the
@@ -263,7 +272,10 @@ deterministic rendering incl. the inkassovarsel lovtekst.</li>
 over HTTP: aldersfordeling buckets, gebyrfri påminnelse posts
 nothing, purring with gebyr + rente posts one voucher and the chain
 verifies, gebyr over maks / short inkassovarsel-frist / steg tilbake
-rejected, history immutable (UPDATE rejected by trigger).</li>
+rejected, history immutable (UPDATE rejected by trigger). I et
+nyopprettet selskap uten 3950 og 8050: to skritt med rente krever hver dag
+én gang, og det andre brevet tar med det første kravet til det er betalt
+(alle tre sett feile).</li>
 <li><code dir="auto">regnmed-api/tests/grupper/auto_reminders.rs</code> — automatikken på flyttet
 klokke: av som standard, hvert steg én gang, gebyret bokført, stopp før
 inkassovarselet, hver grunn i tabellen over, omsending uten nytt gebyr,
