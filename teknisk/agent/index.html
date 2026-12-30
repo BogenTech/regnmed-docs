@@ -505,9 +505,16 @@ verktøy: en gal kobling rettes av et menneske, og et verktøy for å angre
 er et verktøy en liten modell bruker for å «rydde» i det den ikke forstår.</p>
 <p>Bokfører-prompten fikk en BANK-del, og regnskapsførerens avstemmingssteg
 nevner <code dir="auto">bank_avstemming</code>. Grensen er den samme som for innboksen: <strong>en
-banklinje er ikke et bilag.</strong> Bare gebyr og renter bokføres rett fra
-linjen (<code dir="auto">bank_bokfor_linje</code>, uten mva — samme regel som i portalen); et
+banklinje er ikke et bilag.</strong> Bare gebyr, renter og innbetalinger på
+fakturaer bokføres rett fra linjen (<code dir="auto">bank_bokfor_linje</code>, uten mva); et
 kjøp uten kvittering er et spørsmål, ikke en postering.</p>
+<p>En innbetaling kan dekke flere fakturaer: <code dir="auto">bank_bokfor_linje</code> tar <code dir="auto">linjer</code>
+med én faktura eller konto per linje, samme kropp som portalen sender
+(bank.md). API-et nekter når summen ikke er banklinjens beløp, når samme
+faktura står to ganger, og når en faktura får mer enn det som står igjen.
+Hvilke fakturaer det gjelder, er agentens vurdering, og prompten gir den
+samme regel som portalens forslag: teksten må nevne fakturaene eller
+kunden, og nøyaktig ett utvalg må gi beløpet. Ellers spør den.</p>
 <p><code dir="auto">bank_importer</code> og <code dir="auto">bank_hent</code> er trygge å gjenta: linjer som alt ligger
 på kontoen hoppes over (bank.md), så et nytt forsøk etter et tapt svar
 gir ingen kopi. Bankene begrenser antall hentinger per døgn, så
