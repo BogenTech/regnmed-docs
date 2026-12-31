@@ -92,12 +92,12 @@
 <p>Betalingsleverandøren trekker ofte gebyret før pengene kommer på konto. Da er beløpet i banken lavere enn salget, og begge deler må bokføres.</p>
 <p><strong>Fra Vipps og Stripe</strong> kan regnmed lese tallene fra rapporten:</p>
 <ol>
-<li>Last ned rapporten som <strong>CSV</strong> (ikke Excel). Hos Vipps heter den «Oppgjørsrapport» og ligger under Rapporter i bedriftsportalen. Den må dekke alle dagene siden forrige utbetaling. La valget for personopplysninger stå av, for regnmed trenger ikke navnene på kundene dine. Hos Stripe heter den «Payout reconciliation», og du velger «Itemized».</li>
+<li>Last ned rapporten som <strong>CSV</strong> (ikke Excel). Hos Vipps heter den «Oppgjørsrapport» og ligger under Rapporter i bedriftsportalen. Den må dekke alle dagene siden forrige utbetaling. La valget for personopplysninger stå av, for regnmed trenger ikke navnene på kundene dine. Hos Stripe finner du den under Reporting → Reports → <strong>Payout reconciliation</strong>. Velg datoene for utbetalingen, og sett <strong>Timezone</strong> til Europe/Oslo. Ellers kan salg rett etter midnatt havne på dagen før, også ved nyttår. Trykk <strong>Export</strong> ved siden av overskriften «Payout reconciliation», og velg CSV og «Itemized».</li>
 <li>Trykk <strong>Bokfør</strong> på bankposten, og så <strong>Les oppgjørsrapport</strong>. Velg filen.</li>
 <li>Salg og gebyr fylles ut. Salget er det du solgte for, minus det du har betalt tilbake til kunder. Velg hva salget var, for mva-satsen står ikke i rapporten. Har du solgt med flere satser, legger du til en linje og deler beløpet.</li>
 <li>Trykk <strong>Bokfør og koble</strong>. Rapporten legges ved bilaget.</li>
 </ol>
-<p>Passer ikke rapporten med bankposten, sier regnmed hvorfor.</p>
+<p>Passer ikke rapporten med bankposten, sier regnmed hvorfor. Har du fått flere like store utbetalinger, laster du ned en rapport for bare de dagene som hører til denne.</p>
 <p><strong>Er salget fra før nyttår, eller fra en tidligere mva-termin?</strong> Da skal det føres på salgsdagen, ikke på dagen pengene kom. Leser du rapporten, deler regnmed beløpene og setter datoen for deg. Du ser den under <strong>Føres på dato</strong>. Salget får da sitt eget bilag på den dagen, og står på konto 1570 til pengene kommer. Rapporten legges ved begge bilagene. Er perioden låst, sier regnmed fra, og ingenting blir ført.</p>
 <p><strong>Fra andre leverandører</strong>, for eksempel en kortterminal, skriver du tallene selv:</p>
 <ol>
