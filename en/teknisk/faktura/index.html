@@ -627,7 +627,19 @@ invoices) — a rejected tilbud is history, not a hole.</li>
 fakturert. At most one ordre per tilbud (unique index); converting an
 ordre runs the NORMAL atomic invoice path (number, KID, posting,
 stored PDF) and links the chain tilbud → ordre → invoice — the ordre
-status flip and the invoice commit together. One ordre → one faktura.</li>
+status flip and the invoice commit together.</li>
+<li><strong>Delleveranser</strong>: en ordre kan faktureres etter hvert som den leveres.
+<code dir="auto">lines</code> på <code dir="auto">POST …/orders/{oid}/invoice</code> sier hvilke linjer og hvor mye
+(<code dir="auto">line_no</code>, <code dir="auto">quantity_milli</code>); utelatt betyr alt som gjenstår. Hva hver
+faktura tok av hver ordrelinje står i <code dir="auto">order_line_invoiced</code> (migrasjon
+0162, bare innsetting), og resten BEREGNES av den, aldri lagret.
+Ordreraden låses i fakturatransaksjonen, så to samtidige kall kan ikke
+ta det samme; mer enn det som gjenstår nektes. Ordren er <code dir="auto">fakturert</code>
+først når ingenting gjenstår. Dette er for det som ER levert: en faktura
+med mva før levering er ikke lov (bokføringsforskriften § 5-2-6), og en
+forhåndsbetaling føres som forskudd (under). En kreditnota gjør ikke
+ordren åpen igjen. En ordre der resten aldri skal leveres, kan ikke
+lukkes ennå; den blir stående som delvis fakturert.</li>
 <li><strong>PDF on demand</strong>: TILBUD/ORDREBEKREFTELSE rendered from current
 state with the same layout (no KID, no betalingsinformasjon — not
 payable); the stored, hash-verified document arrives with the
@@ -659,7 +671,7 @@ invoice.</li>
 </tr>
 <tr>
 <td><code dir="auto">POST …/orders/{oid}/invoice</code></td>
-<td>ordre → faktura (ordinary path)</td>
+<td>ordre → faktura (ordinary path), alt eller en del</td>
 </tr>
 <tr>
 <td><code dir="auto">GET …/quotes/{qid}/pdf</code>, <code dir="auto">…/orders/{oid}/pdf</code></td>
@@ -671,7 +683,6 @@ invoice.</li>
 <ul>
 <li><strong>EHF dispatch</strong> arrives with the Peppol access point (issue #14).</li>
 <li>Proration and seat-based metering — templates are fixed lines first.</li>
-<li>Delleveranser/delfakturering — one ordre → one faktura in v1.</li>
 <li>Rabatt som fast kronebeløp per linje (#94 tilbød det som alternativ) —
 bare prosent i v1. En kronerabatt kan føres som en negativ linje.</li>
 </ul>
