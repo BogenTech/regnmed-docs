@@ -289,6 +289,10 @@ tilbakeføringen gjennom <code dir="auto">reverses_voucher_id</code>. En tapsfø
 innbetaling som ikke er tilbakeført, kan ikke tilbakeføres (innbetalingen
 først). Merk: som for en tilbakeført innbetaling ligger det gjenåpnede
 kravet på speilposten, ikke på fakturaen, så fakturaen viser «Betalt».</p>
+<p><strong>Kreditnota eller tap, aldri begge:</strong> begge tar mva-en tilbake, så den
+ene nekter når den andre finnes. Begge sjekkene gjøres under partens lås
+i transaksjonen som bokfører, så to samtidige kall kan ikke gå forbi
+hverandre.</p>
 <p><strong>Ikke dekket:</strong> fakturaer i valuta (føres som manuelt bilag), åpne
 poster som ikke er fakturaer i regnmed (importerte åpne poster, gebyr- og
 renteposter fra purring — de har ingen mva å korrigere og kan føres
@@ -401,7 +405,9 @@ status, bokstav b nektet uten seks måneder og purringer, tomt notat
 nektet, <code dir="auto">tapPåKrav</code>-linjer i tapsperioden og meldingens fradrag;
 innbetaling i en senere periode med merknad og tak; angring i rett
 rekkefølge og at alt nuller seg, også spesifikasjonen. Sett feile med
-markøren fjernet fra spesifikasjonsspørringen.</p>
+markøren fjernet fra spesifikasjonsspørringen. En kreditnota som alt er
+underveis når kravet tapsføres, nektes (sett feile med sjekken før
+transaksjonen).</p>
 </li>
 <li>
 <p><code dir="auto">regnmed-api/tests/grupper/invoice.rs</code>
