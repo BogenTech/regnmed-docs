@@ -953,6 +953,11 @@ prøver igjen i 30 sekunder, og backup-jobbene venter på en fullført
 <li><strong><code dir="auto">activeDeadlineSeconds</code> sletter podden som kjører.</strong> Det gjelder
 <code dir="auto">job-watch</code> og <code dir="auto">regnmed-agent-sweep</code>: loggen fra et forsøk som henger til
 fristen går tapt, mens tidligere feilede forsøk står igjen.</li>
+<li><strong><code dir="auto">job-watch</code> har 15 minutters frist</strong>, selv om den bruker sekunder. En
+slipp pinner et image som fortsatt bygges (rundt 8 minutter), og kubelet
+venter inntil 5 minutter mellom forsøkene på å hente det. Med 2 minutter
+feilet kjøringen under en slipp (2026-12-31). Fristen må være under de 30
+minuttene som gjør dommen gammel.</li>
 </ul>
 <p>Verifisert i test 2026-11-22 med engangs-Jobber bygd fra
 <code dir="auto">regnmed-anchor</code>, med en database som ikke svarer: <code dir="auto">Never</code> beholdt begge
