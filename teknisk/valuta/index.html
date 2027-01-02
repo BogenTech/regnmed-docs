@@ -140,7 +140,10 @@ gevinsten. Mer valuta enn det som står åpent, nektes.</li>
 <li>8060, 8160 og 1920 legges til i kontoplanen ved første bruk.</li>
 </ul>
 <p>En kreditnota lukker det åpne valutabeløpet på fakturaen sammen med
-kronene, uten agio.</p>
+kronene, uten agio. Var fakturaen betalt, føres tilbakebetalingen med
+<code dir="auto">POST …/invoices/{iid}/refunds</code> på kreditnotaen, etter de samme reglene:
+betales det tilbake færre kroner enn kreditnotaen er bokført til, er
+forskjellen en gevinst.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="urealisert-kursregulering">Urealisert kursregulering</h2><a class="sl-anchor-link" href="#urealisert-kursregulering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Urealisert kursregulering”</span></a></div>
 <p><code dir="auto">POST …/currency/regulate {dato, balansekonto}</code>: alle åpne
 valutaposter reprises til siste kurs på datoen; nettodifferansen

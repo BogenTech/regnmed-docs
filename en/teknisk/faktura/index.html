@@ -736,6 +736,10 @@ bare prosent i v1. En kronerabatt kan føres som en negativ linje.</li>
 <td>record a payment by hand (<code dir="auto">dato</code>, <code dir="auto">belop_ore</code>, <code dir="auto">konto</code> 19xx, default 1920): one voucher money-account / receivable WITH the party, matched against the invoice in the same transaction under the party’s reskontro lock. Requires <code dir="auto">FAKTURA_SKRIV</code> and <code dir="auto">BILAG_BOKFOR</code>; refuses more than is open, a date in the future, a non-19xx account and a kreditnota; a currency invoice also needs <code dir="auto">valuta_cent</code>, and the exchange difference is posted in the same transaction (docs/valuta.md); <code dir="auto">?preview=true</code> answers the result and posts nothing; the attestation policy governs it like any manual voucher</td>
 </tr>
 <tr>
+<td><code dir="auto">POST /companies/{id}/invoices/{iid}/refunds</code></td>
+<td>record money paid back to the customer, on a kreditnota whose invoice was already paid. Same body, rights, rules, <code dir="auto">?preview=true</code> and answer as <code dir="auto">/payments</code>, with the money going out: receivable WITH the party / money account, matched against the kreditnota. Refuses more than the customer has coming, and an ordinary invoice; <code dir="auto">/payments</code> in turn refuses a kreditnota, so money is never booked the wrong way by aiming at the wrong document. <code dir="auto">remaining_ore</code> is negative while something is left</td>
+</tr>
+<tr>
 <td><code dir="auto">GET /companies/{id}/quotes/{qid}</code></td>
 <td>a tilbud’s or ordre’s lines as stored (product by number), for editing</td>
 </tr>
@@ -787,6 +791,10 @@ listen» — bare foreslått når timene selv sier hvem de tilhører),
 ordre → faktura og «Lag forfalte nå» på repeterende fakturaer. Etter
 utstedelse lander brukeren på fakturaen, der «Send til kunde» er neste
 steg. Et avslått tilbud kan ikke tas opp igjen, og spør derfor også.</p>
+<p><strong>Registrer tilbakebetaling</strong> står på kreditnotaen når fakturaen alt var
+betalt, så kunden har penger til gode. Det er samme skjema og samme
+bokføring som en innbetaling, med pengene ut. Beløpet bokføres når det er
+betalt; regnmed sender ikke betalingen.</p>
 <p><strong>Registrer innbetaling</strong> står på fakturaen for penger som ikke kommer
 gjennom bankavstemmingen — kontant, Vipps, en enkeltinnbetaling. Den
 bokfører bilaget og avstemmer det mot fakturaen i én transaksjon
